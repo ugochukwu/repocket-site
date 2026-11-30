@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /docs/
 Allow: /
 
 Sitemap: https://getrepocket.com/sitemap.xml
