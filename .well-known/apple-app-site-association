@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["Y8DRDY6YD8.com.michelonwordi.mugoapps.repocket"],
+        "components": [
+          { "/": "/join/*", "comment": "Invite links to a shared category" }
+        ]
+      }
+    ]
+  }
+}
