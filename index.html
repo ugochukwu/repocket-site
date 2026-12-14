@@ -373,6 +373,64 @@ footer .end{margin-left:auto}
 #home .tile .tf{grid-column:2;grid-row:2;margin:0}
 #home .tile .bar{display:none}
 #home .tile .sew rect{rx:14px}
+
+/* pass 2: a drawing per coming-soon card, from the app's frames */
+.soongrid .art{height:210px;border-radius:22px;background:var(--ground);margin-bottom:10px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.soongrid .art .gly{width:26px;height:20px;flex:none}
+.d-plan{display:flex;flex-direction:column;align-items:center;gap:10px}
+.d-plan .dring{position:relative;width:112px;height:112px}
+.d-plan .dring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.d-plan .dring circle{fill:none;stroke-width:17}
+.d-plan .dring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 1rem/1.1 var(--figures);font-variant-numeric:tabular-nums}
+.d-plan .dring .c small{font:500 .6875rem/1.2 var(--text);color:var(--ink2)}
+.d-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.d-chips span{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;background:var(--tile);font:600 .6875rem/1 var(--text);white-space:nowrap}
+.d-chips i{width:8px;height:8px;border-radius:2px;background:var(--ink)}
+.d-chips i.o{border-radius:50%;background:var(--olive)}
+.d-chips i.d{background:none;border:1.4px dashed var(--ink3);border-radius:2px}
+.d-ins{width:calc(100% - 28px);background:var(--tile);border-radius:18px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.d-ins .t{display:flex;align-items:baseline;justify-content:space-between;font:500 .75rem/1 var(--text);color:var(--ink2)}
+.d-ins .t b{font:700 1.5rem/1 var(--figures);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.d-ins .st{display:flex;gap:3px;height:10px}
+.d-ins .st i{border-radius:5px;background:var(--p);flex:var(--f)}
+.d-ins .st i.r{background:var(--rest)}
+.d-ins .wk{display:flex;align-items:flex-end;gap:5px;height:44px;padding-top:4px;box-shadow:inset 0 1px 0 var(--hair)}
+.d-ins .wk i{flex:1;border-radius:4px 4px 2px 2px;background:var(--rest);height:var(--h)}
+.d-ins .wk i.n{background:var(--ink)}
+.d-tags{width:calc(100% - 28px);display:flex;flex-direction:column;gap:8px}
+.d-tags .hd{display:flex;align-items:center;justify-content:space-between;font:700 .8125rem/1 var(--text)}
+.d-tags .hd em{font-style:normal;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:12px;background:var(--ink);color:var(--ground);font:600 .6875rem/1 var(--text)}
+.d-tags .tcard{background:var(--tile);border-radius:16px;padding:2px 12px}
+.d-tags .trw{display:grid;grid-template-columns:20px 30px 1fr auto;gap:8px;align-items:center;padding:8px 0}
+.d-tags .trw+.rw{box-shadow:inset 0 1px 0 var(--hair)}
+.d-tags .tk{width:18px;height:18px;border-radius:50%;border:1.6px solid var(--ink3);display:flex;align-items:center;justify-content:center}
+.d-tags .tk.on{background:var(--ink);border-color:var(--ink)}
+.d-tags .tk.on::after{content:"";width:6px;height:3.5px;border:solid var(--ground);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.d-tags .nm{font:600 .75rem/1.15 var(--text);min-width:0}
+.d-tags .nm small{display:block;font-weight:500;color:var(--ink2)}
+.d-tags .gly{width:30px;height:23px}
+.d-tags b{font:600 .75rem/1 var(--figures);font-variant-numeric:tabular-nums}
+.d-ipad{width:88%;aspect-ratio:1.44;border-radius:16px;background:var(--ink);padding:6px}
+.d-ipad .sc{height:100%;border-radius:11px;background:var(--ground);display:grid;grid-template-columns:1.5fr 1fr;gap:6px;padding:8px 7px 7px;overflow:hidden}
+.d-ipad .ls{display:flex;flex-direction:column;gap:5px;min-width:0}
+.d-ipad .ls .h{font:700 .625rem/1 var(--text)}
+.d-ipad .ls .card{background:var(--tile);border-radius:9px;padding:1px 6px}
+.d-ipad .r{white-space:nowrap;display:grid;grid-template-columns:16px 1fr auto;gap:5px;align-items:center;padding:5px 0;font:600 .5rem/1 var(--text)}
+.d-ipad .r+.r{box-shadow:inset 0 1px 0 var(--hair)}
+.d-ipad .r.open{background:var(--raised);margin:0 -6px;padding:5px 6px;border-radius:6px}
+.d-ipad .r .gly{width:16px;height:12px}
+.d-ipad .pn{background:var(--tile);border-radius:9px;padding:7px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.d-ipad .pn .h{display:flex;align-items:center;gap:5px;font:700 .5625rem/1 var(--text)}
+.d-ipad .pn .h .gly{width:16px;height:12px}
+.d-ipad .pn .s{font:500 .4375rem/1 var(--text);color:var(--ink2)}
+.d-ipad .pn b{font:700 .9375rem/1 var(--figures);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.d-ipad .pn .bar{height:4px;margin:2px 0}
+.d-ipad .pn .ln{height:6px;border-radius:3px;background:var(--ground)}
+.d-ipad .pn .ln.s2{width:70%}
+@media (prefers-reduced-motion:no-preference){
+ #soon.in .d-plan .dring svg{animation:dring 1.1s var(--ease) both}
+ @keyframes dring{from{transform:rotate(-240deg);opacity:0}to{transform:rotate(-90deg);opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -431,7 +489,32 @@ footer .end{margin-left:auto}
     <p class="kicker"><span data-l="en">Coming soon</span><span data-l="de">Bald da</span></p>
     <h2><span data-l="en">Repocket 1.3, and Repocket for iPad.</span><span data-l="de">Repocket 1.3, und Repocket fürs iPad.</span></h2>
     <p class="lede"><span data-l="en">Today Repocket tracks every expense and keeps a budget on any category. Next, it plans the whole month with you.</span><span data-l="de">Heute hält Repocket jede Ausgabe fest und führt ein Budget für jede Kategorie. Als Nächstes plant es mit dir den ganzen Monat.</span></p>
-    <div class="soongrid"><article class="s-plan"><h3><span data-l="en">Plan your month</span><span data-l="de">Plane deinen Monat</span></h3><p><span data-l="en">Add your income and bills, give each category a budget or a Saving up amount, and see what’s left to plan.</span><span data-l="de">Trag Einnahmen und Fixkosten ein, gib jeder Kategorie ein Budget oder einen Ansparbetrag und sieh, was noch zu planen ist.</span></p></article><article class="s-insights"><h3><span data-l="en">Insights</span><span data-l="de">Insights</span></h3><p><span data-l="en">See where this month’s money went, category by category.</span><span data-l="de">Sieh, wohin das Geld diesen Monat ging, Kategorie für Kategorie.</span></p></article><article class="s-tags"><h3><span data-l="en">Tags</span><span data-l="de">Tags</span></h3><p><span data-l="en">Mark expenses across categories, like a trip, and find them again in Search.</span><span data-l="de">Markiere Ausgaben über Kategorien hinweg, etwa eine Reise, und finde sie in der Suche wieder.</span></p></article><article class="s-ipad"><h3><span data-l="en">Repocket for iPad</span><span data-l="de">Repocket fürs iPad</span></h3><p><span data-l="en">Your list and the category you open, side by side on the big screen.</span><span data-l="de">Deine Liste und die geöffnete Kategorie nebeneinander auf dem großen Bildschirm.</span></p></article></div>
+    <div class="soongrid"><article class="s-plan"><div class="art"><div class="d-plan" role="img" aria-label="A plan ring: €2,850 planned of €3,000, bills, ten budgets and €150 available.">
+  <div class="dring"><svg viewBox="0 0 100 100"><circle class="seg" cx="50" cy="50" r="40" pathLength="100" style="stroke:var(--ink)" stroke-dasharray="39.20 60.80" stroke-dashoffset="-0.00"/><circle class="seg" cx="50" cy="50" r="40" pathLength="100" style="stroke:var(--olive)" stroke-dasharray="16.53 83.47" stroke-dashoffset="-40.00"/><circle class="seg" cx="50" cy="50" r="40" pathLength="100" style="stroke:var(--lagoon)" stroke-dasharray="7.87 92.13" stroke-dashoffset="-57.33"/><circle class="seg" cx="50" cy="50" r="40" pathLength="100" style="stroke:var(--sky)" stroke-dasharray="6.20 93.80" stroke-dashoffset="-66.00"/><circle class="seg" cx="50" cy="50" r="40" pathLength="100" style="stroke:var(--plum)" stroke-dasharray="5.20 94.80" stroke-dashoffset="-73.00"/><circle class="seg" cx="50" cy="50" r="40" pathLength="100" style="stroke:var(--berry)" stroke-dasharray="4.20 95.80" stroke-dashoffset="-79.00"/><circle class="seg" cx="50" cy="50" r="40" pathLength="100" style="stroke:var(--blueberry)" stroke-dasharray="3.53 96.47" stroke-dashoffset="-84.00"/><circle class="seg" cx="50" cy="50" r="40" pathLength="100" style="stroke:var(--marigold)" stroke-dasharray="5.87 94.13" stroke-dashoffset="-88.33"/><circle class="seg" cx="50" cy="50" r="40" pathLength="100" style="stroke:var(--rest)" stroke-dasharray="4.20 95.80" stroke-dashoffset="-95.00"/></svg><div class="c">€2,850<small><span data-l="en">planned</span><span data-l="de">geplant</span></small></div></div>
+  <div class="d-chips" aria-hidden="true"><span><i></i><span data-l="en">Bills</span><span data-l="de">Fixkosten</span></span><span><i class="o"></i><span data-l="en">10 more</span><span data-l="de">10 weitere</span></span><span><i class="d"></i><span data-l="en">€150 available</span><span data-l="de">150 € verfügbar</span></span></div>
+</div></div><h3><span data-l="en">Plan your month</span><span data-l="de">Plane deinen Monat</span></h3><p><span data-l="en">Add your income and bills, give each category a budget or a Saving up amount, and see what’s left to plan.</span><span data-l="de">Trag Einnahmen und Fixkosten ein, gib jeder Kategorie ein Budget oder einen Ansparbetrag und sieh, was noch zu planen ist.</span></p></article><article class="s-insights"><div class="art"><div class="d-ins" role="img" aria-label="Insights: €3,010.96 spent in December so far, split by category, and the days of this week.">
+  <div class="t"><span data-l="en">Spent</span><span data-l="de">Ausgegeben</span><b>€3,010.96</b></div>
+  <div class="st"><i class="p-olive" style="--f:30"></i><i class="p-berry" style="--f:18"></i><i class="p-lagoon" style="--f:12"></i><i class="p-blueberry" style="--f:5"></i><i class="p-sky" style="--f:5"></i><i class="r" style="--f:22"></i></div>
+  <div class="t"><span data-l="en">This week</span><span data-l="de">Diese Woche</span><span style="font:600 .75rem/1 var(--figures);color:var(--ink)">€1,047.00</span></div>
+  <div class="wk"><i style="--h:30%"></i><i style="--h:62%"></i><i style="--h:18%"></i><i style="--h:44%"></i><i class="n" style="--h:90%"></i><i style="--h:8%"></i><i style="--h:8%"></i></div>
+</div></div><h3><span data-l="en">Insights</span><span data-l="de">Insights</span></h3><p><span data-l="en">See where this month’s money went, category by category.</span><span data-l="de">Sieh, wohin das Geld diesen Monat ging, Kategorie für Kategorie.</span></p></article><article class="s-tags"><div class="art"><div class="d-tags" role="img" aria-label="Adding expenses to the Lisbon tag: Gifts and Groceries are ticked, Kids is not.">
+  <div class="hd"><span data-l="en">Add to Lisbon</span><span data-l="de">Zu Lissabon hinzufügen</span><em><span data-l="en">2 ticked</span><span data-l="de">2 markiert</span></em></div>
+  <div class="tcard">
+    <div class="trw p-berry"><i class="tk on"></i><svg class="gly" aria-hidden="true"><use href="#pk"/></svg><span class="nm"><span data-l="en">Gifts</span><span data-l="de">Geschenke</span><small>Azulejo tiles</small></span><b>€24.00</b></div>
+    <div class="trw p-olive"><i class="tk on"></i><svg class="gly" aria-hidden="true"><use href="#pk"/></svg><span class="nm"><span data-l="en">Groceries</span><span data-l="de">Lebensmittel</span><small>Pingo Doce</small></span><b>€18.35</b></div>
+    <div class="trw p-blueberry"><i class="tk"></i><svg class="gly" aria-hidden="true"><use href="#pk"/></svg><span class="nm"><span data-l="en">Kids</span><span data-l="de">Kinder</span><small><span data-l="en">Swimming</span><span data-l="de">Schwimmen</span></small></span><b>€6.50</b></div>
+  </div>
+</div></div><h3><span data-l="en">Tags</span><span data-l="de">Tags</span></h3><p><span data-l="en">Mark expenses across categories, like a trip, and find them again in Search.</span><span data-l="de">Markiere Ausgaben über Kategorien hinweg, etwa eine Reise, und finde sie in der Suche wieder.</span></p></article><article class="s-ipad"><div class="art"><div class="d-ipad" role="img" aria-label="Repocket on iPad: the list of categories on the left, the open category Car beside it on the right.">
+  <div class="sc">
+    <div class="ls"><span class="h"><span data-l="en">December</span><span data-l="de">Dezember</span></span><div class="card">
+      <div class="r open p-berry"><svg class="gly" aria-hidden="true"><use href="#pk"/></svg><span><span data-l="en">Car</span><span data-l="de">Auto</span></span><span>€590.20</span></div>
+      <div class="r p-lagoon"><svg class="gly" aria-hidden="true"><use href="#pk"/></svg><span><span data-l="en">Fun</span><span data-l="de">Freizeit</span></span><span>€41.70</span></div>
+      <div class="r p-olive"><svg class="gly" aria-hidden="true"><use href="#pk"/></svg><span><span data-l="en">Groceries</span><span data-l="de">Lebensmittel</span></span><span>€119.70</span></div>
+      <div class="r p-blueberry"><svg class="gly" aria-hidden="true"><use href="#pk"/></svg><span><span data-l="en">Kids</span><span data-l="de">Kinder</span></span><span>€7.35</span></div>
+    </div></div>
+    <div class="pn p-berry"><span class="h"><svg class="gly" aria-hidden="true"><use href="#pk"/></svg><span data-l="en">Car</span><span data-l="de">Auto</span></span><span class="s"><span data-l="en">Spent</span><span data-l="de">Ausgegeben</span></span><b>€590.20</b><span class="bar"><i style="--w:72%"></i></span><i class="ln"></i><i class="ln s2"></i><i class="ln"></i></div>
+  </div>
+</div></div><h3><span data-l="en">Repocket for iPad</span><span data-l="de">Repocket fürs iPad</span></h3><p><span data-l="en">Your list and the category you open, side by side on the big screen.</span><span data-l="de">Deine Liste und die geöffnete Kategorie nebeneinander auf dem großen Bildschirm.</span></p></article></div>
   </div>
 </section>
 <section class="band" id="how" data-reveal>
