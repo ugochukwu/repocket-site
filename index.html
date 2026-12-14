@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Repocket: expense tracker and budget app for iPhone</title>
-<meta name="description" content="Repocket is an expense tracker for iPhone. Type the amount and tap a category to save an expense. There is no bank login and no subscription: it is free with 10 categories, and you pay once for the rest.">
-<meta property="og:title" content="Repocket · Know where your money goes">
-<meta property="og:description" content="Repocket is an expense tracker for iPhone. Type the amount and tap a category to save an expense. There is no bank login and no subscription: it is free with 10 categories, and you pay once for the rest.">
+<title>Repocket: simple budget planner and expense tracker</title>
+<meta name="description" content="Repocket is a simple, easy budget planner and expense tracker for iPhone. Plan your month, then log each expense in seconds. No bank login and no subscription. Repocket 1.3 and Repocket for iPad are coming soon.">
+<meta property="og:title" content="Repocket · Plan the month, track every expense">
+<meta property="og:description" content="Repocket is a simple, easy budget planner and expense tracker for iPhone. Plan your month, then log each expense in seconds. No bank login and no subscription. Repocket 1.3 and Repocket for iPad are coming soon.">
 <meta property="og:image" content="https://getrepocket.com/assets/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,12 +15,11 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Repocket">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Repocket · Know where your money goes">
-<meta name="twitter:description" content="Repocket is an expense tracker for iPhone. Type the amount and tap a category to save an expense. There is no bank login and no subscription: it is free with 10 categories, and you pay once for the rest.">
+<meta name="twitter:title" content="Repocket · Plan the month, track every expense">
+<meta name="twitter:description" content="Repocket is a simple, easy budget planner and expense tracker for iPhone. Plan your month, then log each expense in seconds. No bank login and no subscription. Repocket 1.3 and Repocket for iPad are coming soon.">
 <meta name="twitter:image" content="https://getrepocket.com/assets/og.png?v=3">
 <link rel="canonical" href="https://getrepocket.com/">
-<meta name="apple-itunes-app" content="app-id=6809761332">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Repocket", "description": "Repocket is an expense tracker for iPhone. Type the amount and tap a category to save an expense. There is no bank login and no subscription: it is free with 10 categories, and you pay once for the rest.", "url": "https://getrepocket.com/", "downloadUrl": "https://apps.apple.com/app/id6809761332", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "image": "https://getrepocket.com/assets/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Michel Onwordi"}, "publisher": {"@type": "Organization", "name": "mugo works", "url": "https://mugoworks.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Repocket", "description": "Repocket is a simple, easy budget planner and expense tracker for iPhone. Plan your month, then log each expense in seconds. No bank login and no subscription. Repocket 1.3 and Repocket for iPad are coming soon.", "url": "https://getrepocket.com/", "downloadUrl": "https://apps.apple.com/app/id6809761332", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "image": "https://getrepocket.com/assets/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Michel Onwordi"}, "publisher": {"@type": "Organization", "name": "mugo works", "url": "https://mugoworks.com"}}</script>
 <link rel="icon" href="assets/mark.svg">
 <style>
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/BricolageGrotesque-700.woff2") format("woff2")}
@@ -36,32 +35,32 @@
    Coral is for the one action. Category paints carry the colour. */
 :root{
   color-scheme:light;
-  --ground:#F4F1FF; --tile:#FFFFFF; --raised:#F4F1FF; --ink:#241B5E; --ink2:#6E67A0; --ink3:#B0ABCF;
-  --coral:#FF5C39; --on-coral:#FFFFFF; --green:#1FA588; --on-green:#FFFFFF; --marigold:#FFC947; --rest:#D9D2F3;
-  --track:rgba(36,27,94,.10); --hair:rgba(36,27,94,.10); --lift:0 1px 2px rgba(36,27,94,.05),0 18px 40px -18px rgba(36,27,94,.28);
+  --ground:#E9EFF7; --tile:#FFFFFF; --raised:#DCE5F1; --ink:#0A2853; --ink2:#4D6686; --ink3:#93A9C6;
+  --coral:#FF5C39; --on-coral:#FFFFFF; --green:#1FA588; --on-green:#FFFFFF; --marigold:#FFC947; --rest:#C9D4E4;
+  --track:rgba(10,40,83,.10); --hair:rgba(10,40,83,.10); --lift:0 1px 2px rgba(10,40,83,.05),0 18px 40px -18px rgba(10,40,83,.28);
   --olive:#596517; --lagoon:#017D9F; --plum:#623C8C; --sky:#468FCA; --berry:#9A3878; --blueberry:#3859B4;
   --gmix:24%; --gbase:#FFFFFF; --gsmix:0%;
-  --paper:#FFFFFF; --paper-ink:#241B5E; --paper-ink2:#6E67A0; --paper-rule:#CFC9EE; --paper-accent:#FF5C39;
-  --wl-bg:#FFFFFF; --wl-ink:#241B5E; --wl-ink2:#6E67A0; --wd-bg:#353243; --wd-ink:#EDE8FF; --wd-ink2:#C3BDE1;
+  --paper:#FFFFFF; --paper-ink:#0A2853; --paper-ink2:#4D6686; --paper-rule:#C9D4E4; --paper-accent:#FF5C39;
+  --wl-bg:#FFFFFF; --wl-ink:#0A2853; --wl-ink2:#4D6686; --wd-bg:#162A4B; --wd-ink:#EAF2FF; --wd-ink2:#A9C0E0;
   --display:"Outfit",system-ui,sans-serif; --wordmark:"Bricolage Grotesque",system-ui,sans-serif; --figures:"Recursive",system-ui,sans-serif; --text:"Outfit",system-ui,sans-serif;
   --h1:clamp(2.75rem,6.6vw,5.25rem); --h2:clamp(2rem,4.4vw,3.5rem); --body:1.1875rem;
   --spring:cubic-bezier(.34,1.3,.64,1); --ease:cubic-bezier(.2,.8,.2,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --ground:#25222F; --tile:#353243; --raised:#464357; --ink:#EDE8FF; --ink2:#C3BDE1; --ink3:#9793AE;
-  --coral:#FF7A59; --on-coral:#241B5E; --green:#4FD1A5; --on-green:#25222F; --rest:#5C596F;
-  --track:rgba(237,232,255,.14); --hair:rgba(237,232,255,.12); --lift:0 1px 2px rgba(0,0,0,.2),0 18px 40px -18px rgba(0,0,0,.6);
+  --ground:#0A1B35; --tile:#162A4B; --raised:#21385F; --ink:#EAF2FF; --ink2:#A9C0E0; --ink3:#7F95B6;
+  --coral:#FF7A59; --on-coral:#0A1B35; --green:#4FD1A5; --on-green:#0A1B35; --rest:#365280;
+  --track:rgba(234,242,255,.14); --hair:rgba(234,242,255,.12); --lift:0 1px 2px rgba(0,0,0,.2),0 18px 40px -18px rgba(0,0,0,.6);
   --olive:#7B8935; --lagoon:#32A0C5; --plum:#8D60C2; --sky:#86C0F8; --berry:#BF5297; --blueberry:#5B81E0;
-  --gmix:42%; --gbase:#241B5E; --gsmix:45%;
+  --gmix:42%; --gbase:#0A2853; --gsmix:45%;
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --ground:#25222F; --tile:#353243; --raised:#464357; --ink:#EDE8FF; --ink2:#C3BDE1; --ink3:#9793AE;
-  --coral:#FF7A59; --on-coral:#241B5E; --green:#4FD1A5; --on-green:#25222F; --rest:#5C596F;
-  --track:rgba(237,232,255,.14); --hair:rgba(237,232,255,.12); --lift:0 1px 2px rgba(0,0,0,.2),0 18px 40px -18px rgba(0,0,0,.6);
+  --ground:#0A1B35; --tile:#162A4B; --raised:#21385F; --ink:#EAF2FF; --ink2:#A9C0E0; --ink3:#7F95B6;
+  --coral:#FF7A59; --on-coral:#0A1B35; --green:#4FD1A5; --on-green:#0A1B35; --rest:#365280;
+  --track:rgba(234,242,255,.14); --hair:rgba(234,242,255,.12); --lift:0 1px 2px rgba(0,0,0,.2),0 18px 40px -18px rgba(0,0,0,.6);
   --olive:#7B8935; --lagoon:#32A0C5; --plum:#8D60C2; --sky:#86C0F8; --berry:#BF5297; --blueberry:#5B81E0;
-  --gmix:42%; --gbase:#241B5E; --gsmix:45%;
+  --gmix:42%; --gbase:#0A2853; --gsmix:45%;
 }
 @property --sewn{syntax:"<angle>";inherits:false;initial-value:360deg}
 *{box-sizing:border-box}
@@ -204,8 +203,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 
 /* widgets: the app in both appearances, whatever the page's own */
 .widgets{display:grid;gap:16px;justify-self:center;width:min(100%,430px)}
-.wg{border-radius:30px;padding:18px;display:grid;grid-template-columns:118px 1fr;gap:16px;background:var(--wl-bg);color:var(--wl-ink);box-shadow:var(--lift);--track:rgba(36,27,94,.10);--olive:#596517;--lagoon:#017D9F;--sky:#468FCA;--gmix:24%;--gbase:#FFFFFF;--gsmix:0%;--wc:#FF5C39;--woc:#FFFFFF;--w2:var(--wl-ink2)}
-.wg.dk{background:var(--wd-bg);color:var(--wd-ink);--track:rgba(237,232,255,.14);--olive:#7B8935;--lagoon:#32A0C5;--sky:#86C0F8;--gmix:42%;--gbase:#241B5E;--gsmix:45%;--wc:#FF7A59;--woc:#241B5E;--w2:var(--wd-ink2)}
+.wg{border-radius:30px;padding:18px;display:grid;grid-template-columns:118px 1fr;gap:16px;background:var(--wl-bg);color:var(--wl-ink);box-shadow:var(--lift);--track:rgba(10,40,83,.10);--olive:#596517;--lagoon:#017D9F;--sky:#468FCA;--gmix:24%;--gbase:#FFFFFF;--gsmix:0%;--wc:#FF5C39;--woc:#FFFFFF;--w2:var(--wl-ink2)}
+.wg.dk{background:var(--wd-bg);color:var(--wd-ink);--track:rgba(234,242,255,.14);--olive:#7B8935;--lagoon:#32A0C5;--sky:#86C0F8;--gmix:42%;--gbase:#0A2853;--gsmix:45%;--wc:#FF7A59;--woc:#0A2853;--w2:var(--wd-ink2)}
 .wg .l{display:flex;flex-direction:column;gap:2px}
 .wg .l span{font:600 .9375rem/1.2 var(--text);color:var(--w2)}
 .wg .l b{font:800 1.5rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -221,7 +220,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .pk{display:flex;flex-direction:column;align-items:center;gap:8px;font:600 1rem/1 var(--text)}
 .pk .gly{width:104px;height:81px}
 .coin{position:absolute;left:calc(34px + 40px);bottom:96px;width:26px;height:26px}
-.coin i{display:block;width:26px;height:26px;border-radius:13px;background:var(--marigold);box-shadow:inset 0 0 0 2px #241B5E,inset 0 0 0 6px var(--marigold),inset 0 0 0 7.5px #241B5E}
+.coin i{display:block;width:26px;height:26px;border-radius:13px;background:var(--marigold);box-shadow:inset 0 0 0 2px #0A2853,inset 0 0 0 6px var(--marigold),inset 0 0 0 7.5px #0A2853}
 .coin.fly{animation:cx .7s cubic-bezier(.33,0,.2,1) both}.coin.fly i{animation:cy .7s both}
 .coin.there{left:calc(100% - 34px - 66px)}
 @keyframes cx{from{left:calc(34px + 40px)}to{left:calc(100% - 34px - 66px)}}
@@ -295,19 +294,19 @@ footer .end{margin-left:auto}
 .sq::after{content:"";position:absolute;left:.02em;right:.2em;bottom:-.13em;height:.13em;background:var(--coral);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M0 5q6-5 12 0t12 0' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/.4em 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M0 5q6-5 12 0t12 0' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/.4em 100%}
 .js .sq::after{animation:sqin .6s .5s var(--ease) both}
 @keyframes sqin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.sticker{position:absolute;right:-10px;top:-14px;z-index:2;padding:9px 14px 10px;border-radius:99px;background:var(--marigold);color:#241B5E;font:800 1rem/1 var(--text);letter-spacing:.01em;transform:rotate(8deg);box-shadow:0 2px 0 color-mix(in oklab,var(--marigold),#000 45%)}
+.sticker{position:absolute;right:-10px;top:-14px;z-index:2;padding:9px 14px 10px;border-radius:99px;background:var(--marigold);color:#0A2853;font:800 1rem/1 var(--text);letter-spacing:.01em;transform:rotate(8deg);box-shadow:0 2px 0 color-mix(in oklab,var(--marigold),#000 45%)}
 .js .sticker{opacity:0}
 .js .sticker.on{opacity:1;animation:stamp .4s var(--spring) both}
 @keyframes stamp{from{transform:rotate(30deg) scale(2.2);opacity:0}to{transform:rotate(8deg);opacity:1}}
 .fxcoin{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px}
-.fxcoin i{display:block;width:22px;height:22px;border-radius:11px;background:var(--marigold);box-shadow:inset 0 0 0 2px #241B5E,inset 0 0 0 5px var(--marigold),inset 0 0 0 6.5px #241B5E}
+.fxcoin i{display:block;width:22px;height:22px;border-radius:11px;background:var(--marigold);box-shadow:inset 0 0 0 2px #0A2853,inset 0 0 0 5px var(--marigold),inset 0 0 0 6.5px #0A2853}
 .lt.land .gly{animation:dip .36s var(--spring)}
 .ic{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;flex:none;margin-bottom:6px;color:var(--ink);background:color-mix(in oklab,var(--ink) 9%,var(--tile))}
 .ic.c{background:color-mix(in oklab,var(--coral) 20%,var(--tile))}.ic.m{background:color-mix(in oklab,var(--marigold) 30%,var(--tile))}
 .ic svg{width:30px;height:30px}
 .mark{width:150px;height:auto;overflow:visible;transform:rotate(-5deg)}
 .mark .body{fill:var(--coral)}.mark .mst{fill:none;stroke:var(--on-coral);stroke-width:2.2;stroke-dasharray:5 5;stroke-linecap:round;opacity:.9}.mark .flap{fill:var(--ink)}.mark .rivet{fill:var(--marigold)}
-.mark .cn circle{fill:var(--marigold);stroke:#241B5E;stroke-width:2}.mark .cn circle+circle{fill:none;stroke-width:1.5}
+.mark .cn circle{fill:var(--marigold);stroke:#0A2853;stroke-width:2}.mark .cn circle+circle{fill:none;stroke-width:1.5}
 .mark .spark,.mark .pocket{transform-box:fill-box;transform-origin:center}.mark .pocket{transform-origin:50% 100%}
 .mark .s1{fill:var(--coral)}.mark .s2{fill:var(--marigold)}
 .js .close:not(.in) .spark{opacity:0}
@@ -349,6 +348,31 @@ footer .end{margin-left:auto}
 .srow b,.amt,.amt .v,.keys button,.ht,.ta,.leftc .big,.col>b,.rw b,.wg .l b,.wr b,.mv b,.tier .amtx{font-family:var(--figures);letter-spacing:0;font-variation-settings:"CASL" 1,"MONO" 0,"CRSV" .5,"slnt" 0;font-variant-numeric:tabular-nums lining-nums}
 .amt,.amt .v,.ht,.leftc .big,.wg .l b,.tier .amtx{font-weight:700}
 .srow b,.keys button,.ta,.col>b,.rw b,.wr b,.mv b{font-weight:600}
+
+/* coming soon (1.3 and iPad) */
+.soonnote{text-decoration:none;display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:24px;background:var(--tile);box-shadow:var(--lift);font:600 1rem/1.3 var(--text);color:var(--ink)}
+.soonnote .dot{width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none;box-shadow:0 0 0 5px color-mix(in srgb,var(--coral) 22%,transparent)}
+.top nav a.soonlink{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--coral);color:var(--on-coral);font:700 1rem/1 var(--text);text-decoration:none}
+.soon h2{margin-bottom:10px}
+.soon .lede{max-width:40em}
+.soongrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.soongrid article{background:var(--tile);border-radius:30px;padding:24px 22px 26px;box-shadow:var(--lift);display:flex;flex-direction:column;gap:8px;min-width:0}
+.soongrid h3{margin:0;font:700 1.25rem/1.2 var(--display);letter-spacing:-.01em}
+.soongrid p{margin:0;color:var(--ink2);font-size:1.0625rem;line-height:1.45}
+.soongrid .art{width:100%;min-height:150px;border-radius:22px;background:var(--ground);margin-bottom:8px}
+@media (max-width:1000px){.soongrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.soongrid{grid-template-columns:1fr}}
+/* the Overview reads as rows in one card, as the app does since the Overview redesign */
+#home{background:var(--ground)}
+#home .tiles{display:flex;flex-direction:column;gap:0;background:var(--tile);border-radius:26px;padding:4px 0;margin-top:18px}
+#home .tile{display:grid;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;min-height:0;border-radius:0;background:none;padding:12px 18px;align-items:center}
+#home .tile+.tile{box-shadow:inset 0 1px 0 var(--hair)}
+#home .tile .gly{grid-row:1/3;margin:0}
+#home .tile .tn{grid-column:2;grid-row:1}
+#home .tile .ta{grid-column:3;grid-row:1/3;font-size:1.25rem}
+#home .tile .tf{grid-column:2;grid-row:2;margin:0}
+#home .tile .bar{display:none}
+#home .tile .sew rect{rx:14px}
 </style>
 </head>
 <body>
@@ -360,7 +384,7 @@ footer .end{margin-left:auto}
  <nav aria-label="Site">
   <a class="nav-link" href="#price"><span data-l="en">Price</span><span data-l="de">Preis</span></a>
   <a class="nav-link" href="#privacy"><span data-l="en">Privacy</span><span data-l="de">Datenschutz</span></a>
-  <a class="get small" href="https://apps.apple.com/app/id6809761332"><span data-l="en">Get the app</span><span data-l="de">App laden</span></a>
+  <a class="soonlink" href="#soon"><span data-l="en">What’s coming</span><span data-l="de">Was kommt</span></a>
  </nav>
 </div></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pk" viewBox="0 0 40 31"><rect class="pf" x="1" y="1" width="38" height="29" rx="6"/><rect class="pb" x="1" y="1" width="38" height="5" rx="3"/><rect class="ps" x="5" y="8" width="30" height="18" rx="3.5" fill="none" stroke-width="1.4" stroke-dasharray="2.4 2"/></symbol></svg>
@@ -369,12 +393,11 @@ footer .end{margin-left:auto}
 <section class="band hero">
   <div class="w">
     <div class="copy">
-      <p class="kicker"><span data-l="en">No bank login and no subscription</span><span data-l="de">Kein Bank-Login und kein Abo</span></p>
-      <h1><span data-l="en">Know where your money <span class="sq">goes.</span></span><span data-l="de">Wissen, wo dein Geld <span class="sq">bleibt.</span></span></h1>
-      <p class="lede"><span data-l="en">Repocket is an expense tracker for iPhone. Type the amount, tap a category, and it’s saved. Each expense takes a few seconds, so you keep doing it.</span><span data-l="de">Repocket ist ein Ausgabentracker fürs iPhone. Betrag tippen, Kategorie antippen, gespeichert. Jede Ausgabe dauert ein paar Sekunden, also bleibst du dran.</span></p>
+      <p class="kicker"><span data-l="en">Simple budget planner and expense tracker</span><span data-l="de">Einfacher Budgetplaner und Ausgabentracker</span></p>
+      <h1><span data-l="en">Plan the month.<br>Track every <span class="sq">expense.</span></span><span data-l="de">Den Monat planen.<br>Jede Ausgabe <span class="sq">festhalten.</span></span></h1>
+      <p class="lede"><span data-l="en">Repocket is a simple, easy budget planner and expense tracker. Give each category a budget, then log what you spend in a few seconds: type the amount, tap a category, done.</span><span data-l="de">Repocket ist ein einfacher Budgetplaner und Ausgabentracker. Gib jeder Kategorie ein Budget und halte Ausgaben in Sekunden fest: Betrag tippen, Kategorie antippen, fertig.</span></p>
       <div class="cta">
-        <a class="get" href="https://apps.apple.com/app/id6809761332"><span data-l="en">Download on the App Store</span><span data-l="de">Im App Store laden</span></a>
-        <span><span data-l="en">Free with 10 categories. One purchase unlocks the rest.</span><span data-l="de">Gratis mit 10 Kategorien. Ein Kauf schaltet den Rest frei.</span></span>
+        <a class="soonnote" href="#soon"><span class="dot" aria-hidden="true"></span><span data-l="en">Coming soon: Repocket 1.3 and iPad</span><span data-l="de">Bald da: Repocket 1.3 und iPad</span></a>
       </div>
     </div>
     <div class="sheet" id="log">
@@ -402,13 +425,22 @@ footer .end{margin-left:auto}
   </div>
 </section>
 
-<section class="band tilebg" id="how" data-reveal>
+<section class="band tilebg soon" id="soon" data-reveal>
+  <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
+  <div class="w">
+    <p class="kicker"><span data-l="en">Coming soon</span><span data-l="de">Bald da</span></p>
+    <h2><span data-l="en">Repocket 1.3, and Repocket for iPad.</span><span data-l="de">Repocket 1.3, und Repocket fürs iPad.</span></h2>
+    <p class="lede"><span data-l="en">Today Repocket tracks every expense and keeps a budget on any category. Next, it plans the whole month with you.</span><span data-l="de">Heute hält Repocket jede Ausgabe fest und führt ein Budget für jede Kategorie. Als Nächstes plant es mit dir den ganzen Monat.</span></p>
+    <div class="soongrid"><article class="s-plan"><h3><span data-l="en">Plan your month</span><span data-l="de">Plane deinen Monat</span></h3><p><span data-l="en">Add your income and bills, give each category a budget or a Saving up amount, and see what’s left to plan.</span><span data-l="de">Trag Einnahmen und Fixkosten ein, gib jeder Kategorie ein Budget oder einen Ansparbetrag und sieh, was noch zu planen ist.</span></p></article><article class="s-insights"><h3><span data-l="en">Insights</span><span data-l="de">Insights</span></h3><p><span data-l="en">See where this month’s money went, category by category.</span><span data-l="de">Sieh, wohin das Geld diesen Monat ging, Kategorie für Kategorie.</span></p></article><article class="s-tags"><h3><span data-l="en">Tags</span><span data-l="de">Tags</span></h3><p><span data-l="en">Mark expenses across categories, like a trip, and find them again in Search.</span><span data-l="de">Markiere Ausgaben über Kategorien hinweg, etwa eine Reise, und finde sie in der Suche wieder.</span></p></article><article class="s-ipad"><h3><span data-l="en">Repocket for iPad</span><span data-l="de">Repocket fürs iPad</span></h3><p><span data-l="en">Your list and the category you open, side by side on the big screen.</span><span data-l="de">Deine Liste und die geöffnete Kategorie nebeneinander auf dem großen Bildschirm.</span></p></article></div>
+  </div>
+</section>
+<section class="band" id="how" data-reveal>
   <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
   <div class="w split">
     <div class="art home" id="home">
-      <span class="hl"><span data-l="en">November so far</span><span data-l="de">November bisher</span></span>
+      <span class="hl"><span data-l="en">December so far</span><span data-l="de">Dezember bisher</span></span>
       <span class="ht" id="total" data-roll="1994.70">€1,994.70</span>
-      <span class="chipx">Settle day <b>Mon 30 Nov</b></span>
+      <span class="chipx">Settle day <b>Wed 30 Dec</b></span>
       <span class="bline"><span class="bar"><i style="--w:80%"></i></span>Budgets <b id="bleft">€468.87</b> left</span>
       <div class="tiles">
         <div class="tile p-olive" data-cat="Groceries" data-v="184.20" data-b="300"><svg class="gly" aria-hidden="true"><use href="#pk"/></svg><span class="tn">Groceries</span><b class="ta">€184.20</b><span class="bar"><i style="--w:61.4%"></i></span><span class="tf">€115.80 left</span><svg class="sew" aria-hidden="true"><rect/></svg></div>
@@ -425,7 +457,7 @@ footer .end{margin-left:auto}
   </div>
 </section>
 
-<section class="band" data-reveal>
+<section class="band tilebg" data-reveal>
   <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
   <div class="w pair">
     <div class="copy">
@@ -445,20 +477,20 @@ footer .end{margin-left:auto}
   </div>
 </section>
 
-<section class="band tilebg" data-reveal>
+<section class="band" data-reveal>
   <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
   <div class="w split">
     <div class="copy">
       <span class="tag"><svg width="14" height="16" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="12" height="9.5" rx="2.8" fill="currentColor"/><path d="M8.5 8V5.5a3.5 3.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-l="en">With the unlock</span><span data-l="de">Mit der Freischaltung</span></span>
-      <h2><span data-l="en">More than October? Now you’ll know.</span><span data-l="de">Mehr als im Oktober? Jetzt weißt du es.</span></h2>
+      <h2><span data-l="en">More than November? Now you’ll know.</span><span data-l="de">Mehr als im November? Jetzt weißt du es.</span></h2>
       <p class="lede"><span data-l="en">Stats puts your months side by side and ranks this month’s categories, biggest first.</span><span data-l="de">Die Statistik stellt deine Monate nebeneinander und ordnet die Kategorien dieses Monats, die größte zuerst.</span></p>
     </div>
     <div class="stats">
       <div class="card">
-        <div class="cyc" role="img" aria-label="Three bars: €2,453 in September, €2,381 in October, €1,995 in November so far, each split by category.">
-          <div class="col"><b>€2,453</b><div class="stack" style="--h:78;--i:0"><i class="p-sky" style="--f:950"></i><i class="p-lagoon" style="--f:142"></i><i class="p-olive" style="--f:399"></i><i class="p-plum" style="--f:94"></i><i class="p-berry" style="--f:96"></i><i class="p-rest" style="--f:772"></i></div><span>Sep</span></div>
-          <div class="col"><b>€2,381</b><div class="stack" style="--h:75.7;--i:1"><i class="p-sky" style="--f:950"></i><i class="p-lagoon" style="--f:237"></i><i class="p-olive" style="--f:412"></i><i class="p-plum" style="--f:94"></i><i class="p-berry" style="--f:91"></i><i class="p-rest" style="--f:597"></i></div><span>Oct</span></div>
-          <div class="col now"><b>€1,995</b><div class="stack" style="--h:63.4;--i:2"><i class="p-sky" style="--f:950"></i><i class="p-lagoon" style="--f:190"></i><i class="p-olive" style="--f:184"></i><i class="p-plum" style="--f:94"></i><i class="p-berry" style="--f:88"></i><i class="p-rest" style="--f:488"></i></div><span>Nov so far</span></div>
+        <div class="cyc" role="img" aria-label="Three bars: €2,453 in October, €2,381 in November, €1,995 in December so far, each split by category.">
+          <div class="col"><b>€2,453</b><div class="stack" style="--h:78;--i:0"><i class="p-sky" style="--f:950"></i><i class="p-lagoon" style="--f:142"></i><i class="p-olive" style="--f:399"></i><i class="p-plum" style="--f:94"></i><i class="p-berry" style="--f:96"></i><i class="p-rest" style="--f:772"></i></div><span>Oct</span></div>
+          <div class="col"><b>€2,381</b><div class="stack" style="--h:75.7;--i:1"><i class="p-sky" style="--f:950"></i><i class="p-lagoon" style="--f:237"></i><i class="p-olive" style="--f:412"></i><i class="p-plum" style="--f:94"></i><i class="p-berry" style="--f:91"></i><i class="p-rest" style="--f:597"></i></div><span>Nov</span></div>
+          <div class="col now"><b>€1,995</b><div class="stack" style="--h:63.4;--i:2"><i class="p-sky" style="--f:950"></i><i class="p-lagoon" style="--f:190"></i><i class="p-olive" style="--f:184"></i><i class="p-plum" style="--f:94"></i><i class="p-berry" style="--f:88"></i><i class="p-rest" style="--f:488"></i></div><span>Dec so far</span></div>
         </div>
         <div class="legend" aria-hidden="true"><span class="p-sky"><i></i>Rent</span><span class="p-lagoon"><i></i>Eating out</span><span class="p-olive"><i></i>Groceries</span><span class="p-plum"><i></i>Bills</span><span class="p-berry"><i></i>Utilities</span><span class="p-rest"><i></i>The rest</span></div>
       </div>
@@ -472,7 +504,7 @@ footer .end{margin-left:auto}
   </div>
 </section>
 
-<section class="band" data-reveal>
+<section class="band tilebg" data-reveal>
   <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
   <div class="w split">
     <div class="widgets" role="img" aria-label="The Spent widget in light and in dark: €1,994.70, with Rent, Eating out and Groceries.">
@@ -493,7 +525,7 @@ footer .end{margin-left:auto}
   </div>
 </section>
 
-<section class="band tilebg" id="covers" data-reveal>
+<section class="band" id="covers" data-reveal>
   <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
   <div class="w split">
     <div class="copy">
@@ -513,7 +545,7 @@ footer .end{margin-left:auto}
         </div>
         <p class="note"><b>Holiday</b> covered <b>Groceries</b> for <b>€45.50</b></p>
       </div>
-      <div class="card moves" role="img" aria-label="Settle day, Mon 30 Nov: Groceries to Holiday €45.50, Kids to Eating out €18.40 and Transport to Savings €60.00, all moved back.">
+      <div class="card moves" role="img" aria-label="Settle day, Wed 30 Dec: Groceries to Holiday €45.50, Kids to Eating out €18.40 and Transport to Savings €60.00, all moved back.">
         <div class="mv done" id="mv1"><span class="ring"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Groceries → Holiday</span><b>€45.50</b></div>
         <div class="mv done"><span class="ring"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Kids → Eating out</span><b>€18.40</b></div>
         <div class="mv done"><span class="ring"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Transport → Savings</span><b>€60.00</b></div>
@@ -522,7 +554,7 @@ footer .end{margin-left:auto}
   </div>
 </section>
 
-<section class="band" id="privacy" data-reveal>
+<section class="band tilebg" id="privacy" data-reveal>
   <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
   <div class="w">
     <div class="copy">
@@ -537,7 +569,7 @@ footer .end{margin-left:auto}
   </div>
 </section>
 
-<section class="band tilebg" id="price" data-reveal>
+<section class="band" id="price" data-reveal>
   <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
   <div class="w">
     <div class="split">
@@ -567,7 +599,7 @@ footer .end{margin-left:auto}
   </div>
 </section>
 
-<section class="band" data-reveal>
+<section class="band tilebg" data-reveal>
   <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
   <div class="w faq">
     <h2><span data-l="en">Questions</span><span data-l="de">Fragen</span></h2>
@@ -575,7 +607,7 @@ footer .end{margin-left:auto}
       <details><summary><span data-l="en">Does it connect to my bank?</span><span data-l="de">Verbindet es sich mit meiner Bank?</span></summary><p><span data-l="en">No, and it won’t. You type each expense in, which takes a few seconds. Your bank details never enter the app.</span><span data-l="de">Nein, und das bleibt so. Du tippst jede Ausgabe selbst ein, das dauert ein paar Sekunden. Deine Bankdaten kommen nie in die App.</span></p></details>
       <details><summary><span data-l="en">Is there a subscription?</span><span data-l="de">Gibt es ein Abo?</span></summary><p><span data-l="en">No. The app is free with 10 categories, and one purchase unlocks the rest for good.</span><span data-l="de">Nein. Die App ist gratis mit 10 Kategorien, und ein Kauf schaltet den Rest für immer frei.</span></p></details>
       <details><summary><span data-l="en">What happens if I never pay?</span><span data-l="de">Was passiert, wenn ich nie zahle?</span></summary><p><span data-l="en">Nothing changes. You keep logging, budgets, covers, settle day, search, import and export, and nothing you’ve entered is taken away.</span><span data-l="de">Nichts ändert sich. Eintragen, Budgets, Einspringen, Ausgleichstag, Suche, Import und Export bleiben dir, und nichts von dem, was du eingetragen hast, wird dir genommen.</span></p></details>
-      <details><summary><span data-l="en">iPad, Android, or shared with a partner?</span><span data-l="de">iPad, Android oder zu zweit?</span></summary><p><span data-l="en">Repocket is for iPhone today, and each Repocket belongs to one person.</span><span data-l="de">Repocket gibt es heute fürs iPhone, und jedes Repocket gehört einer Person.</span></p></details>
+      <details><summary><span data-l="en">iPad, Android, or shared with a partner?</span><span data-l="de">iPad, Android oder zu zweit?</span></summary><p><span data-l="en">Repocket for iPad is coming soon. There’s no Android version, and each Repocket belongs to one person.</span><span data-l="de">Repocket fürs iPad kommt bald. Eine Android-Version gibt es nicht, und jedes Repocket gehört einer Person.</span></p></details>
     </div>
     <div class="maker">
       <img class="avatar" src="assets/michel.jpg" alt="Michel Onwordi" width="96" height="96" loading="lazy" decoding="async">
@@ -591,7 +623,7 @@ footer .end{margin-left:auto}
   </div>
 </section>
 
-<section class="band tilebg close" data-reveal>
+<section class="band close" data-reveal>
   <svg class="hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 40V28Q600 -8 1200 28V40Z"/><path class="st" d="M0 37Q600 3 1200 37"/></svg>
   <div class="w">
     <svg class="mark" viewBox="16 -44 124 164" aria-hidden="true">
@@ -599,10 +631,9 @@ footer .end{margin-left:auto}
       <g class="cn c1"><circle cx="62" cy="62" r="8"/><circle cx="62" cy="62" r="3.6"/></g><g class="cn c2"><circle cx="78" cy="62" r="8"/><circle cx="78" cy="62" r="3.6"/></g><g class="cn c3"><circle cx="94" cy="62" r="8"/><circle cx="94" cy="62" r="3.6"/></g>
       <g class="pocket"><path class="body" d="M40 40h76v42c0 20-17 34-38 34s-38-14-38-34z"/><path class="mst" d="M48 52h60v30c0 15-13 26-30 26s-30-11-30-26z"/><rect class="flap" x="36" y="32" width="84" height="16" rx="8"/><circle class="rivet" cx="78" cy="40" r="3.2"/></g>
     </svg>
-    <h2><span data-l="en">Log an expense in seconds.</span><span data-l="de">Eine Ausgabe in Sekunden eintragen.</span></h2>
+    <h2><span data-l="en">Plan the month. Log in seconds.</span><span data-l="de">Monat planen. In Sekunden eintragen.</span></h2>
     <div class="cta">
-      <a class="get" href="https://apps.apple.com/app/id6809761332"><span data-l="en">Download on the App Store</span><span data-l="de">Im App Store laden</span></a>
-      <span><span data-l="en">iPhone. Free with 10 categories.</span><span data-l="de">iPhone. Gratis mit 10 Kategorien.</span></span>
+      <a class="soonnote" href="#soon"><span class="dot" aria-hidden="true"></span><span data-l="en">Repocket 1.3 and iPad are coming soon</span><span data-l="de">Repocket 1.3 und iPad kommen bald</span></a>
     </div>
   </div>
 </section>
