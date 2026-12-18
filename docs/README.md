@@ -32,9 +32,17 @@ renaming a doc.
 
 - [ADR index & conventions](adr/README.md) — Index of architecture decision records and the one-file-per-decision / supersede-not-edit conventions.
 
+### design/
+
+- [Design decisions](design/decisions.md) — The site's design decisions log, one entry per ruling, appended as each decision is made.
+
 ### design/2026-09-09-repocket-launch/
 
 - [Design handoff: Repocket landing site (2026-09-09)](design/2026-09-09-repocket-launch/README.md) — The binding design handoff for the Repocket marketing site — a complete static site under site/ with locked colors, type, copy, and section order; describes what to publish, which placeholders to resolve, and what verification acceptance means (Lighthouse ≥95/95, both languages render, reduced-motion respected).
+
+### design/site-1-3/board/
+
+- [Site board, new direction (2026-12-18)](design/site-1-3/board/README.md) — The approved design board for the site's new direction: three main-page directions (C approved), and Direction C applied to a blog post, a guide, the press kit and the icon.
 
 ### guide/
 

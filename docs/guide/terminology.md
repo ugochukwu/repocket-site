@@ -1,111 +1,181 @@
 ---
 title: Terminology
 summary: Repocket's binding domain language for code, docs, ADRs, bead titles, and PR text.
-updated: 2026-10-13
-status: draft
+updated: 2026-12-18
+status: living
 ---
 
 # Terminology
 
-Repocket's domain language. These terms are **binding**: use them exactly — in code
+Repocket's domain language. These terms are **binding**: use them exactly, in code
 (variables, types, functions, files), documentation, ADRs, commit messages, bead titles, and PR
 text. General industry terms (URL, HTML, CSS, HTTP, GitHub Pages, Lighthouse) are not defined
 here.
 
-**Status: draft, first pass.** Drawn from the shipped copy in
-[`docs/design/2026-09-09-repocket-launch/site/index.html`](../design/2026-09-09-repocket-launch/site/index.html)
-and its README. The site's copy is voice-locked by the brief — this doc records the vocabulary
-that copy commits to, so the four pages, this repo's code, and any future bead all name the same
-concepts the same way.
+**The site takes the app's words.** Michel chose this on 2026-12-18 (D2 in the
+[decisions log](../design/decisions.md)). For every word the site uses, this doc follows the app
+repo's `docs/guide/terminology.md` (2026-12-17). Where the two disagree, the app's doc wins and
+this one is corrected. Three things come from elsewhere:
+
+- The price and the tagline come from master's `index.html` (the price card and the `h1`).
+- German words come from the app's `TRANSLATION.md` or master's `data-l="de"` copy, and are
+  never written fresh. Many of the app's German words are still marked provisional there.
+- Site-only terms (the site payload, How to, the press kit, the page names) are this repo's own.
+
+The first pass of this doc (2026-10-13) was drawn from the launch design handoff. Its words for
+the app (pocket, debt, the settle day, a ledger for what's left to settle) are retired below.
 
 ## Product identity
 
-- **Repocket**: the product name; iPhone app; free with 3 pockets, $3.99 once for the rest (one-time unlock).
-  English copy prices the unlock in US dollars (`$3.99`), German copy in euros (`4,99 €`).
-  Tagline: "An app that helps you settle." Not "Re-pocket", not "RePocket", not
-  "repocket.app" as a name (that is the domain; the app is Repocket).
+- **Repocket**: the product name; an iPhone app, "a simple, easy budget planner and expense
+  tracker" (German "ein einfacher Budgetplaner und Ausgabentracker"). Tagline: "Plan the month.
+  Track every expense." (German "Den Monat planen. Jede Ausgabe festhalten."). Not "Re-pocket",
+  not "RePocket", not "repocket.app" as a name (that is the domain; the app is Repocket).
+- **Price**: Repocket is free with 10 categories. **Repocket Unlocked** is the one-time
+  purchase that adds the rest, at €14.99 once (German "14,99 € einmal"). English and German
+  copy both price it in euros. Copy says "Repocket Unlocked" for the product and "the unlock" in
+  a sentence ("you buy the unlock once"); German says "Repocket Unlocked" and "die
+  Freischaltung". It is one purchase: never "Pro", "Premium" or "subscription".
+- **Release names**: copy names what ships today without a version. **Repocket 1.3** names the
+  coming release, and **Repocket for iPad** (German "Repocket fürs iPad") the iPad app. Plan your
+  month, Insights, tags and iPad are 1.3: they appear only in the coming-soon close and the
+  Coming soon section, never as shipping features.
 
-## Domain objects (from the app; kept consistent on this site)
+## App words
 
-- **Pocket**: a named place money is set aside: a pocket or sub-account at the bank, a line in a
-  spreadsheet, an envelope, or the share you hold for someone else. The primary domain object
-  (e.g. Groceries, Vacation, Kids, Home). Never "envelope", "bucket", "category", or "account".
-- **Debt**: an amount one pocket owes another because the other pocket covered for it (Vacation
-  covers for Groceries, so Groceries owes Vacation). Since 1.0.1 the app renders it as
-  `<Pocket B> covered <Pocket A>`, the pocket that paid first, with the amount and its since date;
-  English copy says it the same way (see [App copy vocabulary](#app-copy-vocabulary)). Never
-  "loan", "iou", "transaction", "expense", "balance".
-- **Log**: the act of recording a debt at the checkout ("paid from Vacation, covering for
-  Groceries", the Log sheet's labels since 1.0.1). Both a noun (the log surface in the app) and a
-  verb (to log a debt; English copy says "log a cover"). Never "add", "capture", "record" for the
-  primary action.
-- **Move back** / **return** / **settle** — three moments of the same act: transfer the money
-  at the bank to zero out the debt, then tap the row settled in the app. The site's copy uses
-  all three; keep the phrasing per the brief, do not collapse them.
-- **Widget**: the Home Screen widget with the "To settle" summary ("$165.50 to settle") and the
-  settle tap. Uses the same words as the app.
+The words the site uses for what the app does, as the app says them. German is given where the
+app or master's copy has it.
 
-## App copy vocabulary
+- **Category** (German "Kategorie", plural "Kategorien"): a named place money goes, such as
+  Groceries, Holiday, Kids or Home. A person names their categories, and the app gives each one
+  its own colour. The app's code calls it a pocket (D-94); the site never does. **Pocket** may
+  appear only in listing and search copy, where people already search with it: a bank's own
+  product name ("C24 Pockets"), or a post's target search phrase. The same holds for
+  **envelope**, which the app keeps for marketing and research: "Envelopes in a drawer" names a
+  way people budget, never a category. Never "bucket", "account" or "wallet" for a category.
+- **Expense** (German "Ausgabe"): one spend a person logs, with an amount, a category and a day.
+  The site's copy says expense ("Track every expense"); the app's own copy says "spend" ("Log a
+  spend"). Never "transaction".
+- **Log** (German "eintragen"): to record an expense, or a cover, in the app: "log what you
+  spend", "Log a cover". The **Log widget** is the free widget with a button to log. Never "add",
+  "capture" or "record" for the primary action.
+- **Budget** (German "Budget"): a category's spending amount for the month, which caps what it
+  spends. "Give each category a budget." The screen that lists them is **Budgets**. A category's
+  amount is never "a plan".
+- **Saving up** (German "Ansparen"; the amount is "Ansparbetrag"): the other kind of a
+  category's amount, which sets money aside toward a goal. "A budget or a Saving up amount".
+- **Plan** (German "Plan", plural "Pläne"): the month's plan, everything a person sets out for
+  one month: income, bills, each category's budget or Saving up amount, and what is left to plan.
+  "Plan the month", **Plan your month** (German "Plane deinen Monat", 1.3). Plan always means the
+  whole month's, never one category's amount.
+- **Income** (German "Einnahmen"): what comes in each month (1.3). Not "salary", "pay" or
+  "payday".
+- **Bill** / **Bills** (German "Fixkosten"): a planned spend inside its category that comes round
+  on its due days, such as rent or a phone contract. Never "subscription" for a bill, and never
+  "standing order" (a bill moves no money).
+- **Cover** / **covered**: when one category pays for an expense another category should have
+  paid. "Holiday covered Groceries for €45.50": the category that paid comes first. A logged one
+  is "a cover" ("Log a cover"). German copy has no single word for it: it says which category paid
+  ("welche Kategorie gezahlt hat"; the app's Log sheet reads "von Savings"). Never "borrow",
+  "loan", "IOU" or "owe".
+- **To settle**: what is still open between categories after covers: "€165.50 to settle", "what's
+  left to settle".
+- **Move back** / **moved back**: the move a person makes at their bank to return money to the
+  category that covered: "a short list of what to move back". Repocket never moves money; the
+  person moves it and ticks it in the app.
+- **Settle** (German "ausgleichen"): to make the moves that bring two categories square.
+- **Square** (German "ausgeglichen"): the state after settling, with nothing left between two
+  categories: "Everything is square." ("Alles ausgeglichen.").
+- **Settle up** (German "Ausgleichen"): the screen where a person ticks off the moves that bring
+  their categories square. It is any day the person chooses, never a date (the app's D-182,
+  2026-12-16). Copy says "Settle up" for the screen and "when you settle up" in a sentence. Never
+  "settle day", "settle date", "Ausgleichstag", "once a month" or payday framing.
+- **Overview**: the app's first tab and its screen since 1.2 (the app called it Home before).
+- **Insights**: the app's tab for where the month's money went, from 1.3 (the app in the store
+  today calls it Stats). Not "analytics".
+- **Tag** (German "Tag", plural "Tags", 1.3): a word a person puts on an expense to group
+  expenses across categories, such as a trip. An expense has one category and any number of tags.
+  Not "label", "hashtag" or "subcategory".
+- **Widget**: a Home Screen widget, in the app's words. Copy today: "A widget shows this month's
+  total and your biggest categories, with a button to log the next expense."
 
-Since 1.0.1 (owner decision 2026-10-12, app bead repocket-mwd8) the app says the facts above in
-other words, and the site's English copy follows it. A visitor never reads borrow, owe or debt:
-one pocket "covered" another, and whatever is still open is "to settle". The domain terms above
-stay the names in this repo's docs, code and beads. German copy keeps its own wording.
+The app's code and docs keep their own domain terms (pocket, entry, borrow, return, debt). Use
+them only when quoting the app repo, never in site copy:
 
-The direction rule: "X owes Y" reads "Y covered X", because Y is the pocket that paid. The pocket
-that paid comes first.
-
-| Domain term | What the English copy says | Example |
-|-------------|----------------------------|---------|
-| borrow | cover, covered | "Log the cover", the Log switch "Cover / Move back" |
-| debt, "X owes Y" | "Y covered X" | "Vacation covered Groceries for $45.50, since Wednesday." |
-| owed (a total) | to settle | the Home and widget title "To settle", "$165.50 to settle" |
-| the Log sheet's two pockets | paid from, covering for | "Amount, paid from, covering for." |
-| a debt flipping | the direction flips | "Repocket warns you before the direction flips." |
-| asking Siri for the total | what's left to settle | "What's left to settle in Repocket?", "You have $165.50 to settle, 2 in all." |
-
-Return, move back and settle keep their meaning and stay in English copy.
+| App code term | What the site says |
+|---------------|--------------------|
+| pocket | category |
+| entry | expense, or a cover or a move back |
+| borrow | cover, covered |
+| return | move back, moved back |
+| debt, "X owes Y" | "Y covered X" |
+| owed (a total) | to settle |
+| unlock | Repocket Unlocked, the unlock |
+| Settle day (`SettleDay*`) | Settle up |
 
 ## Voice constraints (binding on all site copy)
 
 - Every visible string is inline in the HTML as an `<span data-l="en">` / `<span data-l="de">`
   pair. Never add a string in only one language; a missing `data-l` counterpart is a bounce.
-  The owner-approved exceptions are English-only spans with no German counterpart yet (the two
-  English bank chips, and the How to links in each nav and footer and at the top of
-  `support.html`, owner 2026-10-13), and the How to pages, which are English only and carry no
-  `data-l` spans until a German version is commissioned.
-- German amounts use a comma (`3,99 €`), never a dot. German dates follow the design file's
+  The exceptions are the bank product names in the main page's chips (Monzo Pots, Revolut Vaults,
+  Starling Spaces, C24 Pockets), which are proper names and carry no `data-l` pair, and the How
+  to pages, which are English only and carry no `data-l` spans.
+  This describes the pages on master today. Since 2026-12-18 English and German move to separate
+  URLs (`/de/...`) with hreflang on every page (see the [decisions log](../design/decisions.md));
+  each page follows this rule until it moves.
+- German amounts use a comma (`14,99 €`), never a dot. German dates follow the design file's
   format (e.g. `Sa 5 Sep`, `Fr 28 Aug`), never a locale-mixed variant.
 - No hype, no superlatives ("best", "amazing", "revolutionary", "ultimate", "powerful"), no
   emoji, no trailing dots (…).
 - No em dashes and no en dashes anywhere in committed copy. Use commas, parentheses, colons,
   or separate sentences.
-- Never call the app a "budget tracker" or "expense tracker". Say what it is: "a ledger for
-  what's left to settle, between pockets, accounts or people."
+- Say what Repocket is: "a simple, easy budget planner and expense tracker" (the direction set
+  2026-12-18 on epic repocket-site-tlt).
+- Headlines lead with the solution: no question openers ("Paid with the wrong card?") and no
+  payday framing (owner, 2026-12-18).
 - Describe only what Repocket is and does. Copy never states what it lacks, what is missing, or
-  what is "not yet" or "for now" (owner rule, 2026-10-05). It does not mention which
-  languages the app offers. Statements of data practice in `privacy.html` are the one exception, kept where they
-  are legally meaningful.
+  what is "not yet" or "for now" (owner rule, 2026-10-05). It does not mention which languages
+  the app offers. The exceptions:
+    - statements of data practice in `privacy.html`, kept where they are legally meaningful;
+    - "no bank login" in the main page's meta description and JSON-LD (owner, 2026-11-30);
+    - a post whose target search is a bank-connection negation ("budget app without bank sync",
+      "Haushaltsbuch App ohne Bankverbindung") may carry that phrase in its title, meta
+      description and URL only; its body describes what is there (owner, 2026-12-18).
+
+  Never "no subscription" or "ohne Abo" anywhere new: sharing will be a subscription, so copy
+  says Repocket Unlocked is one purchase.
 
 ## This repo's own structural vocabulary
 
-- **Site payload** — the five HTML files (`index.html`, `privacy.html`, `support.html`,
-  `press.html`, `impressum.html`), the How to pages under `how-to/`, `assets/`, and `.nojekyll`
-  at the repo root: the actual thing GitHub
-  Pages serves. Not "the build" (there is no build step) or "the deploy" (that is what Pages
-  does with the payload).
+- **Site payload**: the HTML pages at the repo root (`index.html`, `privacy.html`,
+  `support.html`, `press.html`, `impressum.html`, `404.html`), the How to pages under `how-to/`,
+  `assets/`, and `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
+  build step) or "the deploy" (that is what Pages does with the payload).
 - **How to**: the guide section at `/how-to/`. The **hub** (`how-to/index.html`, "Two ways to
-  use Repocket.") links two **guides**: the **everyday guide** (`how-to/everyday.html`, pockets at
-  the bank, Vacation covers for Groceries) and the **people guide** (`how-to/people.html`, money
-  you hold for people, Nia and My money). English only for now; every page's nav and footer link
-  the hub. Written "How to" in copy (two words, no hyphen); `how-to` only in paths.
+  use Repocket.") links two **guides**: the **everyday guide** (`how-to/everyday.html`) and the
+  **people guide** (`how-to/people.html`). Both still show the 1.0 app, so since 2026-11-20
+  (master 89fcdbf) no page links them and they are out of the sitemap until they are redone.
+  Epic repocket-site-tlt rebuilds the section as short product guides in English and German.
+  Written "How to" in copy (two words, no hyphen); `how-to` only in paths.
+- **Blog** and **post**: the blog at `/blog/` holds the posts written from the SEO content plan;
+  a post links the guide it relates to (owner, 2026-12-18).
+- **Press kit**: `press.html` and the files under `assets/press/`. Like the How to pages, no page
+  links it since 2026-11-20 (master 89fcdbf) until it is redone.
+- **Coming-soon note**: the pill on the main page that reads "Coming soon: Repocket 1.3 and iPad"
+  (German "Bald da: Repocket 1.3 und iPad") and links the Coming soon section. The
+  **coming-soon close** is the same note at the end of a post or a guide, linking the main page
+  and the related guide. Until 1.3 ships, every page closes with it instead of an App Store
+  link (owner, 2026-12-18).
 - **Screen slot**: a fixed image path a page shows a phone screen from (for example
   `assets/screens/how-to/people-log.webp`). The page's markup and alt text describe the final
   screen, so a new capture replaces the file and nothing else.
-- **Design handoff** — the frozen brief and its `site/` reference copy under
+- **Design handoff**: the frozen brief and its `site/` reference copy under
   [`docs/design/2026-09-09-repocket-launch/`](../design/2026-09-09-repocket-launch/). This is
   the definition of done for the launch bead.
-- **Lockup** — a fixed composition of a mark plus text that must stay grouped as one unit:
+- **Board**: an approved design board checked in under `docs/design/`, such as
+  [`docs/design/site-1-3/board/`](../design/site-1-3/board/README.md) (Direction C, 2026-12-18).
+  Its `.dc.html` artboards are references for the implementation beads, never shipped pages.
+- **Lockup**: a fixed composition of a mark plus text that must stay grouped as one unit:
   never split across a wrap, never re-ordered, never restyled so the pieces read as two
   independent elements. Two lockups ship on this site today, both in the header of
   `index.html`: the **brand lockup** (`.brand-lockup`) pairs the Repocket brand link with the
@@ -115,22 +185,32 @@ Return, move back and settle keep their meaning and stay in English copy.
   grouping constraint is visible from the class name. Never "logo group", "brand block", or
   "badge" for these compositions.
 - **App Store badge**: the `.store` pill link reading "Download on the App Store" / "Im App
-  Store laden", in the hero and the final CTA of `index.html`. It opens the live listing in the
-  same tab, in its storefront-neutral form `https://apps.apple.com/app/id6809761332`, so every
-  visitor lands on their own country's store; `press.html` and the closer of each How to guide
-  link the same URL. The nav carries no store button.
+  Store laden". It links the storefront-neutral listing `https://apps.apple.com/app/id6809761332`,
+  so every visitor lands on their own country's store. No page shows it until 1.3 ships: the
+  coming-soon close takes its place (owner, 2026-12-18). The main page keeps the listing URL only
+  as the JSON-LD `downloadUrl`.
 - **Placeholder**: a value in the shipped copy that resolves to something real later; one is
   known today:
     - `hello@getrepocket.com`: the contact address on privacy, support, and press. Ensure the
       inbox is configured before publishing.
 
-## Deprecated — do not use
+## Deprecated: do not use
+
+The site's bans follow the app's "Banned in app copy" list where it applies to the site.
 
 | Banned term | Use instead |
 |-------------|-------------|
-| envelope, bucket, category (for a pocket) | pocket |
-| iou, loan, transaction, expense (for a debt) | debt (docs); the [App copy vocabulary](#app-copy-vocabulary) in English copy |
-| balance, budget (for what the app tracks) | debt (docs); the [App copy vocabulary](#app-copy-vocabulary) in English copy |
-| borrow, borrowed, owe, owes, owed, owing, debt, lent (in English copy, alt text and meta, since 2026-10-12) | cover, covered, to settle, as in the [App copy vocabulary](#app-copy-vocabulary) |
+| pocket (for a category, outside listing and search copy) | category |
+| envelope, bucket, account, wallet (for a category) | category |
+| transaction (for an expense) | expense; in the app's code, entry |
+| loan, IOU (for a cover) | cover, covered |
+| borrow, borrowed, owe, owes, owed, owing, debt, lent (in copy, alt text and meta) | cover, covered, to settle, move back |
+| balance (for anything Repocket shows) | to settle, budget, or what's left |
+| plan (for one category's amount) | budget, Saving up amount |
+| settle day, settle date, Ausgleichstag, "once a month", payday (for Settle up) | Settle up, when you settle up, Ausgleichen |
+| salary, pay, payday (for income) | income |
+| Pro, Premium, subscription (for the unlock) | Repocket Unlocked, the unlock |
+| "no subscription", "ohne Abo" | Repocket Unlocked is one purchase |
+| a ledger for what's left to settle (as what the app is) | a simple, easy budget planner and expense tracker |
 | Re-pocket, RePocket, repocket.app (as the product name) | Repocket |
-| feed / follow / discover (any social-network framing) | — none of these apply; the app is single-user |
+| feed / follow / discover (any social-network framing) | none of these apply |
