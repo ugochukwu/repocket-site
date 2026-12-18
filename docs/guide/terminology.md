@@ -129,8 +129,8 @@ them only when quoting the app repo, never in site copy:
 - Every page ships in English and German at its own URL: English at `/<page>`, German at
   `/de/<page>`, with hreflang on both (since 2026-12-18, see the
   [decisions log](../design/decisions.md)). Never add a string to one twin only; a German twin
-  missing a line its English page has is a bounce. The main page, privacy, support and impressum
-  have moved. Until their beads move them, the press kit and the How to pages are English only.
+  missing a line its English page has is a bounce. The main page, privacy, support, impressum and
+  the How to pages have moved. Until its bead moves it, the press kit is English only.
 - German amounts use a comma (`14,99 €`), never a dot. German dates follow the design file's
   format (e.g. `Sa 5 Sep`, `Fr 28 Aug`), never a locale-mixed variant.
 - No hype, no superlatives ("best", "amazing", "revolutionary", "ultimate", "powerful"), no
@@ -159,19 +159,20 @@ them only when quoting the app repo, never in site copy:
   `support.html`, `press.html`, `impressum.html`, `404.html`), their German twins under `de/`,
   the How to pages under `how-to/`, `assets/`, and `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
   build step) or "the deploy" (that is what Pages does with the payload).
-- **How to**: the guide section at `/how-to/`. The **hub** (`how-to/index.html`, "Two ways to
-  use Repocket.") links two **guides**: the **everyday guide** (`how-to/everyday.html`) and the
-  **people guide** (`how-to/people.html`). They still show the 1.0 app, so since 2026-11-20
-  (master 89fcdbf) the main page, support, privacy and impressum no longer link them (only the
-  press kit and the How to pages link each other) and they are out of the sitemap until they are
-  redone.
-  Epic repocket-site-tlt rebuilds the section as short product guides in English and German.
-  Written "How to" in copy (two words, no hyphen); `how-to` only in paths.
+- **How to**: the guide section at `/how-to/` (German `/de/how-to/`), short product guides in
+  English and German, linked from every page's nav and footer. The **hub** (`how-to/index.html`,
+  "Repocket, step by step.") links each **guide**; the first is the **categories guide**
+  (`how-to/set-up-budget-categories.html`, "Set up your budget categories in a minute."). The
+  1.0 **everyday guide** (`how-to/everyday.html`) and **people guide** (`how-to/people.html`) are
+  retired: their URLs are short pages that send visitors on, the everyday guide's to the
+  categories guide and the people guide's to the hub until its successor exists (bead
+  repocket-site-tlt.8). Written "How to" in copy (two words, no hyphen), German "Anleitungen"
+  (one guide is "Anleitung"); `how-to` only in paths.
 - **Blog** and **post**: the blog at `/blog/` holds the posts written from the SEO content plan;
   a post links the guide it relates to (owner, 2026-12-18).
-- **Press kit**: `press.html` and the files under `assets/press/`. Like the How to pages, since
-  2026-11-20 (master 89fcdbf) only the How to pages link it, and it is out of the sitemap until
-  it is redone (bead repocket-site-tlt.6).
+- **Press kit**: `press.html` and the files under `assets/press/`. Since 2026-11-20 (master
+  89fcdbf) no linked page links it, and it is out of the sitemap until it is redone (bead
+  repocket-site-tlt.6).
 - **Coming-soon note**: the pill on the main page that reads "Coming soon: Repocket 1.3 and iPad"
   (German "Bald da: Repocket 1.3 und iPad") and links the Coming soon section. The
   **coming-soon close** is the same note at the end of a post or a guide, linking the main page
