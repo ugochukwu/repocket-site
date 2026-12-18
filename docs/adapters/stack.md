@@ -74,7 +74,9 @@ bead at a time, so until every page has moved the site has two kinds of page:
   (masked, transparent corners; bead repocket-site-tlt.3 says how):
   `assets/app-icon.webp` (216 px, `cwebp -q 90 -alpha_q 100`) for every header, footer and
   coming-soon close image; `assets/favicon-32.png` and `assets/favicon-16.png` for the favicon
-  links; and `assets/apple-touch-icon.png` (180 px), flattened onto `icon.json`'s navy background
+  links; `favicon.ico` at the root (16, 32 and 48 px PNG frames, Pillow's ICO writer) for
+  browsers that ask for `/favicon.ico` without reading the links, and no page links it; and
+  `assets/apple-touch-icon.png` (180 px), flattened onto `icon.json`'s navy background
   gradient because iOS paints transparent corners black. Resample with premultiplied alpha.
   `assets/ring-open.svg` is the open ring, the Arc, Ahead and Coin layers with `icon.json`'s paths
   and fills, shown by the link preview. `assets/mark-on-light.svg` is the mugo mark in the
