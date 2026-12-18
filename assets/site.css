@@ -332,3 +332,64 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media (max-width:1000px){.soon-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.soon-head{grid-template-columns:minmax(0,1fr)}.soon-ring{display:none}}
 @media (max-width:560px){.soon-list{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* The press kit (press.html and de/press.html), from the board's Press artboard: the stage with
+   the tagline, the one-line description and the app icon, then the facts, the downloads and the
+   press contact on the ground. Every class here is the press kit's own. */
+.press-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(32px,4.4vw,64px);align-items:center;padding-top:clamp(20px,2.8vw,40px);padding-bottom:clamp(64px,8vw,120px)}
+.press-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.press-hero h1{font-size:clamp(2.75rem,1.6rem + 4.2vw,5.25rem);line-height:.98;letter-spacing:-.035em;color:var(--on-stage-strong)}
+.press-line{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:720px;padding:22px 24px;border-radius:24px;background:var(--stage-chip)}
+.press-line .label{font:700 .8125rem/1.3 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--on-stage2)}
+.press-line .line{font-size:clamp(1.125rem,1rem + .5vw,1.3125rem);line-height:1.45;color:var(--on-stage-strong)}
+.press-line button{padding:4px 0;border:0;background:none;cursor:pointer;font:600 1rem/1.3 var(--text);color:var(--stage-accent)}
+.press-line button:hover{text-decoration:underline}
+.press-line button[hidden]{display:none}
+.press-icon{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.press-icon img{width:240px;height:240px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.press-icon figcaption{font:500 .9375rem/1.3 var(--text);color:var(--on-stage2)}
+@media (max-width:860px){
+  .press-hero{grid-template-columns:minmax(0,1fr)}
+  .press-icon{flex-direction:row;justify-content:flex-start;gap:16px}
+  .press-icon img{width:96px;height:96px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
+}
+
+.press-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0}
+.press-facts .tile,.press-downloads .tile,.press-contact .tile{border-radius:24px;padding:24px}
+.press-facts .tile{display:flex;flex-direction:column;gap:8px}
+.press-facts dt{font:700 .8125rem/1.3 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.press-facts dd{margin:0;font-size:1rem;line-height:1.4;color:var(--ink2)}
+.press-facts dd.value{font:700 1.5rem/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.press-facts dd .fig{font-weight:700;color:var(--ink)}
+@media (max-width:1000px){.press-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.press-facts{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+.press-downloads{padding-top:clamp(36px,2.8vw,40px)}
+.press-downloads h2,.press-contact h2{font-size:clamp(1.75rem,1.4rem + 1.2vw,2.25rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
+.press-download{display:flex;flex-direction:column;gap:14px;color:var(--ink);text-decoration:none}
+.press-download .art{height:120px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.press-download .art-icon{background:var(--stage)}
+.press-download .art-icon img{width:84px;height:84px;border-radius:22%;box-shadow:0 0 0 1px rgba(234,242,255,.18)}
+.press-download .art-text{background:var(--ground);flex-direction:column;align-items:stretch;gap:10px;padding:0 22px}
+.press-download .art-text i{height:8px;border-radius:4px;background:var(--ink3)}
+.press-download .art-text i:first-child{width:70%;background:var(--ink)}
+.press-download .art-text i:nth-child(2){width:90%}.press-download .art-text i:nth-child(3){width:80%}.press-download .art-text i:nth-child(4){width:60%}
+.press-download .name{font:700 1.25rem/1.2 var(--display);letter-spacing:-.01em}
+.press-download .sub{font-size:.9375rem;line-height:1.45;color:var(--ink2)}
+.press-download .files{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.press-download .files a{padding:8px 14px;border-radius:999px;background:var(--ground);color:var(--ink);font:600 .9375rem/1.2 var(--text);text-decoration:none}
+.press-download .files a:hover{background:var(--raised)}
+a.press-download.press-zip{justify-content:space-between;background:var(--coral);color:var(--on-coral)}
+.press-zip .zip{font-size:2.75rem;font-weight:800;line-height:1}
+.press-zip .zip-copy{display:flex;flex-direction:column;gap:6px}
+.press-zip .sub{color:inherit;opacity:.9}
+a.press-zip:hover{filter:brightness(1.06)}
+
+.press-contact{padding-top:clamp(36px,2.8vw,40px)}
+.press-contact .tile{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.press-contact h2{margin-bottom:4px}
+.press-contact p{font-size:1.0625rem;line-height:1.55;color:var(--ink2)}
+.press-contact a{color:var(--coral);font-weight:600;text-decoration:none}
+.press-contact a:hover{color:var(--ink);text-decoration:underline}
+/* The German tagline runs longer, so its h1 is a step smaller to keep "Jede Ausgabe festhalten." on one line on a desktop. */
+.press-hero h1:lang(de){font-size:clamp(2.375rem,1.2rem + 3.7vw,4.5rem)}

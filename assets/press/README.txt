@@ -1,5 +1,5 @@
 Repocket press kit
-Updated 14 October 2026
+Updated 18 December 2026
 
 What is in the ZIP
 
@@ -7,33 +7,27 @@ README.txt
   This file.
 
 facts/
-  fact-sheet.txt   The facts: platform, pricing, developer, launch date and details.
-  copy.txt         A short and a long description, ready to quote.
-
-screenshots/en-US/
-  The App Store frames, the app screens and the Home Screen widgets, in US dollars (PNG).
-
-videos/with-words/
-  Square by payday (21:9), in US dollars and in euros, each with its poster frame (MP4, PNG).
-  No sound.
-videos/wordless/
-  Payday wheel (21:9): the same clip with no words, for your own voice-over (MP4). No sound.
-
-illustrations/
-  Four scenes (All square, Settled, Pay with any card, Two pockets, one tap),
-  each at 21:9, 16:9 and 3:2 (PNG).
+  fact-sheet.txt   The facts: platform, price, next release, maker and launch date.
+  copy.txt         The tagline, a short and a long description, ready to quote.
 
 brand/
-  The app icon in full colour (SVG, and a 1024 × 1024 PNG) and its three layers
-  for Icon Composer and motion (SVG).
-  Colours: Ink #241B5E, Coral #FF5C39, Green #1FA588, Marigold #FFC947, Lilac #F4F1FF.
-  Type: Bricolage Grotesque for headlines, Outfit for text. Both free on Google Fonts.
+  repocket-app-icon-1024.png
+    The app icon, 1024 x 1024 PNG with transparent corners, exported from the app's
+    Icon Composer file.
+  repocket-app-icon-layer-coin.svg, -bars.svg, -ahead.svg, -arc.svg
+    The icon's four layers, front to back: Coin, Bars, Ahead and Arc (SVG, 1024 x 1024),
+    for Icon Composer and motion. The tile behind them is a navy gradient,
+    #0E2E5C at the top to #04193A at the foot.
+  Colours: Navy #0A2853, Coral #FF5C39, Ground #E9EFF7, Marigold #FFC947.
+  Type: Outfit for headlines and text, Bricolage Grotesque for the Repocket wordmark,
+  Recursive for figures. All free on Google Fonts.
 
 Using these files
-Use them for editorial coverage of Repocket. Keep the icon and illustrations as they are, and credit Repocket. For anything else, or more material, get in touch.
+Use them for editorial coverage of Repocket. Keep the icon as it is, and credit Repocket.
+For anything else, or more material, get in touch.
 
 Press contact
-Michel Onwordi (Mugoworks), independent developer in Germany.
-hello@getrepocket.com · Review codes for the unlock on request.
+Michel Onwordi (mugo works), independent developer in Germany.
+hello@getrepocket.com · Review codes for Repocket Unlocked on request.
 
 Online: https://getrepocket.com/press.html

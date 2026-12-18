@@ -129,8 +129,8 @@ them only when quoting the app repo, never in site copy:
 - Every page ships in English and German at its own URL: English at `/<page>`, German at
   `/de/<page>`, with hreflang on both (since 2026-12-18, see the
   [decisions log](../design/decisions.md)). Never add a string to one twin only; a German twin
-  missing a line its English page has is a bounce. The main page, privacy, support and impressum
-  have moved. Until their beads move them, the press kit and the How to pages are English only.
+  missing a line its English page has is a bounce. The main page, privacy, support, impressum and
+  the press kit have moved. Until their bead moves them, the How to pages are English only.
 - German amounts use a comma (`14,99 €`), never a dot. German dates follow the design file's
   format (e.g. `Sa 5 Sep`, `Fr 28 Aug`), never a locale-mixed variant.
 - No hype, no superlatives ("best", "amazing", "revolutionary", "ultimate", "powerful"), no
@@ -169,9 +169,10 @@ them only when quoting the app repo, never in site copy:
   Written "How to" in copy (two words, no hyphen); `how-to` only in paths.
 - **Blog** and **post**: the blog at `/blog/` holds the posts written from the SEO content plan;
   a post links the guide it relates to (owner, 2026-12-18).
-- **Press kit**: `press.html` and the files under `assets/press/`. Like the How to pages, since
-  2026-11-20 (master 89fcdbf) only the How to pages link it, and it is out of the sitemap until
-  it is redone (bead repocket-site-tlt.6).
+- **Press kit** (German "Pressematerial", the name master's former `data-l="de"` copy gave it):
+  `press.html`, its German twin `de/press.html`, and the files under `assets/press/`. Redone in
+  Direction C (bead repocket-site-tlt.6), it is linked from the footer of every page on the page
+  template and is in the sitemap again.
 - **Coming-soon note**: the pill on the main page that reads "Coming soon: Repocket 1.3 and iPad"
   (German "Bald da: Repocket 1.3 und iPad") and links the Coming soon section. The
   **coming-soon close** is the same note at the end of a post or a guide, linking the main page
@@ -228,8 +229,8 @@ them only when quoting the app repo, never in site copy:
   Store laden". It links the storefront-neutral listing `https://apps.apple.com/app/id6809761332`,
   so every visitor lands on their own country's store. Until 1.3 ships, pages carry no App Store
   badge or link: the coming-soon close takes its place (owner, 2026-12-18). On master the main
-  page already shows none and keeps the listing URL only as its JSON-LD `downloadUrl`; the
-  unlinked press kit still has a "Get the app" link and an "App Store" link until it is redone.
+  page already shows none and keeps the listing URL only as its JSON-LD `downloadUrl`, and the
+  press kit shows none.
 - **Placeholder**: a value in the shipped copy that resolves to something real later; one is
   known today:
     - `hello@getrepocket.com`: the contact address on privacy, support, and press. Ensure the

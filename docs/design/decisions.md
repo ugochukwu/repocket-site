@@ -204,3 +204,22 @@ still open.
 - **Rejected:** not recorded.
 - **Values:** the lines as they stand in `de/index.html`.
 - **Canvas:** none; bead repocket-site-tlt.4.
+
+## Press kit: the board's top, without the Screens tile (2026-12-18)
+
+- **Chosen:** the press kit follows the board's Press artboard: the tagline, the one-line
+  description with a Copy button, the app icon, the four facts, and the downloads App icon (the
+  1024 Default export and the four layers), Fact sheet and copy, and Everything (one ZIP). Under
+  them sit the press contact and the coming-soon close. The Screens tile is left out until
+  Repocket 1.3 captures exist; the payday video, the illustrations, the 1.0 screens and the
+  pocket icon files leave the kit. The nav is the one every page on the template has (Price,
+  Privacy, the language switch), not the board's Guides, Blog and Press, which link pages that
+  are not there.
+- **Why:** bead repocket-site-tlt.6. The board's note on the press kit says the Screens tile
+  promises light and dark, English and German captures, which wait for 1.3; shipping the 1.0
+  screens would show the retired app.
+- **Rejected:** the 1.0 screens under the Screens tile; a Dark icon download (the board shows
+  only the Default icon).
+- **Values:** German name "Pressematerial". The ZIP is committed as
+  `assets/press/repocket-press-kit.zip`.
+- **Canvas:** artboard Press; the board's press note.

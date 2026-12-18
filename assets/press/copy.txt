@@ -1,8 +1,11 @@
 Repocket: short and long copy
-Updated 12 October 2026
+Updated 18 December 2026
+
+Tagline
+Plan the month. Track every expense.
 
 Short description
-Spend from whatever's handy. Repocket keeps the tally, and on payday it shows you exactly what to move back.
+Repocket is a simple, easy budget planner and expense tracker for iPhone: give each category a budget, then log each expense in a few seconds.
 
 Long description
-Repocket helps you settle, between pockets, accounts or the people you hold money for. Spend from whatever's handy, log it in a line, and Repocket keeps a running tally of which pocket covered which. On payday it shows exactly what to move back, and one tap marks it settled. Made independently by Michel Onwordi (Mugoworks) in Germany. No bank login and no account; entries sync through your private iCloud.
+Repocket is a simple, easy budget planner and expense tracker for iPhone. Give each category a budget, then log what you spend in a few seconds: type the amount, tap a category, done. You name the categories, and Repocket gives each one its own colour so you can spot it without reading. When one category pays for another, pick which category paid, and Repocket remembers until you settle up. A widget shows this month's total and your biggest categories, with a button to log the next expense. Repocket is free with 10 categories, and Repocket Unlocked is one purchase. Made by Michel Onwordi (mugo works) in Germany. Repocket 1.3 and Repocket for iPad are coming soon.
