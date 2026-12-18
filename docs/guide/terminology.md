@@ -151,8 +151,8 @@ them only when quoting the app repo, never in site copy:
 ## This repo's own structural vocabulary
 
 - **Site payload**: the HTML pages at the repo root (`index.html`, `privacy.html`,
-  `support.html`, `press.html`, `impressum.html`, `404.html`), the How to pages under `how-to/`,
-  `assets/`, and `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
+  `support.html`, `press.html`, `impressum.html`, `404.html`), their German twins under `de/`,
+  the How to pages under `how-to/`, `assets/`, and `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
   build step) or "the deploy" (that is what Pages does with the payload).
 - **How to**: the guide section at `/how-to/`. The **hub** (`how-to/index.html`, "Two ways to
   use Repocket.") links two **guides**: the **everyday guide** (`how-to/everyday.html`) and the
