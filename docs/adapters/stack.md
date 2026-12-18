@@ -42,7 +42,9 @@ bead at a time, so until every page has moved the site has two kinds of page:
   close, and the footer. Its last part is the main page's own: the hero with the open ring
   (`assets/ring-open.svg`) framing the month's total and the category split, the field of category
   tiles, one card per idea (what's left, Stats, the widget, a cover, the bank login, the price),
-  the questions and the Coming soon section. Changing it changes every page on the template, so
+  the questions and the Coming soon section, whose four cards each open on a drawing (the plan
+  ring, Insights, a tag, the iPad split view) in the dark token values. Changing it changes every
+  page on the template, so
   render all of them.
 - `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
   comments say what to fill in and what stays. It is linted like every page, and it renders at
@@ -174,8 +176,8 @@ cheapest first.
   spot-tweak inline styles that the design brief locks in; both rules would flag on
   design-locked markup that cannot change.
 - render: serve the site locally (see **Run the app** below) and load the changed page(s) in a
-  browser. For a static site whose only motion is CSS (the main page's hero ring and category
-  split) and `press.html`'s small script, the running page IS the test. There is no headless test
+  browser. For a static site whose only motion is CSS (the main page's hero ring, category split
+  and Coming soon plan ring) and `press.html`'s small script, the running page IS the test. There is no headless test
   runner yet.
 
 ## Quality gate (the CI mirror)
@@ -208,8 +210,10 @@ locally before trusting the check, per the kit's usual practice:
   dark, and follow the language switch both ways. Take a screenshot of each changed page at each
   width, as evidence.
 - The main page has no script. Its hero ring turns in and the category split grows on load, in
-  CSS, and both stay still under `prefers-reduced-motion`: emulate reduced motion in DevTools and
-  confirm the page is fully rendered with no animation. Its questions are `<details>`: open each.
+  CSS, and the Coming soon section's plan ring turns in as it scrolls into view (a scroll-driven
+  CSS animation, where the browser supports one). All three stay still under
+  `prefers-reduced-motion`: emulate reduced motion in DevTools and confirm the page is fully
+  rendered with no animation. Its questions are `<details>`: open each.
 - `press.html` has its own small script: three screenshot tabs, a Copy description button, and
   muted looping videos that it starts itself (or leaves paused, with controls, under
   `prefers-reduced-motion`). Click each tab, use the copy button, and confirm the videos play.
