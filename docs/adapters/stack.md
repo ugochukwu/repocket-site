@@ -24,7 +24,12 @@ Pages share one stylesheet and start from one page template
 ([ADR-0001](../adr/2026-12-18-shared-stylesheet-and-page-template.md)). Pages move onto them one
 bead at a time, so until every page has moved the site has two kinds of page:
 
-- **On the page template:** `privacy.html`. It links `/assets/site.css` and carries no `<style>`.
+- **On the page template:** `privacy.html`, `support.html` and `impressum.html`, and their German
+  twins `de/privacy.html`, `de/support.html` and `de/impressum.html`. They link `/assets/site.css`
+  and carry no `<style>` and no `<script>`. Each language has its own URL (English at `/<page>`,
+  German at `/de/<page>`, `<html lang="de">`), so they carry no `data-l` spans and no language
+  script: the nav's language switch links the twin, and each page has a self canonical and the
+  same hreflang trio (`en`, `de`, `x-default` on the English URL).
 - **Self-contained:** every other page, with its own inline `<style>` (and `<script>` where it
   has one), as described below.
 
@@ -40,8 +45,11 @@ bead at a time, so until every page has moved the site has two kinds of page:
   in the same change.
 
 - `index.html`, `privacy.html`, `support.html`, `press.html`, `impressum.html`: the five pages the
-  site ships. `privacy.html` is on the page template; the other four are self-contained (inline
-  `<style>` and `<script>`), until their beads move them.
+  site ships, plus the German twins of the legal and support pages under `de/`. `privacy.html`,
+  `support.html` and `impressum.html` (and their twins) are on the page template; `index.html` and
+  `press.html` are self-contained (inline `<style>` and `<script>`), until their beads move them.
+  Until `de/index.html` exists, the twins' brand, Price and coming-soon links point at the English
+  main page.
 - `how-to/index.html`, `how-to/everyday.html`, `how-to/people.html`: the How to hub and its two
   guides, served at `/how-to/`. Self-contained (inline `<style>`, no `<script>` at all) and
   English only (German deferred, owner 2026-10-13), so they carry no `data-l` spans and no
@@ -113,8 +121,9 @@ bead at a time, so until every page has moved the site has two kinds of page:
   links stay on `press-kit-2026-10-12`, and the ZIP link moves to `press-kit-2026-10-14`.
 - `sitemap.xml` lists the linked root pages: `index.html` (as `https://getrepocket.com/`),
   `privacy.html`, `support.html` and `impressum.html`; `robots.txt` points crawlers at it. The
-  How to hub and guides and the press kit (`press.html`) stay out of it, and no linked page
-  links to them, until they are redone; a page linked again means an entry added back. Each
+  German twins under `de/` are not in it yet: bead repocket-site-tlt.13 adds them with their
+  language alternates. The How to hub and guides and the press kit (`press.html`) stay out of
+  it, and no linked page links to them, until they are redone; a page linked again means an entry added back. Each
   `<lastmod>` is the date of the last commit that touched that page,
   `git log -1 --format=%ad --date=short -- <page>`, refreshed from `git log` whenever the
   sitemap is next updated.
