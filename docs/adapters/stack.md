@@ -1,7 +1,7 @@
 ---
 title: Stack adapter
 summary: Every command an agent runs against Repocket-site's code — build, test, lint, the CI-mirror quality gate, running the site, and the UI render check.
-updated: 2026-10-19
+updated: 2026-12-18
 status: living
 ---
 
@@ -87,12 +87,13 @@ URL until a custom domain is added.
   and published as the GitHub release `press-kit-<date>`, which the page's download links point at.
   A later release can carry only the rebuilt ZIP: the payday wheel MP4s are unchanged, so their
   links stay on `press-kit-2026-10-12`, and the ZIP link moves to `press-kit-2026-10-14`.
-- `sitemap.xml` lists every page above (the five root pages and the three How to pages, the hub
-  as `https://getrepocket.com/how-to/`, the URL the site's own links use), and `robots.txt`
-  points crawlers at it. Each `<lastmod>` is the date of the last commit that touched that
-  page, `git log -1 --format=%ad --date=short -- <page>`; a page added or removed means an
-  entry added or removed, and the dates are refreshed from `git log` when the sitemap is next
-  updated.
+- `sitemap.xml` lists the linked root pages: `index.html` (as `https://getrepocket.com/`),
+  `privacy.html`, `support.html` and `impressum.html`; `robots.txt` points crawlers at it. The
+  How to hub and guides and the press kit (`press.html`) stay out of it, and no linked page
+  links to them, until they are redone; a page linked again means an entry added back. Each
+  `<lastmod>` is the date of the last commit that touched that page,
+  `git log -1 --format=%ad --date=short -- <page>`, refreshed from `git log` whenever the
+  sitemap is next updated.
 - `.nojekyll` — **required** at the repo root. GitHub Pages' legacy build type runs Jekyll by
   default, and this repo's docs (`docs/**/*.md`) carry `---` frontmatter that Jekyll would
   otherwise try to build into pages. `.nojekyll` disables that processing entirely so Pages
@@ -177,6 +178,6 @@ locally before trusting the check, per the kit's usual practice:
 - **Docs index** — the generated list in `docs/README.md` is built from each doc's frontmatter.
   Regenerate with `scripts/gen-doc-index` after adding or renaming a doc under `docs/`.
 - **Link preview**: `assets/og.png` is a screenshot of `docs/og/og.html` (the mark over the
-  tagline in Bricolage Grotesque 800 at 52px, white on `#241B5E`). Edit the HTML, then run
+  1.1 headline in Outfit 700, ink on the light ground `#F4F1FF`, with one line under it). Edit the HTML, then run
   `scripts/render-og` (Python Playwright with its Chromium) to rewrite `assets/og.png` at
   1200×630, and look at the result before committing.
