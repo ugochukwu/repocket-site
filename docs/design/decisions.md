@@ -215,7 +215,9 @@ still open.
   each card's title and text, which are unchanged. The plan ring turns in as it scrolls into view
   and stays still under reduced motion. Four columns from 1321px wide, two from 681px, one below.
 - **Why:** Michel asked for the Coming soon section to carry visuals like the old page; bead
-  repocket-site-tlt.4 had dropped them without a ruling.
+  repocket-site-tlt.4 had dropped them without a ruling. Michel approved the four German text
+  alternatives, written from master's German words, and the expense notes "Azulejo tiles" and
+  "Pingo Doce" stay as they are on `/de/`: they are the person's own notes.
 - **Rejected:** the text-only cards.
 - **Values:** the panel `#0A1B35`, its inner cards `#162A4B`, ink `#EAF2FF`, and the dark paints.
 - **Canvas:** none; master 6be283e's `#soon`, bead repocket-site-tlt.16.
@@ -223,17 +225,17 @@ still open.
 ## Main page: the categories' lede says you choose (2026-12-18)
 
 - **Chosen:** the field of colour's lede reads "Each category gets its own colour and an icon to
-  match its name, and you can pick another colour whenever you like." (German "Jede Kategorie
-  bekommt eine eigene Farbe und ein Symbol passend zu ihrem Namen, und du kannst jederzeit eine
-  andere Farbe wählen."). The heading above it already says "Categorise your spending." (German
+  match its name, and you can pick another colour or icon whenever you like." (German "Jede
+  Kategorie bekommt eine eigene Farbe und ein Symbol passend zu ihrem Namen, und du kannst
+  jederzeit eine andere Farbe oder ein anderes Symbol wählen."). The heading above it already says "Categorise your spending." (German
   "Ordne deine Ausgaben in Kategorien."), so the lede does not repeat it.
 - **Why:** Michel asked for the lede to say you categorise your spending and can personalise a
   category's colour and icon if you choose to. True to the app: every category gets a paint
   automatically and the palette row picks another (the app's R-DS-30, in the store's 1.1); its
-  icon is worked out from its name (the app's D-125, release 1.2). The category menu's Icon item,
-  which picks another icon, is also on release 1.2, so the lede offers the colour pick only until
-  Michel rules on the icon pick.
+  icon is worked out from its name, and the category menu's Icon item picks another (the app's
+  D-125, both release 1.2). Michel ruled the lede describes icons as 1.2 has them, and approved
+  the German line and "Symbol" for icon.
 - **Rejected:** "You name the categories, and Repocket gives each one its own colour so you can
-  spot it without reading."
+  spot it without reading."; a colour-only pick, true to the store's 1.1.
 - **Values:** none.
 - **Canvas:** none; bead repocket-site-tlt.16.
