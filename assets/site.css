@@ -35,7 +35,7 @@
   --stage-accent:#FF7A59; --stage-chip:rgba(234,242,255,.1); --stage-line:rgba(234,242,255,.35);
 
   /* Type scale for pages other than the main page: the stage title, the prose heading, the lede. */
-  --h1-page:clamp(2.5rem,1.6rem + 3.6vw,4.5rem); --h2-page:clamp(1.625rem,1.3rem + 1vw,2.125rem); --lede:clamp(1.125rem,1rem + .4vw,1.3125rem);
+  --h1-page:clamp(2.125rem,1.4rem + 3.2vw,4.5rem); --h2-page:clamp(1.625rem,1.3rem + 1vw,2.125rem); --lede:clamp(1.125rem,1rem + .4vw,1.3125rem);
   --radius-tile:30px; --pad-tile:26px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -68,7 +68,10 @@ html{scroll-behavior:smooth}
 /* A page that still carries both languages inline shows only the one on <html data-lang>. */
 [data-lang="en"] [data-l="de"],[data-lang="de"] [data-l="en"]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--body)/1.5 var(--text);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
+/* Headings are Outfit 700: only Outfit 400 to 700 is self-hosted in assets/fonts, so 700 is what
+   renders; the CSS says so rather than asking for an 800 that is not there. Long German compounds
+   ("Datenschutzerklärung") hyphenate where the element's lang allows it, and break as a last resort. */
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 h3{font-size:1.5rem;letter-spacing:-.02em;line-height:1.15}
 p{margin:0;text-wrap:pretty}
 a{color:inherit}
@@ -124,7 +127,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 
 /* Prose: long-form text in a readable column (legal pages, posts, guides). */
 .page{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(64px,8vw,100px)}
-.prose{max-width:760px;font-size:1.125rem;line-height:1.6}
+.prose{max-width:760px;font-size:1.125rem;line-height:1.6;overflow-wrap:break-word}
 .prose p{margin:0 0 16px;color:var(--ink2)}
 .prose p b,.prose p strong{color:var(--ink)}
 .prose h2{font-size:var(--h2-page);line-height:1.1;letter-spacing:-.02em;margin:44px 0 12px}
@@ -165,7 +168,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .soon-close img{width:72px;height:72px;border-radius:17px;flex:none}
 .soon-close p{margin:0}
 .soon-close .soon-copy{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
-.soon-close .soon-title{font:800 1.375rem/1.25 var(--display);color:var(--on-stage-strong)}
+.soon-close .soon-title{font:700 1.375rem/1.25 var(--display);color:var(--on-stage-strong)}
 .soon-close .soon-line{font-size:1.0625rem;line-height:1.45;color:var(--on-stage2)}
 .soon-close a.soon-action{flex:none;padding:12px 20px;border-radius:999px;background:#FF5C39;color:#FFFFFF;font:600 1rem/1 var(--text);text-decoration:none}
 .soon-close a.soon-action:hover{filter:brightness(1.06)}

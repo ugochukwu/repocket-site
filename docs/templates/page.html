@@ -15,6 +15,11 @@
     the app's string catalog, never written fresh.
   - Leave out a nav link, the language switch or an hreflang pair until the page it points at
     exists; never link a page that is not there.
+  - Set lang on whatever carries German text: <html lang="de"> on a German twin, or lang="de" on
+    each data-l="de" element of a page that still carries both languages. Headings hyphenate
+    long German words (hyphens:auto), which only works where the browser knows the language.
+  - Fonts: only Outfit 400 to 700 is self-hosted in /assets/fonts, so headings are set at 700.
+    Asking for 800 renders 700 anyway; a heavier weight needs its font file added first.
   - Styling lives in /assets/site.css only. A page adds no <style> of its own except for
     drawings that belong to that page alone.
 -->
