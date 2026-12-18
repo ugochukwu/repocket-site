@@ -213,7 +213,8 @@ them only when quoting the app repo, never in site copy:
   Coin and Bars. The **open ring** is the icon without the Bars layer and without its tile
   (`assets/ring-open.svg`), drawn large as decoration on the stage and the link preview. The
   site shows the icon as `assets/app-icon.webp` (headers, footers, the coming-soon close), the
-  favicons `assets/favicon-32.png` and `assets/favicon-16.png`, and `assets/apple-touch-icon.png`.
+  favicons `assets/favicon-32.png`, `assets/favicon-16.png` and the root `favicon.ico`, and
+  `assets/apple-touch-icon.png`.
   It replaced the **pocket mark** (the retired `assets/mark.svg`), which no page shows. Not
   "logo". The mugo mark (`assets/mark-on-light.svg`) is mugo works' own, not the app icon.
 - **Lockup**: a fixed composition of a mark plus text that must stay grouped as one unit:
