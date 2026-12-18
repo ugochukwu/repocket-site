@@ -65,8 +65,6 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* A page that still carries both languages inline shows only the one on <html data-lang>. */
-[data-lang="en"] [data-l="de"],[data-lang="de"] [data-l="en"]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--body)/1.5 var(--text);-webkit-font-smoothing:antialiased}
 /* Headings are Outfit 700: only Outfit 400 to 700 is self-hosted in assets/fonts, so 700 is what
    renders; the CSS says so rather than asking for an 800 that is not there. Long German compounds
@@ -118,11 +116,6 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .site-nav a.soonlink{padding:12px 20px;border-radius:999px;background:var(--coral);color:var(--on-coral);font-weight:600}
 .stage .site-nav a.soonlink{background:#FF5C39;color:#FFFFFF}
 .site-nav a.soonlink:hover{color:#FFFFFF;filter:brightness(1.06)}
-/* The in-page language switcher of pages that still carry both languages (hidden while each
-   page's SHOW_LANGUAGE_SWITCHER is false). */
-.lang{display:flex;padding:3px;border-radius:999px;background:var(--stage-chip);gap:2px}
-.lang button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font:600 13px var(--text);color:var(--on-stage)}
-.lang button[aria-pressed="true"]{background:var(--on-stage);color:var(--stage)}
 @media (max-width:900px){
   .site-nav{margin-left:0;width:100%}
 }
@@ -187,3 +180,155 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .site-footer .brand{color:var(--ink);font-size:1.125rem}
 .site-footer .brand img{width:28px;height:28px}
 .mugo-credit-row{width:100%;display:flex;padding-top:18px;margin-top:6px;border-top:1px solid var(--hair)}
+
+/* The main page (index.html and de/index.html): Direction C's hero on the stage, the field of
+   category tiles, one card per idea, the questions and the Coming soon section. Every class here
+   is the main page's own, so the pages on the template above do not move. */
+
+/* The hero: the h1 (its first line is the eyebrow), the lede, the coming-soon note, and the open
+   ring framing the month's total. On a phone the note drops below the ring (DirectionCPhone). */
+.stage-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(560px,40vw);grid-template-areas:"copy ring" "soon ring";column-gap:40px;row-gap:24px;align-items:center;padding-top:clamp(20px,2.8vw,40px);padding-bottom:clamp(64px,7.6vw,110px)}
+.hero-copy{grid-area:copy;align-self:end;display:flex;flex-direction:column;gap:24px}
+.stage-hero h1{font-size:clamp(2.875rem,7.5vw - 10px,6rem);line-height:.96;letter-spacing:-.035em;color:var(--on-stage-strong);text-wrap:wrap;hyphens:manual;-webkit-hyphens:manual}
+.stage-hero h1 .hero-kicker{display:block;margin-bottom:24px;font:600 clamp(.875rem,.8rem + .3vw,1rem)/1.3 var(--text);letter-spacing:0;color:var(--on-stage2)}
+.stage-hero .lede{font-size:clamp(1.0625rem,.95rem + .45vw,1.3125rem);line-height:1.5;color:var(--on-stage2);max-width:24em}
+.stage-hero .soonnote{grid-area:soon;align-self:start;justify-self:start}
+/* The German lines run longer than the English ones, so the German h1 is sized to keep
+   "Den Monat planen." on one line in the copy column. */
+.stage-hero h1:lang(de){font-size:clamp(2.5rem,6.1vw - 9px,5rem)}
+/* The ring and the readout inside it. The readout scales with the ring (container units), so it
+   stays inside the arc from the phone's 300px ring to the desktop's 560px. */
+.hero-ring{grid-area:ring;position:relative;width:100%;aspect-ratio:844/804;container-type:inline-size}
+.hero-ring>img{position:absolute;inset:0;width:100%;height:100%}
+.ring-readout{position:absolute;left:52.4%;top:48%;transform:translate(-50%,-50%);width:48%;display:flex;flex-direction:column;align-items:center;gap:calc(.6cqw + 1px);text-align:center}
+.ring-readout .label{font:500 calc(1.6cqw + 7px)/1.25 var(--text);color:var(--on-stage2)}
+.ring-readout .total{font-size:calc(7.3cqw + 5px);font-weight:800;line-height:1.05;color:var(--on-stage-strong)}
+.ring-readout .caption{margin-top:4px;font:500 14px/1.3 var(--text);color:var(--on-stage2);text-wrap:balance}
+@container (max-width:420px){.ring-readout .caption{display:none}}
+/* The category split: the month's spending by category, in the dark paints, which read on the
+   navy stage in light and dark alike (Rent sky, Eating out lagoon, Groceries olive, the rest). */
+.split{display:flex;gap:calc(.4cqw + 1px);width:calc(31.5cqw + 23px);margin-top:calc(1.5cqw + 2px)}
+.split i{flex:var(--f);height:calc(1.15cqw + 3.5px);border-radius:5px}
+.split .s-sky{background:#86C0F8}.split .s-lagoon{background:#32A0C5}.split .s-olive{background:#7B8935}.split .s-rest{background:rgba(234,242,255,.22)}
+@media (prefers-reduced-motion:no-preference){
+  .hero-ring>img{animation:ring-in 1.2s var(--ease) both}
+  .split i{transform-origin:left;animation:split-in .7s var(--ease) both}
+  .split i:nth-child(2){animation-delay:.08s}.split i:nth-child(3){animation-delay:.16s}.split i:nth-child(4){animation-delay:.24s}
+}
+@keyframes ring-in{from{opacity:0;transform:rotate(-28deg) scale(.94)}to{opacity:1;transform:none}}
+@keyframes split-in{from{transform:scaleX(0)}to{transform:none}}
+/* The main page's nav carries "What's coming"; on a phone the hero's note takes its place. */
+@media (max-width:560px){.site-nav a.soonlink{display:none}}
+@media (max-width:860px){
+  .stage-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "ring" "soon";row-gap:0}
+  .hero-copy{gap:14px}
+  .stage-hero h1 .hero-kicker{margin-bottom:14px}
+  .stage-hero h1{font-size:clamp(2.875rem,1.6rem + 5.4vw,4.5rem)}
+  .stage-hero h1:lang(de){font-size:clamp(2.5rem,1.2rem + 5vw,4rem)}
+  .stage-hero h1 br.br-wide{display:none}
+  .hero-ring{width:clamp(280px,77vw,440px);justify-self:center;margin-top:22px}
+  .stage-hero .soonnote{justify-self:center;margin-top:20px}
+}
+
+/* Sections on the ground */
+.home-section{padding-top:clamp(20px,4.4vw,64px)}
+.home-section h2,.faq h2{font-size:clamp(2rem,1.2rem + 3.3vw,3.75rem);letter-spacing:-.03em;line-height:1.02}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 40px;margin-bottom:clamp(14px,1.8vw,26px)}
+.section-head p{font-size:clamp(1.0625rem,.98rem + .3vw,1.1875rem);line-height:1.5;color:var(--ink2);max-width:26em}
+@media (max-width:860px){.section-head{flex-direction:column;align-items:flex-start}}
+
+/* The field of colour: one category tile per category, and the tile for the next one. */
+.field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.field .category-tile .glyph{width:34px;height:27px}
+.cat-copy{display:flex;flex-direction:column;gap:4px}
+.cat-name{font:600 clamp(.9375rem,.85rem + .35vw,1.25rem)/1.25 var(--text)}
+.cat-amount{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.5rem);font-weight:800;line-height:1.1}
+.cat-note{font:600 clamp(.8125rem,.78rem + .2vw,.9375rem)/1.3 var(--text);opacity:.85}
+.cat-note b{font-weight:800}
+/* A tile line for a feature that is not in the store yet carries the coming-soon dot and word
+   (Saving up, 1.3: Michel, 2026-12-18). */
+.soon-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--on-paint) 16%,transparent);font:600 .75rem/1.2 var(--text)}
+.soon-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--marigold);flex:none}
+.next-tile{background:var(--tile);color:var(--ink);border:2px dashed var(--ink3)}
+.next-tile .plus{font:500 34px/27px var(--text)}
+.next-tile .cat-note{color:var(--ink2);opacity:1;font-weight:500}
+@media (max-width:700px){.field{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* One card per idea: what's left, Stats, the widget, a cover, the bank login and the price. */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:clamp(14px,3.9vw,56px)}
+.idea{display:flex;flex-direction:column;gap:12px}
+.idea h3{margin-top:6px;font-size:clamp(1.3125rem,1.2rem + .4vw,1.5rem);letter-spacing:-.02em;line-height:1.15}
+.idea p{font-size:1rem;line-height:1.5;color:var(--ink2)}
+.idea .art{min-height:62px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px}
+.art-left{align-items:baseline!important;min-height:52px!important}
+.art-left .fig{font-size:2.375rem;font-weight:800;line-height:1}
+.art-left span:last-child{font:600 1.0625rem/1 var(--text)}
+.budget-bar{height:10px;border-radius:5px;background:var(--raised);overflow:hidden}
+.budget-bar i{display:block;width:var(--w);height:100%;border-radius:5px;background:var(--olive)}
+.art-months{align-items:flex-end!important}
+.art-months i{width:40px;height:var(--h);border-radius:8px;background:var(--rest)}
+.art-months i.now{background:var(--ink)}
+.art-months span{margin-left:4px;font:700 .875rem/1 var(--text);color:var(--ink2)}
+.mini-widget{display:flex;flex-direction:column;padding:9px 16px;border-radius:18px;background:var(--stage);color:var(--on-stage-strong)}
+.mini-widget span{font-size:.75rem;line-height:1.3;color:var(--on-stage2)}
+.mini-widget b{font-size:1.3125rem;font-weight:800;line-height:1.2}
+.log-button{width:42px;height:42px;border-radius:50%;background:var(--coral);color:var(--on-coral);display:flex;align-items:center;justify-content:center}
+.cat-pill{padding:9px 14px;border-radius:999px;background:var(--p);color:var(--on-paint);font:600 .9375rem/1.2 var(--text)}
+.art-cover svg path{stroke:var(--ink)}
+.art-cover .fig{margin-left:auto;font-size:1.1875rem;font-weight:800}
+.chip{padding:9px 14px;border-radius:999px;background:var(--ground);font:600 .9375rem/1.2 var(--text)}
+.idea.price{background:var(--stage);color:var(--on-stage)}
+.idea.price h3{color:var(--on-stage-strong)}
+.idea.price p,.idea.price .once{color:var(--on-stage2)}
+.idea.price .art{align-items:baseline}
+.idea.price .fig{font-size:2.75rem;font-weight:800;line-height:1;color:var(--on-stage-strong)}
+.idea.price .once{font:600 1.0625rem/1 var(--text)}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .cards{grid-template-columns:minmax(0,1fr);gap:10px}
+  .idea{padding:22px}
+  .idea .art{gap:8px}
+  .cat-pill,.chip{padding:8px 12px;font-size:.875rem}
+  .art-cover svg{width:26px}
+  .art-cover .fig{font-size:1.0625rem}
+}
+
+/* Questions, and the note from the maker. */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding-top:clamp(56px,6.7vw,96px)}
+.faq h2{grid-column:1/-1}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--tile);border-radius:24px;padding:0 24px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:600 1.125rem/1.35 var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--raised);display:flex;align-items:center;justify-content:center;font:500 1.25rem/1 var(--text);transition:transform .2s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;font-size:1.0625rem;line-height:1.55;color:var(--ink2)}
+.maker{display:flex;flex-direction:column;gap:14px}
+.maker .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.maker h3{font-size:1.5rem}
+.maker p{font-size:1.0625rem;line-height:1.55;color:var(--ink2)}
+.maker .by{color:var(--ink);font-weight:600;font-size:1rem}
+.maker a{color:var(--coral);text-decoration:none}
+.maker a:hover{text-decoration:underline}
+@media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+
+/* Coming soon: what Repocket 1.3 brings, on the stage's navy, where the page closes. The
+   coming-soon note in the hero and the nav's "What's coming" link here. */
+.soon-band{position:relative;margin-top:clamp(64px,8vw,120px);background:var(--stage);color:var(--on-stage);overflow:hidden}
+.soon-band .w{position:relative;padding-top:clamp(72px,8.5vw,128px);padding-bottom:clamp(56px,7vw,104px)}
+.soon-edge{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(30px,4.2vw,60px);display:block;pointer-events:none}
+.soon-edge path{fill:var(--ground)}
+.soon-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px}
+.soon-ring{width:clamp(200px,22vw,320px);height:auto;margin-right:clamp(0px,3vw,48px)}
+.soon-band .kicker{display:inline-flex;align-items:center;gap:10px;font:600 clamp(.875rem,.8rem + .3vw,1rem)/1.3 var(--text);color:var(--on-stage2)}
+.soon-band .kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold)}
+.soon-band h2{margin-top:18px;max-width:12em;font-size:clamp(2rem,1.2rem + 3.3vw,3.75rem);letter-spacing:-.03em;line-height:1.02;color:var(--on-stage-strong)}
+.soon-band .lede{margin-top:18px;max-width:30em;font-size:clamp(1.0625rem,.98rem + .3vw,1.1875rem);line-height:1.5;color:var(--on-stage2)}
+.soon-list{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(32px,4vw,56px) 0 0;padding:0;list-style:none}
+.soon-list li{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:24px;background:var(--stage-chip)}
+.soon-list h3{font-size:1.25rem;color:var(--on-stage-strong)}
+.soon-list p{font-size:1rem;line-height:1.5;color:var(--on-stage2)}
+@media (max-width:1000px){.soon-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.soon-head{grid-template-columns:minmax(0,1fr)}.soon-ring{display:none}}
+@media (max-width:560px){.soon-list{grid-template-columns:minmax(0,1fr);gap:10px}}

@@ -128,3 +128,79 @@ still open.
 - **Values:** the note reads "Coming soon: Repocket 1.3 and iPad" (German "Bald da: Repocket 1.3
   und iPad").
 - **Canvas:** artboard Main, ruling 6; artboards PostEN, PostDE and Guide.
+
+## Main page: the Coming-soon cards become the pill (2026-12-18)
+
+- **Chosen:** the four drawn Coming-soon cards (Plan your month, Insights, Tags, Repocket for
+  iPad) leave the page's top. The hero's coming-soon note and the nav's "What's coming" link a
+  compact Coming soon section on the stage's navy, where the page closes, which names the four
+  in words only.
+- **Why:** Direction C as approved (D1): "the four Coming-soon cards shrink to the pill"; the
+  bead asks for the pill to link a coming-soon section or page.
+- **Rejected:** keeping the four drawn cards on the main page.
+- **Values:** the note reads "Coming soon: Repocket 1.3 and iPad" (German "Bald da: Repocket 1.3
+  und iPad"); the section keeps `id="soon"`, which every page's "What's coming" links.
+- **Canvas:** artboards DirectionC and DirectionCPhone; the board's note on C.
+
+## Main page: the board's cuts stand, the ways to log stay (2026-12-18)
+
+- **Chosen:** the sections Direction C does not draw stay off the main page: the "Went over? It
+  just tells you." headline (the Eating out tile shows "€40.40 over"), the second Categorise lede,
+  the bank chips, the moves drawing and "Repocket never moves money", the three bank-login
+  details, the price slip and both tier lists, and the closing line "Plan the month. Log in
+  seconds." The ways to log come back as one line on the widget card: "You can also log from the
+  Log widget, the Lock Screen, Control Centre or the Action button, all free." The questions and
+  the maker note stay.
+- **Why:** Michel, asked how the cut sections should go: cut them, but keep the ways to log. The
+  detail moves to the guides and the posts (the board's note on C).
+- **Rejected:** keeping every section of the earlier page; cutting the ways to log as well.
+- **Values:** the ways-to-log line is master's keypad hint, English and German, unchanged.
+- **Canvas:** artboard DirectionC; bead repocket-site-tlt.4.
+
+## Main page: the lede names the app, a card title says budget (2026-12-18)
+
+- **Chosen:** the hero lede opens again with "Repocket is a simple, easy budget planner and
+  expense tracker." (German "Repocket ist ein einfacher Budgetplaner und Ausgabentracker."), and
+  the what's-left card reads "Give a category a budget. Know what's left." (German "Gib einer
+  Kategorie ein Budget. Wissen, was übrig ist.").
+- **Why:** Michel, for the SEO goal on the main page: the board's shorter lede left no body
+  sentence naming the app as a budget planner and expense tracker, and no heading said budget.
+- **Rejected:** the board's lede without its first sentence, and the card title "Know what's
+  left before you spend."
+- **Values:** none.
+- **Canvas:** artboard DirectionC; bead repocket-site-tlt.4's SEO notes.
+
+## Main page: the Stats card leads with a statement (2026-12-18)
+
+- **Chosen:** the Stats card's title reads "Your months, side by side." (German "Deine Monate,
+  nebeneinander.").
+- **Why:** the solution-first ruling (Michel's ruling 5) bans question openers; the board's
+  "More than November? Now you'll know." is one. Copy call by the orchestrator under that ruling.
+- **Rejected:** "More than November? Now you'll know."
+- **Values:** none.
+- **Canvas:** artboard DirectionC.
+
+## Main page: the Saving up tile stays, marked coming soon (2026-12-18)
+
+- **Chosen:** the Holiday tile keeps "Saving up €80 a month" and carries a small coming-soon
+  marker, the note's marigold dot and "Coming soon" (German "Bald da").
+- **Why:** Michel: Saving up is not in the App Store yet, but the tile stays. The marker keeps the
+  page true to the rule that only shipping features appear outside the coming-soon note and
+  section.
+- **Rejected:** dropping the tile, or showing Saving up as shipping.
+- **Values:** marker dot `--marigold`, as on the coming-soon note.
+- **Canvas:** artboard DirectionC.
+
+## Main page: the German lines without a source are approved (2026-12-18)
+
+- **Chosen:** the 13 German lines of `/de/` that had no source in master's German copy, the app's
+  `TRANSLATION.md` or this repo's terminology are approved as proposed: the meta and JSON-LD
+  description (with "Kein Bank-Login", the bank-login exception in German), the hero's caption and
+  text alternative, "Urlaub" for Holiday, "80 € im Monat ansparen", "Neue Kategorie" for "Your
+  next category", "10 gratis, mit Repocket Unlocked so viele, wie du brauchst", "übrig" and
+  "drüber" on the tiles, "bis zum Ausgleichen" on the cover card, the text alternatives of the
+  Stats, widget and cover drawings, and "Okt · Nov · Dez".
+- **Why:** Michel approved them all.
+- **Rejected:** not recorded.
+- **Values:** the lines as they stand in `de/index.html`.
+- **Canvas:** none; bead repocket-site-tlt.4.
