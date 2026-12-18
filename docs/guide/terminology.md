@@ -185,9 +185,9 @@ them only when quoting the app repo, never in site copy:
   band" or "banner".
 - **Tile**: a rounded card on the ground (white in light, `#162A4B` in dark) that holds one idea,
   such as the cover, bank login and price cards on Direction C's main page.
-- **Paint**: a category's colour, one of the six the app gives categories (olive, lagoon, plum,
-  sky, berry, blueberry), each with a light and a dark value. Set on an element with a `.p-*`
-  class. Not "theme colour" or "accent".
+- **Paint**: a category's colour. The app has ten; the site's tokens carry six of them (olive,
+  lagoon, plum, sky, berry, blueberry), each with a light and a dark value. Set on an element
+  with a `.p-*` class. Not "theme colour" or "accent".
 - **Category tile**: a tile filled with a category's paint, showing its name and amount, as in
   Direction C's field of colour.
 - **Category glyph**: a category's small mark, a colour bar over a dashed inner card, drawn in

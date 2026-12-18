@@ -44,9 +44,10 @@ bead at a time, so until every page has moved the site has two kinds of page:
   `<style>` and `<script>`), until their beads move them.
 - `how-to/index.html`, `how-to/everyday.html`, `how-to/people.html`: the How to hub and its two
   guides, served at `/how-to/`. Self-contained (inline `<style>`, no `<script>` at all) and
-  English only (German deferred, owner 2026-10-13), so they carry no `data-l` spans and no language switcher. Every other page links the hub from its nav and footer,
-  and `support.html` from the top of its English block, with an English-only `data-l="en"` link,
-  the way the English-only bank chips were added, so the German view is unchanged.
+  English only (German deferred, owner 2026-10-13), so they carry no `data-l` spans and no
+  language switcher. Every other page links the hub from its nav and footer, and `support.html`
+  from the top of its English block, with an English-only `data-l="en"` link, the way the
+  English-only bank chips were added, so the German view is unchanged.
 - `assets/illustrations/`: retired (D5 in the [decisions log](../design/decisions.md),
   2026-12-18): no new page uses them, and app screens drawn in the navy tokens take their place.
   Only the How to pages still show them, until bead repocket-site-tlt.7 redoes those pages (the
@@ -172,7 +173,7 @@ locally before trusting the check, per the kit's usual practice:
 
 ## UI render check
 
-- Trigger paths: `*.html`, `how-to/*.html`, `assets/**`.
+- Trigger paths: `*.html`, `how-to/*.html`, `docs/templates/*.html`, `assets/**`.
 - Harness: start the local server above, then use the browser preview tool
   (`preview_start`/`navigate`/`computer` screenshot) to load the changed page(s) at both a
   mobile width (375px) and a desktop width (1280px), in English (every page always

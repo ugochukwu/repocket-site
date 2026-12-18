@@ -1,7 +1,7 @@
 ---
 title: ADR index & conventions
 summary: Index of architecture decision records and the one-file-per-decision / supersede-not-edit conventions.
-updated: 2026-08-05
+updated: 2026-12-18
 status: living
 ---
 
