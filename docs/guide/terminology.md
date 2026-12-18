@@ -18,7 +18,8 @@ repo's `docs/guide/terminology.md` (2026-12-17). Where the two disagree, the app
 this one is corrected. Three things come from elsewhere:
 
 - The price and the tagline come from master's `index.html` (the price card and the `h1`).
-- German words come from the app's `TRANSLATION.md` or master's `data-l="de"` copy, and are
+- German words come from the app's `TRANSLATION.md`, the German pages under `/de/`, or master's
+  `data-l="de"` copy as it stood before the main page moved to `/de/` (2026-12-18), and are
   never written fresh. Many of the app's German words are still marked provisional there.
 - Site-only terms (the site payload, How to, the press kit, the page names) are this repo's own.
 
@@ -118,14 +119,11 @@ them only when quoting the app repo, never in site copy:
 
 ## Voice constraints (binding on all site copy)
 
-- Every visible string is inline in the HTML as an `<span data-l="en">` / `<span data-l="de">`
-  pair. Never add a string in only one language; a missing `data-l` counterpart is a bounce.
-  The exceptions are the bank product names in the main page's chips (Monzo Pots, Revolut Vaults,
-  Starling Spaces, C24 Pockets), which are proper names and carry no `data-l` pair, and the How
-  to pages, which are English only and carry no `data-l` spans.
-  This describes the pages on master today. Since 2026-12-18 English and German move to separate
-  URLs (`/de/...`) with hreflang on every page (see the [decisions log](../design/decisions.md));
-  each page follows this rule until it moves.
+- Every page ships in English and German at its own URL: English at `/<page>`, German at
+  `/de/<page>`, with hreflang on both (since 2026-12-18, see the
+  [decisions log](../design/decisions.md)). Never add a string to one twin only; a German twin
+  missing a line its English page has is a bounce. The main page, privacy, support and impressum
+  have moved. Until their beads move them, the press kit and the How to pages are English only.
 - German amounts use a comma (`14,99 €`), never a dot. German dates follow the design file's
   format (e.g. `Sa 5 Sep`, `Fr 28 Aug`), never a locale-mixed variant.
 - No hype, no superlatives ("best", "amazing", "revolutionary", "ultimate", "powerful"), no

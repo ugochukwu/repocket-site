@@ -11,13 +11,12 @@
   - English pages live at /<path>, their German twin at /de/<path>. The twin is a copy of the
     English page with lang="de", the German words, the hreflang pair unchanged, and the language
     switch pointing back at the English page and reading "English".
-  - Words follow docs/guide/terminology.md. German words come from master's data-l="de" copy or
-    the app's string catalog, never written fresh.
+  - Words follow docs/guide/terminology.md. German words come from the German pages under /de/
+    or the app's string catalog, never written fresh.
   - Leave out a nav link, the language switch or an hreflang pair until the page it points at
     exists; never link a page that is not there.
-  - Set lang on whatever carries German text: <html lang="de"> on a German twin, or lang="de" on
-    each data-l="de" element of a page that still carries both languages. Headings hyphenate
-    long German words (hyphens:auto), which only works where the browser knows the language.
+  - A German twin sets <html lang="de">. Headings hyphenate long German words (hyphens:auto),
+    which only works where the browser knows the language.
   - Fonts: only Outfit 400 to 700 is self-hosted in /assets/fonts, so headings are set at 700.
     Asking for 800 renders 700 anyway; a heavier weight needs its font file added first.
   - Styling lives in /assets/site.css only. A page adds no <style> of its own except for

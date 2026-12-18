@@ -24,12 +24,14 @@ Pages share one stylesheet and start from one page template
 ([ADR-0001](../adr/2026-12-18-shared-stylesheet-and-page-template.md)). Pages move onto them one
 bead at a time, so until every page has moved the site has two kinds of page:
 
-- **On the page template:** `privacy.html`, `support.html` and `impressum.html`, and their German
-  twins `de/privacy.html`, `de/support.html` and `de/impressum.html`. They link `/assets/site.css`
+- **On the page template:** the main page `index.html`, `privacy.html`, `support.html` and
+  `impressum.html`, and their German twins `de/index.html` (served at `/de/`), `de/privacy.html`,
+  `de/support.html` and `de/impressum.html`. They link `/assets/site.css`
   and carry no `<style>` and no `<script>`. Each language has its own URL (English at `/<page>`,
   German at `/de/<page>`, `<html lang="de">`), so they carry no `data-l` spans and no language
   script: the nav's language switch links the twin, and each page has a self canonical and the
-  same hreflang trio (`en`, `de`, `x-default` on the English URL).
+  same hreflang trio (`en`, `de`, `x-default` on the English URL). The main page's canonicals are
+  `https://getrepocket.com/` and `https://getrepocket.com/de/`.
 - **Self-contained:** every other page, with its own inline `<style>` (and `<script>` where it
   has one), as described below.
 
@@ -37,7 +39,11 @@ bead at a time, so until every page has moved the site has two kinds of page:
   `index.html` `:root` names and values, light and dark, plus the stage's own tokens), the
   `@font-face` rules for `assets/fonts`, the type scale, the stage with its curved edge, the
   header, the nav, prose, tiles, category tiles, the category glyph, the coming-soon note and
-  close, and the footer. Changing it changes every page on the template, so render all of them.
+  close, and the footer. Its last part is the main page's own: the hero with the open ring
+  (`assets/ring-open.svg`) framing the month's total and the category split, the field of category
+  tiles, one card per idea (what's left, Stats, the widget, a cover, the bank login, the price),
+  the questions and the Coming soon section. Changing it changes every page on the template, so
+  render all of them.
 - `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
   comments say what to fill in and what stays. It is linted like every page, and it renders at
   `http://localhost:8000/docs/templates/page.html` (`robots.txt` keeps `/docs/` out of search).
@@ -45,11 +51,11 @@ bead at a time, so until every page has moved the site has two kinds of page:
   in the same change.
 
 - `index.html`, `privacy.html`, `support.html`, `press.html`, `impressum.html`: the five pages the
-  site ships, plus the German twins of the legal and support pages under `de/`. `privacy.html`,
-  `support.html` and `impressum.html` (and their twins) are on the page template; `index.html` and
-  `press.html` are self-contained (inline `<style>` and `<script>`), until their beads move them.
-  Until `de/index.html` exists, the twins' brand, Price and coming-soon links point at the English
-  main page.
+  site ships, plus the German twins of the main page, the legal pages and support under `de/`.
+  `index.html`, `privacy.html`, `support.html` and `impressum.html` (and their twins) are on the
+  page template; `press.html` is self-contained (inline `<style>` and `<script>`) until its bead
+  moves it. Each German twin's brand, Price and coming-soon links point at the German main page
+  (`/de/`, `/de/#price`, `/de/#soon`).
 - `how-to/index.html`, `how-to/everyday.html`, `how-to/people.html`: the How to hub and its two
   guides, served at `/how-to/`. Self-contained (inline `<style>`, no `<script>` at all) and
   English only (German deferred, owner 2026-10-13), so they carry no `data-l` spans and no
@@ -162,12 +168,13 @@ cheapest first.
   `*.html` file (excluding the frozen design prototypes under `docs/design/**/*.dc.html`
   and QA render-evidence HTML under `docs/qa-screenshots/**/`). The `no-implicit-button-type`
   and `no-inline-style` rules are disabled in `.htmlvalidate.json` because the shipped site
-  uses `<button>` outside a form (the language switcher, hidden while `SHOW_LANGUAGE_SWITCHER` is `false`) and a small number of
+  has used `<button>` outside a form (the main page's retired language switcher and keypad) and a small number of
   spot-tweak inline styles that the design brief locks in; both rules would flag on
   design-locked markup that cannot change.
 - render: serve the site locally (see **Run the app** below) and load the changed page(s) in a
-  browser. For a static site with two JS animations (sticky phone screen-switching, fade-up
-  reveals), the running page IS the test. There is no headless test runner yet.
+  browser. For a static site whose only motion is CSS (the main page's hero ring and category
+  split) and `press.html`'s small script, the running page IS the test. There is no headless test
+  runner yet.
 
 ## Quality gate (the CI mirror)
 
@@ -194,18 +201,13 @@ locally before trusting the check, per the kit's usual practice:
 - Trigger paths: `*.html`, `de/*.html`, `how-to/*.html`, `docs/templates/*.html`, `assets/**`.
 - Harness: start the local server above, then use the browser preview tool
   (`preview_start`/`navigate`/`computer` screenshot) to load the changed page(s) at both a
-  mobile width (375px) and a desktop width (1280px), in English (every page always
-  renders English and shows no language switcher while `SHOW_LANGUAGE_SWITCHER` is `false` in each
-  page's script; check once with a German browser language and with `rp-lang=de` pre-set that English
-  still shows). Pages with a `/de/` twin (privacy, support, impressum) have no script: render the
-  English page and its twin, light and dark, and follow the language switch both ways. Take a
-  screenshot of each changed page at each width, as evidence.
-- Repocket has two JS animations to verify: (1) the sticky phone switching screens as the
-  story scrolls; (2) fade-up reveals. Both must respect `prefers-reduced-motion`. Verify by
-  emulating reduced-motion in DevTools and confirming the page is fully rendered with no
-  animation. The phone screens are real app captures (WebP under `assets/screens/en-US/` and `assets/screens/en-GB/`),
-  not drawn HTML, so the earlier hero count-up (a drawn total counting up while a second debt
-  card slid in) is gone with the drawn screens.
+  mobile width (375px) and a desktop width (1280px). Pages with a `/de/` twin (the main page,
+  privacy, support, impressum) have no script: render the English page and its twin, light and
+  dark, and follow the language switch both ways. Take a screenshot of each changed page at each
+  width, as evidence.
+- The main page has no script. Its hero ring turns in and the category split grows on load, in
+  CSS, and both stay still under `prefers-reduced-motion`: emulate reduced motion in DevTools and
+  confirm the page is fully rendered with no animation. Its questions are `<details>`: open each.
 - `press.html` has its own small script: three screenshot tabs, a Copy description button, and
   muted looping videos that it starts itself (or leaves paused, with controls, under
   `prefers-reduced-motion`). Click each tab, use the copy button, and confirm the videos play.
