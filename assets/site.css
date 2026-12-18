@@ -216,6 +216,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .split i:nth-child(2){animation-delay:.08s}.split i:nth-child(3){animation-delay:.16s}.split i:nth-child(4){animation-delay:.24s}
 }
 @keyframes ring-in{from{opacity:0;transform:rotate(-28deg) scale(.94)}to{opacity:1;transform:none}}
+/* Mid-turn the ring's corners reach past a phone's edge (scrollWidth 335 at 320px); the hero clips
+   them sideways so the page never scrolls sideways. */
+.stage-hero{overflow-x:clip}
 @keyframes split-in{from{transform:scaleX(0)}to{transform:none}}
 /* The main page's nav carries "What's coming"; on a phone the hero's note takes its place. */
 @media (max-width:560px){.site-nav a.soonlink{display:none}}
@@ -329,9 +332,92 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .soon-list li{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:24px;background:var(--stage-chip)}
 .soon-list h3{font-size:1.25rem;color:var(--on-stage-strong)}
 .soon-list p{font-size:1rem;line-height:1.5;color:var(--on-stage2)}
-@media (max-width:1000px){.soon-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Each Coming soon card opens on a drawing of what it brings, in a darker inset panel: the plan
+   ring, Insights, a tag being added, and the iPad split view (Michel, 2026-12-18; the drawings of
+   the pre-Direction-C page). The panel carries the dark token values, as the hero's split carries
+   the dark paints, so the drawings read on the navy in light and dark alike. Leave --ground on the
+   panel, not the band: the band's curved edge fills with the page's --ground. */
+.soon-art{
+  --ground:#0A1B35; --tile:#162A4B; --raised:#21385F; --ink:#EAF2FF; --ink2:#A9C0E0; --ink3:#7F95B6; --rest:#365280;
+  --track:rgba(234,242,255,.14); --hair:rgba(234,242,255,.12);
+  --olive:#7B8935; --lagoon:#32A0C5; --plum:#8D60C2; --sky:#86C0F8; --berry:#BF5297; --blueberry:#5B81E0;
+  --gmix:42%; --gbase:#0A2853; --gsmix:45%; --on-paint:#0A1B35;
+  position:relative;height:200px;margin-bottom:10px;border-radius:18px;background:var(--ground);color:var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--text);letter-spacing:0;white-space:nowrap
+}
+.soon-art .fig{font-variant-numeric:tabular-nums lining-nums}
+/* Plan your month: the ring of the month's plan, bills first, then each category's budget. */
+.soon-plan{display:flex;flex-direction:column;align-items:center;gap:12px}
+.soon-plan-ring{position:relative;width:112px;height:112px}
+.soon-plan-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.soon-plan-ring circle{fill:none;stroke-width:17;stroke:var(--p)}
+.soon-plan-ring circle.bills{stroke:var(--ink)}
+.soon-plan-ring circle.marigold{stroke:var(--marigold)}
+.soon-plan-total{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.soon-plan-total .fig{font-size:1rem;font-weight:700;line-height:1.1}
+.soon-plan-total small{font:500 .6875rem/1.2 var(--text);color:var(--ink2)}
+.soon-plan-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 10px}
+.soon-plan-chips>span{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;background:var(--tile);font:600 .6875rem/1 var(--text)}
+.soon-plan-chips i{width:8px;height:8px;border-radius:2px;background:var(--ink)}
+.soon-plan-chips i.more{border-radius:50%;background:var(--olive)}
+.soon-plan-chips i.free{background:none;border:1.4px dashed var(--ink3)}
+/* Insights: what the month spent, split by category, and the days of this week. */
+.soon-insights{width:calc(100% - 20px);max-width:320px;display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;border-radius:16px;background:var(--tile)}
+.soon-insights-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:500 .75rem/1 var(--text);color:var(--ink2)}
+.soon-insights-line .fig{font-size:.75rem;font-weight:600;line-height:1;color:var(--ink)}
+.soon-insights-line b.fig{font-size:1.375rem;font-weight:700;letter-spacing:-.02em}
+.soon-insights-split{display:flex;gap:3px;height:10px}
+.soon-insights-split i{flex:var(--f);border-radius:5px;background:var(--p)}
+.soon-insights-week{display:flex;align-items:flex-end;gap:5px;height:44px;padding-top:4px;box-shadow:inset 0 1px 0 var(--hair)}
+.soon-insights-week i{flex:1;height:var(--h);border-radius:4px 4px 2px 2px;background:var(--rest)}
+.soon-insights-week i.now{background:var(--ink)}
+/* Tags: expenses ticked to join the Lisbon tag. */
+.soon-tags{width:calc(100% - 20px);max-width:320px;display:flex;flex-direction:column;gap:8px}
+.soon-tags-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 .8125rem/1 var(--text)}
+.soon-tags-head em{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:var(--ink);color:var(--ground);font:600 .6875rem/1 var(--text);font-style:normal}
+.soon-tags-list{display:flex;flex-direction:column;padding:2px 12px;border-radius:16px;background:var(--tile)}
+.soon-tags-row{display:grid;grid-template-columns:18px 26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0}
+.soon-tags-row+.soon-tags-row{box-shadow:inset 0 1px 0 var(--hair)}
+.soon-tags-row .tick{width:18px;height:18px;border-radius:50%;border:1.6px solid var(--ink3);display:flex;align-items:center;justify-content:center}
+.soon-tags-row .tick.on{background:var(--ink);border-color:var(--ink)}
+.soon-tags-row .tick.on::after{content:"";width:6px;height:3.5px;border:solid var(--ground);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.soon-tags-row .glyph{width:26px;height:20px}
+.soon-tags-row .name{min-width:0;overflow:hidden;text-overflow:ellipsis;font:600 .75rem/1.15 var(--text)}
+.soon-tags-row .name small{display:block;font-weight:500;color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
+.soon-tags-row b.fig{font-size:.75rem;font-weight:600;line-height:1}
+/* Repocket for iPad: the month's list of categories, and the open category beside it. */
+.soon-ipad{width:min(94%,262px);aspect-ratio:1.44;padding:6px;border-radius:16px;background:var(--ink)}
+.soon-ipad-screen{height:100%;display:grid;grid-template-columns:1.65fr 1fr;gap:6px;padding:8px 7px 7px;border-radius:11px;background:var(--ground);overflow:hidden}
+.soon-ipad-list{display:flex;flex-direction:column;gap:5px;min-width:0}
+.soon-ipad-month{font:700 .625rem/1 var(--text)}
+.soon-ipad-rows{display:flex;flex-direction:column;padding:1px 5px;border-radius:9px;background:var(--tile)}
+.soon-ipad-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:4px;align-items:center;padding:5px 0;font:600 .5rem/1 var(--text)}
+.soon-ipad-row+.soon-ipad-row{box-shadow:inset 0 1px 0 var(--hair)}
+.soon-ipad-row.open{margin:0 -5px;padding:5px 5px;border-radius:6px;background:var(--raised)}
+.soon-ipad-row>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+.soon-art .soon-ipad .glyph{width:16px;height:13px;border-radius:4px}
+.soon-art .soon-ipad .glyph::before{height:4px;border-radius:4px 4px 1px 1px}
+.soon-art .soon-ipad .glyph::after{left:3px;right:3px;top:6px;bottom:2px;border-width:1px;border-radius:2px}
+.soon-ipad-detail{display:flex;flex-direction:column;gap:4px;min-width:0;padding:7px;border-radius:9px;background:var(--tile)}
+.soon-ipad-title{display:flex;align-items:center;gap:5px;font:700 .5625rem/1 var(--text)}
+.soon-ipad-label{font:500 .4375rem/1 var(--text);color:var(--ink2)}
+.soon-ipad-detail b.fig{font-size:.9375rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.soon-ipad-bar{display:block;height:4px;margin:2px 0;border-radius:2px;background:var(--track);overflow:hidden}
+.soon-ipad-bar i{display:block;width:var(--w);height:100%;border-radius:2px;background:var(--p)}
+.soon-ipad-detail .line{display:block;height:6px;border-radius:3px;background:var(--ground)}
+.soon-ipad-detail .line.short{width:70%}
+/* The plan ring turns in as the band scrolls into view, where the browser ties animation to
+   scrolling; it stays still under reduced motion. The band and the panel clip rather than hide
+   their overflow there, so the page, not either of them, is the scroller the ring's view follows. */
+@supports (animation-timeline:view()){
+  .soon-band,.soon-art{overflow:clip}
+  @media (prefers-reduced-motion:no-preference){
+    .soon-plan-ring svg{animation:soon-ring-in linear both;animation-timeline:view();animation-range:entry 0% contain 20%}
+  }
+}
+@keyframes soon-ring-in{from{opacity:0;transform:rotate(-240deg)}to{opacity:1;transform:rotate(-90deg)}}
+@media (max-width:1320px){.soon-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.soon-head{grid-template-columns:minmax(0,1fr)}.soon-ring{display:none}}
-@media (max-width:560px){.soon-list{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media (max-width:680px){.soon-list{grid-template-columns:minmax(0,1fr);gap:10px}}
 
 /* How to: the hub (how-to/index.html) and the guides (how-to/<guide>.html), English and German.
    Direction C's guide artboard (docs/design/site-1-3/board/Guide.dc.html): the step dots on the
