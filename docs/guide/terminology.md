@@ -208,6 +208,15 @@ them only when quoting the app repo, never in site copy:
 - **Board**: an approved design board checked in under `docs/design/`, such as
   [`docs/design/site-1-3/board/`](../design/site-1-3/board/README.md) (Direction C, 2026-12-18).
   Its `.dc.html` artboards are references for the implementation beads, never shipped pages.
+- **App icon** (the **ring icon**): the app's icon, "the ring that runs ahead" (app commit 54ca7836a, 12 Dec 2026):
+  a coral arc running round from a gold coin, two light ahead dashes, and three bars, on a navy
+  tile. Its parts are the icon's **layers**, named as in the app's `icon.json`: Arc, Ahead,
+  Coin and Bars. The **open ring** is the icon without the Bars layer and without its tile
+  (`assets/ring-open.svg`), drawn large as decoration on the stage and the link preview. The
+  site shows the icon as `assets/app-icon.webp` (headers, footers, the coming-soon close), the
+  favicons `assets/favicon-32.png` and `assets/favicon-16.png`, and `assets/apple-touch-icon.png`.
+  It replaced the **pocket mark** (the retired `assets/mark.svg`), which no page shows. Not
+  "logo". The mugo mark (`assets/mark-on-light.svg`) is mugo works' own, not the app icon.
 - **Lockup**: a fixed composition of a mark plus text that must stay grouped as one unit:
   never split across a wrap, never re-ordered, never restyled so the pieces read as two
   independent elements. Two lockups ship on this site today, both in the header of
