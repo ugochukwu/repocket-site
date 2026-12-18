@@ -94,6 +94,13 @@ app or master's copy has it.
   their categories square. It is any day the person chooses, never a date (the app's D-182,
   2026-12-16). Copy says "Settle up" for the screen and "when you settle up" in a sentence. Never
   "settle day", "settle date", "Ausgleichstag", "once a month" or payday framing.
+- **Cycle** (German "Zyklus"): the span from one cycle start to the next. The cycle start is the
+  day a month's cycle starts, which a person picks in the app's Settings row "Cycle starts"
+  (German "Zyklus beginnt"); the app once called it the settle day, and it is no longer a date a
+  person sees as one (the app's D-155 and D-182). Site copy names it only as that setting: "when
+  your cycle starts" (German "wann dein Zyklus beginnt", from the app's `cycleStartCopy`), as in
+  the privacy policy's stored settings. Everywhere else copy names the month ("this month",
+  "November"), never the cycle. Never "settle day" or "Ausgleichstag" for it.
 - **Overview**: the app's first tab and its screen since 1.2 (the app called it Home before).
 - **Insights**: the app's tab for where the month's money went, from 1.3 (the app in the store
   today calls it Stats). Not "analytics".
