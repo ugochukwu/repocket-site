@@ -182,14 +182,15 @@ locally before trusting the check, per the kit's usual practice:
 
 ## UI render check
 
-- Trigger paths: `*.html`, `how-to/*.html`, `docs/templates/*.html`, `assets/**`.
+- Trigger paths: `*.html`, `de/*.html`, `how-to/*.html`, `docs/templates/*.html`, `assets/**`.
 - Harness: start the local server above, then use the browser preview tool
   (`preview_start`/`navigate`/`computer` screenshot) to load the changed page(s) at both a
   mobile width (375px) and a desktop width (1280px), in English (every page always
   renders English and shows no language switcher while `SHOW_LANGUAGE_SWITCHER` is `false` in each
   page's script; check once with a German browser language and with `rp-lang=de` pre-set that English
-  still shows). Take a screenshot of each changed page at each
-  width, as evidence.
+  still shows). Pages with a `/de/` twin (privacy, support, impressum) have no script: render the
+  English page and its twin, light and dark, and follow the language switch both ways. Take a
+  screenshot of each changed page at each width, as evidence.
 - Repocket has two JS animations to verify: (1) the sticky phone switching screens as the
   story scrolls; (2) fade-up reveals. Both must respect `prefers-reduced-motion`. Verify by
   emulating reduced-motion in DevTools and confirming the page is fully rendered with no
