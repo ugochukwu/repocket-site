@@ -24,14 +24,17 @@ Pages share one stylesheet and start from one page template
 ([ADR-0001](../adr/2026-12-18-shared-stylesheet-and-page-template.md)). Pages move onto them one
 bead at a time, so until every page has moved the site has two kinds of page:
 
-- **On the page template:** the main page `index.html`, `privacy.html`, `support.html` and
-  `impressum.html`, and their German twins `de/index.html` (served at `/de/`), `de/privacy.html`,
-  `de/support.html` and `de/impressum.html`. They link `/assets/site.css`
+- **On the page template:** the main page `index.html`, `privacy.html`, `support.html`,
+  `impressum.html`, the How to hub `how-to/index.html` and its guide
+  `how-to/set-up-budget-categories.html`, and their German twins `de/index.html` (served at
+  `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/how-to/index.html` and
+  `de/how-to/set-up-budget-categories.html`. They link `/assets/site.css`
   and carry no `<style>` and no `<script>`. Each language has its own URL (English at `/<page>`,
   German at `/de/<page>`, `<html lang="de">`), so they carry no `data-l` spans and no language
   script: the nav's language switch links the twin, and each page has a self canonical and the
   same hreflang trio (`en`, `de`, `x-default` on the English URL). The main page's canonicals are
-  `https://getrepocket.com/` and `https://getrepocket.com/de/`.
+  `https://getrepocket.com/` and `https://getrepocket.com/de/`, and the hub's
+  `https://getrepocket.com/how-to/` and `https://getrepocket.com/de/how-to/`.
 - **Self-contained:** every other page, with its own inline `<style>` (and `<script>` where it
   has one), as described below.
 
@@ -43,9 +46,10 @@ bead at a time, so until every page has moved the site has two kinds of page:
   (`assets/ring-open.svg`) framing the month's total and the category split, the field of category
   tiles, one card per idea (what's left, Stats, the widget, a cover, the bank login, the price),
   the questions and the Coming soon section, whose four cards each open on a drawing (the plan
-  ring, Insights, a tag, the iPad split view) in the dark token values. Changing it changes every
-  page on the template, so
-  render all of them.
+  ring, Insights, a tag, the iPad split view) in the dark token values. After it come the How to
+  pages' own classes: the guide's step dots on the stage, one tile per step with its screen drawn
+  in the tokens (the starter names, the amount and the category tapped, a budget, what's left),
+  and the hub's guide card. Changing it changes every page on the template, so render all of them.
 - `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
   comments say what to fill in and what stays. It is linted like every page, and it renders at
   `http://localhost:8000/docs/templates/page.html` (`robots.txt` keeps `/docs/` out of search).
@@ -58,16 +62,22 @@ bead at a time, so until every page has moved the site has two kinds of page:
   page template; `press.html` is self-contained (inline `<style>` and `<script>`) until its bead
   moves it. Each German twin's brand, Price and coming-soon links point at the German main page
   (`/de/`, `/de/#price`, `/de/#soon`).
-- `how-to/index.html`, `how-to/everyday.html`, `how-to/people.html`: the How to hub and its two
-  guides, served at `/how-to/`. Self-contained (inline `<style>`, no `<script>` at all) and
-  English only (German deferred, owner 2026-10-13), so they carry no `data-l` spans and no
-  language switcher. Every other page links the hub from its nav and footer, and `support.html`
-  from the top of its English block, with an English-only `data-l="en"` link, the way the
-  English-only bank chips were added, so the German view is unchanged.
+- `how-to/index.html` (served at `/how-to/`) and `how-to/set-up-budget-categories.html`: the How
+  to hub and its first guide, "Set up your budget categories in a minute.", on the page template
+  with German twins under `de/how-to/`, as Direction C's guide artboard
+  (`docs/design/site-1-3/board/Guide.dc.html`). The guide's screens are drawn in its HTML with
+  the tokens, not captured. Every page on the template links the hub from its nav and its footer
+  (German "Anleitungen"). The hub lists only guides that exist; the guides for covers, Settle up
+  and money held for someone else come with bead repocket-site-tlt.8.
+- `how-to/everyday.html` and `how-to/people.html`: the 1.0 guides' old URLs, kept so links to
+  them still land. Each is a short page with a meta refresh, a canonical to its successor and a
+  visible link (GitHub Pages has no server redirects): `everyday.html` goes to
+  `/how-to/set-up-budget-categories.html`, `people.html` to the hub until its successor exists
+  (bead repocket-site-tlt.8). They carry no nav, are English only and stay out of the sitemap.
 - `assets/illustrations/`: retired (D5 in the [decisions log](../design/decisions.md),
   2026-12-18): no new page uses them, and app screens drawn in the navy tokens take their place.
-  Only the How to pages still show them, until bead repocket-site-tlt.7 redoes those pages (the
-  press kit carries its own copies under `assets/press/`). They are the brand illustrations, as WebP derived from
+  No page shows them since bead repocket-site-tlt.7 redid the How to pages (the press kit
+  carries its own copies under `assets/press/`). They are the brand illustrations, as WebP derived from
   the app repo's `docs/marketing/header/` renders (riffs 1, 2 and 3, riff 5 "people pockets" at
   3:2, and the en-US payday wheel poster), resized and saved with `cwebp -q 85` (the poster at
   `-q 90`).
@@ -92,42 +102,8 @@ bead at a time, so until every page has moved the site has two kinds of page:
   dollars, the same captures as the press kit's app screens and widget, except `log`, retaken
   from the same `testMarketingLogScreenshot` flow at $45.50 on Wed, Sep 2 so it matches beat 1);
   German shows `en-GB` (British pounds, the travel pocket named Travel) until German captures exist.
-- `assets/screens/how-to/` holds the How to guides' phone screens in the same format: an en-US
-  1320x2868 capture resized to 640x1392 and saved with `cwebp -q 85`. Each file is a fixed
-  **screen slot** the page points at, so replacing a screen is dropping the converted capture in
-  at the same path; the HTML and its alt text describe the screen each slot holds. All eight slots
-  hold real 1.0.1 captures. Three come from the app repo's
-  `docs/marketing/screenshots/appstore/set-2/en-US/sources/` (`everyday-log`, `everyday-to-settle`
-  and `all-square`). Five come from app repo bead repocket-0bpt's
-  `docs/marketing/screenshots/howto/` (its README there says how they were captured):
-
-  | Slot | Page and step | Its capture in `docs/marketing/screenshots/howto/` |
-  |------|---------------|------------------------------|
-  | `everyday-starter-pockets.webp` | everyday, step 1 | `everyday-starter-pockets.png`: the first cover on the starter pockets, with the line "Name pockets after envelopes, or the people you hold money for." |
-  | `everyday-pair.webp` | everyday, step 5 | `everyday-pair.png`: the pair screen for Vacation covered Groceries, $45.50, with the notes "Farmers market" and "Weekend grocery run" and the Mark settled button |
-  | `people-picker.webp` | people, panel 1 | `people-picker.png`: the Paid from picker over Ama, Leo, Maya, My money, Nia and Sam |
-  | `people-log.webp` | people, panel 3 | `people-log.png`: the Log sheet on Cover: $250.00, Paid from My money, Covering for Nia |
-  | `people-to-settle.webp` | people, panel 4 | `people-to-settle-flat.png` (the owner's pick, 2026-10-13): To settle with three flat cards, one reading "My money covered Nia", $250.00 |
-
-  The capture set also holds `people-to-settle.png`, the grouped alternate for that slot (Nia's
-  $250.00 listed under a "Back to My money" header, no "My money covered Nia" card). Swapping it
-  in is the one WebP plus three edits in `how-to/people.html`: that panel's alt text, its body
-  copy (which quotes "My money covered Nia"), and the `at-settle` row and clip below, which are
-  measured against the flat capture's rows.
-
-  To swap one: `sips -z 1392 640 <capture>.png --out /tmp/slot.png && cwebp -q 85 -metadata none
-  /tmp/slot.png -o assets/screens/how-to/<slot>.webp`, then render the page. The people panels
-  show only a window of each screen, and the screen shrinks with the panel (about 490 to 650 px
-  tall between 375 and 1440 wide) while the corner chip's bottom edge stays 39 px down. So each screen panel
-  pins the first row that matters a fixed distance below the chip, `--at: calc(-<row>% + 42px)`
-  (46px for To settle's Nia card), and clips the screen just above that row with `--clip`,
-  set on the `at-picker`, `at-log` and `at-settle` classes in `how-to/people.html`. The rows are
-  percentages of the capture's height: the Paid from field (22.2%, clip 21.6%), the Cover toggle
-  (16.53%, clip 15%) and the top of the "My money covered Nia" card (41%, clip 40.45%, in the gap
-  under the Ama card, so none of the $375.00 total shows). With those values the chip sits over
-  the dark frame, clear of every word, at 375, 700, 820, 981, 1024, 1100, 1180, 1280 and 1440. A
-  new capture with a different layout needs its row and clip measured again and checked at those
-  widths.
+- `assets/screens/how-to/`: the 1.0 How to guides' phone screens (en-US captures, 640x1392
+  WebP). No page shows them since bead repocket-site-tlt.7: the guides draw their screens in HTML.
 - `assets/press/` holds the press kit files that `press.html` shows and links: the en-US App
   Store frames, app screens and widgets (PNG, copied unchanged from the app repo's 1.0.1 set 2
   and How to captures, the widgets from its `testMarketingWidgetScreenshots`), the four
@@ -138,11 +114,13 @@ bead at a time, so until every page has moved the site has two kinds of page:
   and published as the GitHub release `press-kit-<date>`, which the page's download links point at.
   A later release can carry only the rebuilt ZIP: the payday wheel MP4s are unchanged, so their
   links stay on `press-kit-2026-10-12`, and the ZIP link moves to `press-kit-2026-10-14`.
-- `sitemap.xml` lists the linked root pages: `index.html` (as `https://getrepocket.com/`),
-  `privacy.html`, `support.html` and `impressum.html`; `robots.txt` points crawlers at it. The
-  German twins under `de/` are not in it yet: bead repocket-site-tlt.13 adds them with their
-  language alternates. The How to hub and guides and the press kit (`press.html`) stay out of
-  it, and no linked page links to them, until they are redone; a page linked again means an entry added back. Each
+- `sitemap.xml` lists the linked pages: `index.html` (as `https://getrepocket.com/`),
+  `privacy.html`, `support.html`, `impressum.html`, the How to hub (as
+  `https://getrepocket.com/how-to/`) and its guide, and the German hub and guide under
+  `de/how-to/`; `robots.txt` points crawlers at it. The other German twins under `de/` are not in
+  it yet: bead repocket-site-tlt.13 adds them with every page's language alternates. The press kit
+  (`press.html`) stays out of it, and no linked page links to it, until it is redone; a page
+  linked again means an entry added back. Each
   `<lastmod>` is the date of the last commit that touched that page,
   `git log -1 --format=%ad --date=short -- <page>`, refreshed from `git log` whenever the
   sitemap is next updated.
@@ -202,11 +180,12 @@ locally before trusting the check, per the kit's usual practice:
 
 ## UI render check
 
-- Trigger paths: `*.html`, `de/*.html`, `how-to/*.html`, `docs/templates/*.html`, `assets/**`.
+- Trigger paths: `*.html`, `de/*.html`, `how-to/*.html`, `de/how-to/*.html`,
+  `docs/templates/*.html`, `assets/**`.
 - Harness: start the local server above, then use the browser preview tool
   (`preview_start`/`navigate`/`computer` screenshot) to load the changed page(s) at both a
   mobile width (375px) and a desktop width (1280px). Pages with a `/de/` twin (the main page,
-  privacy, support, impressum) have no script: render the English page and its twin, light and
+  privacy, support, impressum, the How to hub and guide) have no script: render the English page and its twin, light and
   dark, and follow the language switch both ways. Take a screenshot of each changed page at each
   width, as evidence.
 - The main page has no script. Its hero ring turns in and the category split grows on load, in
