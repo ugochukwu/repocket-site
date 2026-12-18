@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction C on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Outfit:wght@400;500;600;700;800&amp;family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&amp;display=swap">
+<style>
+body{margin:0}
+.fig{font-family:"Recursive",sans-serif;font-variation-settings:"CASL" 1,"MONO" 0,"CRSV" .5,"slnt" 0}
+.g{width:26px;height:21px;border-radius:5px;position:relative;flex:none;box-sizing:border-box}
+.g::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:5px 5px 2px 2px;background:currentColor}
+.g::after{content:"";position:absolute;left:4px;right:4px;top:8px;bottom:3px;border:1.5px dashed currentColor;border-radius:3px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#E9EFF7;color:#0A2853;font-family:Outfit,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column">
+  <div style="background:#0A2853;color:#EAF2FF;position:relative">
+    <header style="height:64px;padding:0 16px;display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="/_blob/3a0a11445b17433c6cc16733858e0b44" alt="" style="width:32px;height:32px;border-radius:8px">
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px">Repocket</span>
+      </div>
+      <button aria-label="Menu" style="all:unset;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h20" stroke="#EAF2FF" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </header>
+    <div style="padding:20px 16px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:14px;font-weight:600;color:#A9C0E0">Simple budget planner and expense tracker</div>
+      <h1 style="margin:0;font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff">Plan the month. Track every <span style="color:#FF7A59">expense.</span></h1>
+      <p style="margin:0;font-size:17px;line-height:1.5;color:#A9C0E0">Give each category a budget, then log what you spend in a few seconds.</p>
+    </div>
+    <div style="position:relative;width:300px;height:286px;margin:22px auto 0">
+      <img src="/_blob/f4af1ef54cb8fc14fb702204af696e88" alt="" style="position:absolute;inset:0;width:300px;height:286px">
+      <div style="position:absolute;left:77px;top:104px;width:160px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center">
+        <span style="font-size:12px;color:#A9C0E0;font-weight:500">December so far</span>
+        <span class="fig" style="font-size:27px;font-weight:800;color:#fff">€1,994.70</span>
+        <div style="display:flex;gap:2px;width:118px;margin-top:6px"><i style="flex:47.6;height:7px;border-radius:4px;background:#86C0F8"></i><i style="flex:9.5;height:7px;border-radius:4px;background:#32A0C5"></i><i style="flex:9.2;height:7px;border-radius:4px;background:#7B8935"></i><i style="flex:33.7;height:7px;border-radius:4px;background:rgba(234,242,255,.22)"></i></div>
+      </div>
+    </div>
+    <div style="padding:20px 16px 64px;display:flex;justify-content:center">
+      <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;background:rgba(234,242,255,.1);border-radius:999px;padding:10px 16px"><span style="width:8px;height:8px;border-radius:50%;background:#FFC947"></span>Coming soon: Repocket 1.3 and iPad</div>
+    </div>
+    <svg viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:-1px;width:390px;height:30px;display:block"><path d="M0 30V22Q195 -6 390 22V30Z" fill="#E9EFF7"/></svg>
+  </div>
+  <div style="padding:20px 16px 0;display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1.05">Categorise your spending.</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <div style="background:#596517;color:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px"><span class="g" style="color:#E3E6D2;background:rgba(255,255,255,.12)"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Groceries</span><span class="fig" style="font-size:24px;font-weight:800">€184.20</span></div></div>
+      <div style="background:#017D9F;color:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px"><span class="g" style="color:#D0E8EF;background:rgba(255,255,255,.12)"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Eating out</span><span class="fig" style="font-size:24px;font-weight:800">€190.40</span></div></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

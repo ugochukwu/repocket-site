@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog post, a simple expense tracker for iPhone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Outfit:wght@400;500;600;700;800&amp;family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&amp;family=Space+Mono:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+.fig{font-family:"Recursive",sans-serif;font-variation-settings:"CASL" 1,"MONO" 0,"CRSV" .5,"slnt" 0}
+.g{width:30px;height:24px;border-radius:6px;position:relative;flex:none;box-sizing:border-box}
+.g::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px 6px 2px 2px;background:currentColor}
+.g::after{content:"";position:absolute;left:5px;right:5px;top:9px;bottom:4px;border:1.5px dashed currentColor;border-radius:3px}
+a{color:inherit;text-decoration:none}a:hover{color:#FF5C39}
+</style>
+</helmet>
+<div style="width:1440px;height:2350px;box-sizing:border-box;background:#E9EFF7;color:#0A2853;font-family:Outfit,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column">
+  <div style="background:#0A2853;color:#EAF2FF;position:relative;overflow:hidden">
+    <header style="height:88px;padding:0 80px;display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="/_blob/3a0a11445b17433c6cc16733858e0b44" alt="" style="width:40px;height:40px;border-radius:10px">
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em">Repocket</span>
+      </div>
+      <nav style="display:flex;align-items:center;gap:32px;font-size:17px;font-weight:500">
+        <a href="#">Guides</a><a href="#" style="color:#fff;font-weight:700">Blog</a><a href="#">Price</a><a href="#">Privacy</a>
+        <a href="#" style="border:1.5px solid rgba(234,242,255,.35);padding:10px 16px;border-radius:999px;font-weight:600">Deutsch</a>
+      </nav>
+    </header>
+    <img src="/_blob/f4af1ef54cb8fc14fb702204af696e88" alt="" style="position:absolute;right:70px;top:84px;width:400px;height:381px">
+    <div style="position:relative;padding:48px 80px 120px;max-width:860px;display:flex;flex-direction:column;gap:22px">
+      <div style="font-size:15px;font-weight:600;color:#A9C0E0">Blog · Expense tracking</div>
+      <h1 style="margin:0;font-size:68px;font-weight:800;letter-spacing:-.03em;line-height:1.02;color:#fff">A simple expense tracker for iPhone: log each expense in seconds</h1>
+      <div style="display:flex;gap:18px;font-size:16px;color:#A9C0E0;font-weight:500"><span>18 December 2026</span><span>·</span><span>4 min read</span></div>
+    </div>
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:-1px;width:1440px;height:60px;display:block"><path d="M0 60V40Q720 -10 1440 40V60Z" fill="#E9EFF7"/></svg>
+  </div>
+
+  <div style="padding:40px 80px 0;display:grid;grid-template-columns:minmax(0,760px) 340px;gap:80px;justify-content:space-between">
+    <article style="display:flex;flex-direction:column;gap:22px">
+      <p style="margin:0;font-size:24px;line-height:1.5;font-weight:500">Type the amount, tap a category, and it's saved. Each expense takes a few seconds, so you keep doing it, and by the end of the month you know what each category cost.</p>
+
+      <h2 style="margin:22px 0 0;font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1">Log an expense in a few seconds</h2>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:#33496A">Type €4.20, then tap Coffee. The expense lands in its category and the total updates. That's the whole entry.</p>
+      <figure style="margin:6px 0;background:#fff;border-radius:30px;padding:26px;display:flex;gap:28px;align-items:center">
+        <div class="fig" style="font-size:54px;font-weight:800;flex:none;width:200px;text-align:center">€4.20</div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1">
+          <div style="background:#E9EFF7;border-radius:14px;padding:12px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600"><span class="g" style="color:#596517;background:#E3E6D2"></span>Groceries</div>
+          <div style="background:#0A2853;color:#fff;border-radius:14px;padding:12px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600"><span class="g" style="color:#7FC6DC;background:#1E4A73"></span>Coffee</div>
+          <div style="background:#E9EFF7;border-radius:14px;padding:12px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600"><span class="g" style="color:#017D9F;background:#D0E8EF"></span>Eating out</div>
+          <div style="background:#E9EFF7;border-radius:14px;padding:12px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600"><span class="g" style="color:#468FCA;background:#DAE8F5"></span>Transport</div>
+        </div>
+      </figure>
+
+      <h2 style="margin:22px 0 0;font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1">See what each category cost</h2>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:#33496A">Every category shows what you've spent this month. Tap one to see the expenses behind the number. You name the categories, and each gets its own colour, so you spot it without reading.</p>
+      <figure style="margin:6px 0;background:#fff;border-radius:30px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid #E9EFF7"><span class="g" style="color:#468FCA;background:#DAE8F5"></span><span style="flex:1;font-weight:600;font-size:17px">Rent</span><span class="fig" style="font-weight:700;font-size:19px">€950.00</span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid #E9EFF7"><span class="g" style="color:#017D9F;background:#D0E8EF"></span><span style="flex:1;font-weight:600;font-size:17px">Eating out</span><span class="fig" style="font-weight:700;font-size:19px">€190.40</span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 22px"><span class="g" style="color:#596517;background:#E3E6D2"></span><span style="flex:1;font-weight:600;font-size:17px">Groceries</span><span class="fig" style="font-weight:700;font-size:19px">€184.20</span></div>
+      </figure>
+
+      <h2 style="margin:22px 0 0;font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1">Add a budget when you want one</h2>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:#33496A">Give a category a budget and its tile shows what's left. Go over, and it shows by how much, calmly. Budgets are free.</p>
+
+      <h2 style="margin:22px 0 0;font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1">Log from wherever you are</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <span style="background:#fff;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600">Lock Screen</span><span style="background:#fff;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600">Control Centre</span><span style="background:#fff;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600">Action button</span><span style="background:#fff;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600">Log widget</span><span style="background:#fff;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600">Siri</span>
+      </div>
+
+      <div style="margin-top:28px;background:#0A2853;color:#EAF2FF;border-radius:30px;padding:30px;display:flex;gap:22px;align-items:center">
+        <img src="/_blob/3a0a11445b17433c6cc16733858e0b44" alt="" style="width:72px;height:72px;border-radius:17px;flex:none">
+        <div style="display:flex;flex-direction:column;gap:8px;flex:1">
+          <span style="font-size:22px;font-weight:800;color:#fff">Repocket 1.3 and Repocket for iPad are coming soon.</span>
+          <span style="font-size:17px;color:#A9C0E0">Free with 10 categories. Repocket Unlocked is one purchase.</span>
+        </div>
+        <a href="#" style="background:#FF5C39;color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;font-size:16px;flex:none">What's coming</a>
+      </div>
+    </article>
+
+    <aside style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4D6686">In this post</span>
+        <a href="#" style="font-size:16px;font-weight:600;color:#FF5C39">Log an expense in a few seconds</a>
+        <a href="#" style="font-size:16px;font-weight:600">See what each category cost</a>
+        <a href="#" style="font-size:16px;font-weight:600">Add a budget when you want one</a>
+        <a href="#" style="font-size:16px;font-weight:600">Log from wherever you are</a>
+      </div>
+      <a href="#" style="background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4D6686">Guide</span>
+        <span style="font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2">Set up your categories in a minute</span>
+        <span style="font-size:15px;color:#4D6686">Four steps, in the app →</span>
+      </a>
+    </aside>
+  </div>
+
+  <section style="margin-top:72px;padding:56px 80px 0;background:#fff;flex:1;display:flex;flex-direction:column;gap:22px">
+    <h2 style="margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em">Keep reading</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+      <a href="#" style="background:#E9EFF7;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px"><span style="width:44px;height:8px;border-radius:4px;background:#3859B4"></span><span style="font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2">An easy budget planner: give each category a budget</span></a>
+      <a href="#" style="background:#E9EFF7;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px"><span style="width:44px;height:8px;border-radius:4px;background:#017D9F"></span><span style="font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2">Budgeting with Monzo Pots, bank pockets or several accounts</span></a>
+      <a href="#" style="background:#E9EFF7;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px"><span style="width:44px;height:8px;border-radius:4px;background:#596517"></span><span style="font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2">Budget app without bank sync: track by hand in seconds</span></a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
