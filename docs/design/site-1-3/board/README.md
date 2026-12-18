@@ -55,15 +55,17 @@ The `.dc.html` files are design references, never shipped pages. `npm run lint` 
 
 Every `<img src="/_blob/...">` points to an asset stored with the design artifact, not to a file
 in this repo, so those images do not load here. Use the repo copies each implementation bead
-names. Three blobs are used:
+names. The mapping below comes from the artifact's upload records. The artifact store re-encodes
+uploads, so a blob's bytes do not match the file it came from.
 
-| Blob | Alt text on the board | What it is |
-|------|-----------------------|------------|
-| `/_blob/3a0a11445b17433c6cc16733858e0b44` | "Repocket app icon: a coral ring around a gold coin on navy" | The ring icon PNG: the app's `AppIcon@3x.png` (app repo `Template/RepocketDesign/Sources/Resources/AppIcon.xcassets/AppIcon.imageset/`). |
-| `/_blob/f4af1ef54cb8fc14fb702204af696e88` | none (decorative) | The icon's layers drawn large, behind the hero, a post's header and the link preview. |
-| `/_blob/ac9fc893b715104f31fc6987b8fc499c` | "The retired pocket mark" | The old pocket mark, shown on `Brand.dc.html` only as what the ring replaces. |
+| Blob | What it is | Where the board uses it |
+|------|------------|-------------------------|
+| `/_blob/3a0a11445b17433c6cc16733858e0b44` | The app's `AppIcon@3x.png` (288 px), from app repo `Template/RepocketDesign/Sources/Resources/AppIcon.xcassets/AppIcon.imageset/` | Every artboard: the ring icon in headers, tabs and tiles. |
+| `/_blob/f4af1ef54cb8fc14fb702204af696e88` | `mark-open.svg`: the arc, the ahead dashes and the coin, with no bars | Drawn large as decoration on Direction C, the posts and the link preview on `Brand.dc.html`. |
+| `/_blob/4f60e21843a24a301e78595102d96160` | `mark-full.svg`: the same layers with the bars | Uploaded, not used by any artboard. |
+| `/_blob/ac9fc893b715104f31fc6987b8fc499c` | The retired pocket mark, master's `assets/mark.svg` | `Brand.dc.html` only, as what the ring replaces. |
+| `/_blob/89348feba8f376d4d30304e6141511e1` | The app's `ring-Dark.png` | Uploaded, no longer used by any artboard. |
 
 `mark-full.svg` and `mark-open.svg` in this folder are the icon's layers composed from the app
 repo's `Template/App/AppIcon.icon/icon.json` (app commit 54ca7836a): `mark-full.svg` with the
-bars layer (`bars.svg` in the icon), `mark-open.svg` without it. Both share one view box, the proportion of
-the decorative blob above; which of the two that blob is was not recorded.
+bars layer (`bars.svg` in the icon), `mark-open.svg` without it.
