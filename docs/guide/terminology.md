@@ -68,16 +68,16 @@ app or master's copy has it.
   one month: income, bills, each category's budget or Saving up amount, and what is left to plan.
   "Plan the month", **Plan your month** (German "Plane deinen Monat", 1.3). Plan always means the
   whole month's, never one category's amount.
-- **Income** (German "Einnahmen"): what comes in each month (1.3). Not "salary", "pay" or
-  "payday".
+- **Income** (German "Einnahmen"): what comes in each month, part of the month's plan. Not
+  "salary", "pay" or "payday".
 - **Bill** / **Bills** (German "Fixkosten"): a planned spend inside its category that comes round
   on its due days, such as rent or a phone contract. Never "subscription" for a bill, and never
   "standing order" (a bill moves no money).
 - **Cover** / **covered**: when one category pays for an expense another category should have
   paid. "Holiday covered Groceries for €45.50": the category that paid comes first. A logged one
-  is "a cover" ("Log a cover"). German copy has no single word for it: it says which category paid
-  ("welche Kategorie gezahlt hat"; the app's Log sheet reads "von Savings"). Never "borrow",
-  "loan", "IOU" or "owe".
+  is "a cover" ("Log a cover"). German copy says "Einspringen" for covers (master's price card)
+  and names which category paid ("welche Kategorie gezahlt hat"; the app's Log sheet reads "von
+  Savings"). Never "borrow", "loan", "IOU" or "owe".
 - **To settle**: what is still open between categories after covers: "€165.50 to settle", "what's
   left to settle".
 - **Move back** / **moved back**: the move a person makes at their bank to return money to the
@@ -153,14 +153,17 @@ them only when quoting the app repo, never in site copy:
   build step) or "the deploy" (that is what Pages does with the payload).
 - **How to**: the guide section at `/how-to/`. The **hub** (`how-to/index.html`, "Two ways to
   use Repocket.") links two **guides**: the **everyday guide** (`how-to/everyday.html`) and the
-  **people guide** (`how-to/people.html`). Both still show the 1.0 app, so since 2026-11-20
-  (master 89fcdbf) no page links them and they are out of the sitemap until they are redone.
+  **people guide** (`how-to/people.html`). They still show the 1.0 app, so since 2026-11-20
+  (master 89fcdbf) the main page, support, privacy and impressum no longer link them (only the
+  press kit and the How to pages link each other) and they are out of the sitemap until they are
+  redone.
   Epic repocket-site-tlt rebuilds the section as short product guides in English and German.
   Written "How to" in copy (two words, no hyphen); `how-to` only in paths.
 - **Blog** and **post**: the blog at `/blog/` holds the posts written from the SEO content plan;
   a post links the guide it relates to (owner, 2026-12-18).
-- **Press kit**: `press.html` and the files under `assets/press/`. Like the How to pages, no page
-  links it since 2026-11-20 (master 89fcdbf) until it is redone.
+- **Press kit**: `press.html` and the files under `assets/press/`. Like the How to pages, since
+  2026-11-20 (master 89fcdbf) only the How to pages link it, and it is out of the sitemap until
+  it is redone (bead repocket-site-tlt.6).
 - **Coming-soon note**: the pill on the main page that reads "Coming soon: Repocket 1.3 and iPad"
   (German "Bald da: Repocket 1.3 und iPad") and links the Coming soon section. The
   **coming-soon close** is the same note at the end of a post or a guide, linking the main page
@@ -186,9 +189,10 @@ them only when quoting the app repo, never in site copy:
   "badge" for these compositions.
 - **App Store badge**: the `.store` pill link reading "Download on the App Store" / "Im App
   Store laden". It links the storefront-neutral listing `https://apps.apple.com/app/id6809761332`,
-  so every visitor lands on their own country's store. No page shows it until 1.3 ships: the
-  coming-soon close takes its place (owner, 2026-12-18). The main page keeps the listing URL only
-  as the JSON-LD `downloadUrl`.
+  so every visitor lands on their own country's store. Until 1.3 ships, pages carry no App Store
+  badge or link: the coming-soon close takes its place (owner, 2026-12-18). On master the main
+  page already shows none and keeps the listing URL only as its JSON-LD `downloadUrl`; the
+  unlinked press kit still has a "Get the app" link and an "App Store" link until it is redone.
 - **Placeholder**: a value in the shipped copy that resolves to something real later; one is
   known today:
     - `hello@getrepocket.com`: the contact address on privacy, support, and press. Ensure the

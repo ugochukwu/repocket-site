@@ -1,6 +1,6 @@
 ---
 title: Site board, new direction (2026-12-18)
-summary: The approved design board for the site's new direction: three main-page directions (C approved), and Direction C applied to a blog post, a guide, the press kit and the icon.
+summary: "The approved design board for the site's new direction: three main-page directions (C approved), and Direction C applied to a blog post, a guide, the press kit and the icon."
 updated: 2026-12-18
 status: living
 related: [docs/design/decisions.md, docs/guide/terminology.md]
@@ -11,8 +11,8 @@ related: [docs/design/decisions.md, docs/guide/terminology.md]
 The board "Repocket site · new direction board" that Michel approved on 2026-12-18, for epic
 repocket-site-tlt. Michel chose Direction C ("Navy stage") for the main page and for the look
 across the blog, the guides and the press kit (D1). The rulings are in the
-[decisions log](../../decisions.md). The board was made as a Claude design artifact
-(`https://claude.ai/artifact/Fj7ak1RMinFWAEgSRXUaks`) and its files are copied here unchanged.
+[decisions log](../../decisions.md). The board was made as a design artifact, linked in the epic's notes, and its files are copied
+here unchanged.
 
 ## Artboards
 
@@ -30,7 +30,9 @@ across the blog, the guides and the press kit (D1). The rulings are in the
 | `Brand.dc.html` | Icon on the site | Approved with C, the ring icon in tabs, headers and the link preview, beside the retired pocket mark. |
 
 `canvas.json` places the artboards and holds the board's notes: one note per direction, the dark
-mode values for C, and the gaps for the guide (D7) and the press kit (D6).
+mode values for C, and the gaps for the guide (D7) and the press kit (D6). D6 closed the same
+day: 1024 px exports of the icon in its six iOS renditions were made (see bead
+repocket-site-tlt.3); they are not part of the board.
 
 Approved means the look and layout. Words follow [Terminology](../../../guide/terminology.md);
 where an artboard's copy differs from it (for example "Stats" for what 1.3 calls Insights), the

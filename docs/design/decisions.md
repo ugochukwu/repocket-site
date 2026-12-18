@@ -12,8 +12,10 @@ One entry per decision, appended as it is made, in the format of the mugo-produc
 method. When this file and the pages disagree, ask Michel before changing either.
 
 The 2026-12-18 entries come from epic repocket-site-tlt: its notes, Michel's answers to D1, D2,
-D3 and D5, and the board's "Brief, rulings and decisions" artboard. Still open on that day: D6 (a
-1024 icon export) and D7 (approved frames for the Log sheet with a cover and for Settle up).
+D3 and D5, and the board's "Brief, rulings and decisions" artboard. D6 (a 1024 icon export) was
+closed the same day: the exports were made in all six iOS renditions (see bead
+repocket-site-tlt.3). D7 (approved frames for the Log sheet with a cover and for Settle up) is
+still open.
 
 ## Main page: Direction C, Navy stage (2026-12-18)
 
