@@ -52,7 +52,10 @@ app or master's copy has it.
   appear only in listing and search copy, where people already search with it: a bank's own
   product name ("C24 Pockets"), or a post's target search phrase. The same holds for
   **envelope**, which the app keeps for marketing and research: "Envelopes in a drawer" names a
-  way people budget, never a category. Never "bucket", "account" or "wallet" for a category.
+  way people budget, never a category. The app's other search-only terms follow the same rule:
+  **pot**, **vault**, **Space** and **Unterkonto** appear only in listing and search copy, such as
+  a bank's product name ("Monzo Pots", "Revolut Vaults", "Starling Spaces") or a post's target
+  search phrase, never for a category. Never "bucket", "account" or "wallet" for a category.
 - **Expense** (German "Ausgabe"): one spend a person logs, with an amount, a category and a day.
   The site's copy says expense ("Track every expense"); the app's own copy says "spend" ("Log a
   spend"). Never "transaction".
@@ -169,6 +172,26 @@ them only when quoting the app repo, never in site copy:
   **coming-soon close** is the same note at the end of a post or a guide, linking the main page
   and the related guide. Until 1.3 ships, every page closes with it instead of an App Store
   link (owner, 2026-12-18).
+- **Shared stylesheet**: `assets/site.css`, the one stylesheet every page on the page template
+  links. It holds the tokens (master's `index.html` `:root`, light and dark), the fonts, the type
+  scale and every shared component. See
+  [ADR-0001](../adr/2026-12-18-shared-stylesheet-and-page-template.md).
+- **Page template**: `docs/templates/page.html`, the page a new page starts as a copy of: the
+  stage, a prose column, the coming-soon close and the footer. Its comments mark each **slot**,
+  the parts a page fills in; everything else stays as the template has it.
+- **Stage**: the navy band that opens every page in Direction C ("Navy stage"), holding the
+  header and the page's title (on the main page, the hero). It keeps its navy in light and dark
+  and ends in the **curved edge**, the shallow curve where it meets the ground below. Not "hero
+  band" or "banner".
+- **Tile**: a rounded card on the ground (white in light, `#162A4B` in dark) that holds one idea,
+  such as the cover, bank login and price cards on Direction C's main page.
+- **Paint**: a category's colour, one of the six the app gives categories (olive, lagoon, plum,
+  sky, berry, blueberry), each with a light and a dark value. Set on an element with a `.p-*`
+  class. Not "theme colour" or "accent".
+- **Category tile**: a tile filled with a category's paint, showing its name and amount, as in
+  Direction C's field of colour.
+- **Category glyph**: a category's small mark, a colour bar over a dashed inner card, drawn in
+  its paint (`.glyph`). Not "pocket icon".
 - **Screen slot**: a fixed image path a page shows a phone screen from (for example
   `assets/screens/how-to/people-log.webp`). The page's markup and alt text describe the final
   screen, so a new capture replaces the file and nothing else.
@@ -181,7 +204,7 @@ them only when quoting the app repo, never in site copy:
 - **Lockup**: a fixed composition of a mark plus text that must stay grouped as one unit:
   never split across a wrap, never re-ordered, never restyled so the pieces read as two
   independent elements. Two lockups ship on this site today, both in the header of
-  `index.html`: the **brand lockup** (`.brand-lockup`) pairs the Repocket brand link with the
+  `index.html` and of the page template: the **brand lockup** (`.brand-lockup`) pairs the Repocket brand link with the
   "BY MUGO WORKS" endorsement as a single header group, and the **mugo works endorsement
   lockup** inside it (`.mugo` plus its `.mugo-label`) keeps the mugo mark and its label
   together. Name any future mark+text composition `*-lockup` (e.g. `.footer-lockup`) so the
@@ -206,6 +229,7 @@ The site's bans follow the app's "Banned in app copy" list where it applies to t
 |-------------|-------------|
 | pocket (for a category, outside listing and search copy) | category |
 | envelope, bucket, account, wallet (for a category) | category |
+| pot, vault, Space, Unterkonto (for a category, outside listing and search copy) | category |
 | transaction (for an expense) | expense; in the app's code, entry |
 | loan, IOU (for a cover) | cover, covered |
 | borrow, borrowed, owe, owes, owed, owing, debt, lent (in copy, alt text and meta) | cover, covered, to settle, move back |

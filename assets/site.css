@@ -1,0 +1,181 @@
+/* Repocket site: the shared stylesheet (ADR-0001, docs/adr/2026-12-18-shared-stylesheet-and-page-template.md).
+   Direction C, "Navy stage", from the approved board in docs/design/site-1-3/board/.
+   Every page links this one file; docs/templates/page.html is the page template that uses it.
+   Font URLs are relative to this file, so they resolve from a page at any depth. */
+
+/* Fonts: self-hosted from assets/fonts, never a font CDN. */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/BricolageGrotesque-700.woff2") format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/BricolageGrotesque-800.woff2") format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/Outfit-400.woff2") format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/Outfit-500.woff2") format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/Outfit-600.woff2") format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/Outfit-700.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/SpaceMono-700.woff2") format("woff2")}
+@font-face{font-family:"Recursive";font-style:normal;font-weight:300 1000;font-display:swap;src:url("fonts/Recursive-latin-var.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Tokens: the names and values of master's index.html :root, unchanged, so a page moving onto
+   this sheet keeps its variable names. Light, then dark from the system setting, then dark forced
+   with data-theme="dark". */
+:root{
+  color-scheme:light;
+  --ground:#E9EFF7; --tile:#FFFFFF; --raised:#DCE5F1; --ink:#0A2853; --ink2:#4D6686; --ink3:#93A9C6;
+  --coral:#FF5C39; --on-coral:#FFFFFF; --green:#1FA588; --on-green:#FFFFFF; --marigold:#FFC947; --rest:#C9D4E4;
+  --track:rgba(10,40,83,.10); --hair:rgba(10,40,83,.10); --lift:0 1px 2px rgba(10,40,83,.05),0 18px 40px -18px rgba(10,40,83,.28);
+  --olive:#596517; --lagoon:#017D9F; --plum:#623C8C; --sky:#468FCA; --berry:#9A3878; --blueberry:#3859B4;
+  --gmix:24%; --gbase:#FFFFFF; --gsmix:0%;
+  --paper:#FFFFFF; --paper-ink:#0A2853; --paper-ink2:#4D6686; --paper-rule:#C9D4E4; --paper-accent:#FF5C39;
+  --wl-bg:#FFFFFF; --wl-ink:#0A2853; --wl-ink2:#4D6686; --wd-bg:#162A4B; --wd-ink:#EAF2FF; --wd-ink2:#A9C0E0;
+  --display:"Outfit",system-ui,sans-serif; --wordmark:"Bricolage Grotesque",system-ui,sans-serif; --figures:"Recursive",system-ui,sans-serif; --text:"Outfit",system-ui,sans-serif;
+  --h1:clamp(2.75rem,6.6vw,5.25rem); --h2:clamp(2rem,4.4vw,3.5rem); --body:1.1875rem;
+  --spring:cubic-bezier(.34,1.3,.64,1); --ease:cubic-bezier(.2,.8,.2,1);
+
+  /* The stage keeps its navy in light and dark (board note: "the stage keeps #0A2853"), so its
+     colours are their own tokens and never flip with --ink. */
+  --stage:#0A2853; --on-stage:#EAF2FF; --on-stage2:#A9C0E0; --on-stage-strong:#FFFFFF;
+  --stage-accent:#FF7A59; --stage-chip:rgba(234,242,255,.1); --stage-line:rgba(234,242,255,.35);
+
+  /* Type scale for pages other than the main page: the stage title, the prose heading, the lede. */
+  --h1-page:clamp(2.5rem,1.6rem + 3.6vw,4.5rem); --h2-page:clamp(1.625rem,1.3rem + 1vw,2.125rem); --lede:clamp(1.125rem,1rem + .4vw,1.3125rem);
+  --radius-tile:30px; --pad-tile:26px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --ground:#0A1B35; --tile:#162A4B; --raised:#21385F; --ink:#EAF2FF; --ink2:#A9C0E0; --ink3:#7F95B6;
+  --coral:#FF7A59; --on-coral:#0A1B35; --green:#4FD1A5; --on-green:#0A1B35; --rest:#365280;
+  --track:rgba(234,242,255,.14); --hair:rgba(234,242,255,.12); --lift:0 1px 2px rgba(0,0,0,.2),0 18px 40px -18px rgba(0,0,0,.6);
+  --olive:#7B8935; --lagoon:#32A0C5; --plum:#8D60C2; --sky:#86C0F8; --berry:#BF5297; --blueberry:#5B81E0;
+  --gmix:42%; --gbase:#0A2853; --gsmix:45%;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0A1B35; --tile:#162A4B; --raised:#21385F; --ink:#EAF2FF; --ink2:#A9C0E0; --ink3:#7F95B6;
+  --coral:#FF7A59; --on-coral:#0A1B35; --green:#4FD1A5; --on-green:#0A1B35; --rest:#365280;
+  --track:rgba(234,242,255,.14); --hair:rgba(234,242,255,.12); --lift:0 1px 2px rgba(0,0,0,.2),0 18px 40px -18px rgba(0,0,0,.6);
+  --olive:#7B8935; --lagoon:#32A0C5; --plum:#8D60C2; --sky:#86C0F8; --berry:#BF5297; --blueberry:#5B81E0;
+  --gmix:42%; --gbase:#0A2853; --gsmix:45%;
+}
+
+/* Text on a category paint: white on the light paints; navy on the dark paints, which are
+   light enough that white falls under 3:1 (sky). Kept out of the copied token blocks above. */
+:root{--on-paint:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on-paint:#0A1B35}}
+:root[data-theme="dark"]{--on-paint:#0A1B35}
+
+/* Base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* A page that still carries both languages inline shows only the one on <html data-lang>. */
+[data-lang="en"] [data-l="de"],[data-lang="de"] [data-l="en"]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--body)/1.5 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
+h3{font-size:1.5rem;letter-spacing:-.02em;line-height:1.15}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:10px}
+.stage a:focus-visible,.stage button:focus-visible,.soon-close a:focus-visible{outline-color:var(--stage-accent)}
+.w{max-width:1440px;margin:0 auto;padding-left:max(clamp(16px,5.56vw,80px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5.56vw,80px),env(safe-area-inset-right,0px))}
+.fig{font-family:var(--figures);font-variation-settings:"CASL" 1,"MONO" 0,"CRSV" .5,"slnt" 0}
+
+/* The stage: the navy band that opens every page, holding the header and the page's title,
+   and ending in the curved edge over the ground. */
+.stage{position:relative;background:var(--stage);color:var(--on-stage)}
+.stage-title{position:relative;padding-top:clamp(20px,3vw,48px);padding-bottom:clamp(64px,8vw,120px);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,1.6vw,22px)}
+.stage-title>*{max-width:860px}
+.stage .kicker{font:600 clamp(.875rem,.8rem + .3vw,1rem)/1.3 var(--text);color:var(--on-stage2)}
+.stage h1{font-size:var(--h1-page);line-height:1.02;color:var(--on-stage-strong)}
+.stage h1 .accent{color:var(--stage-accent)}
+.stage .lede{font-size:var(--lede);line-height:1.5;color:var(--on-stage2);max-width:32em}
+.stage .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 1rem/1.4 var(--text);color:var(--on-stage2)}
+.stage-edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(30px,4.2vw,60px);display:block;pointer-events:none}
+.stage-edge path{fill:var(--ground)}
+
+/* Header: the brand lockup and the nav, on the stage. */
+.site-header .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;min-height:clamp(64px,6vw,88px);padding-top:10px;padding-bottom:10px}
+.brand-lockup{display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 clamp(1.25rem,1.1rem + .4vw,1.5rem)/1 var(--wordmark);letter-spacing:-.02em;color:var(--on-stage)}
+.brand img{width:clamp(32px,2.8vw,40px);height:clamp(32px,2.8vw,40px);border-radius:22%;flex:none}
+.mugo,.mugo-credit{display:inline-flex;align-items:center;font-family:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--ink2)}
+.mugo{gap:6px;font-size:10px}.mugo img{width:13px;height:13px;flex:none}
+.mugo-credit{gap:10px;font-size:12px}.mugo-credit img{width:20px;height:20px;flex:none}
+.mugo:hover,.mugo-credit:hover{color:var(--ink)}
+.stage .mugo{color:var(--on-stage2)}.stage .mugo:hover{color:var(--on-stage)}
+/* The mugo mark ships dark; on the stage, and on the dark ground, it is lightened. */
+.stage .mugo img{filter:brightness(0) invert(.85)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mugo img,:root:not([data-theme="light"]) .mugo-credit img{filter:brightness(0) invert(.85)}}
+:root[data-theme="dark"] .mugo img,:root[data-theme="dark"] .mugo-credit img{filter:brightness(0) invert(.85)}
+.site-nav{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(16px,2.2vw,32px);font:500 clamp(.9375rem,.85rem + .3vw,1.0625rem)/1 var(--text)}
+.site-nav a{text-decoration:none;color:var(--on-stage);padding:10px 0}
+.site-nav a:hover{color:var(--stage-accent)}
+.site-nav a[aria-current="page"]{color:var(--on-stage-strong);font-weight:700}
+.site-nav a.lang-switch{padding:10px 16px;border:1.5px solid var(--stage-line);border-radius:999px;font-weight:600}
+.site-nav a.soonlink{padding:12px 20px;border-radius:999px;background:var(--coral);color:var(--on-coral);font-weight:600}
+.stage .site-nav a.soonlink{background:#FF5C39;color:#FFFFFF}
+.site-nav a.soonlink:hover{color:#FFFFFF;filter:brightness(1.06)}
+/* The in-page language switcher of pages that still carry both languages (hidden while each
+   page's SHOW_LANGUAGE_SWITCHER is false). */
+.lang{display:flex;padding:3px;border-radius:999px;background:var(--stage-chip);gap:2px}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font:600 13px var(--text);color:var(--on-stage)}
+.lang button[aria-pressed="true"]{background:var(--on-stage);color:var(--stage)}
+@media (max-width:900px){
+  .site-nav{margin-left:0;width:100%}
+}
+
+/* Prose: long-form text in a readable column (legal pages, posts, guides). */
+.page{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(64px,8vw,100px)}
+.prose{max-width:760px;font-size:1.125rem;line-height:1.6}
+.prose p{margin:0 0 16px;color:var(--ink2)}
+.prose p b,.prose p strong{color:var(--ink)}
+.prose h2{font-size:var(--h2-page);line-height:1.1;letter-spacing:-.02em;margin:44px 0 12px}
+.prose h3{margin:28px 0 8px}
+.prose ul,.prose ol{color:var(--ink2);padding-left:22px;margin:0 0 16px}
+.prose li{margin:0 0 6px}
+.prose small{color:var(--ink2)}
+.prose a{color:var(--coral);text-decoration:none}
+.prose a:hover{color:var(--ink);text-decoration:underline}
+
+/* Tiles and cards */
+.tile,.card{background:var(--tile);border-radius:var(--radius-tile);padding:var(--pad-tile)}
+.card{margin:12px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}}
+
+/* Category paints, and the category tile painted in one. */
+.p-olive{--p:var(--olive)}.p-lagoon{--p:var(--lagoon)}.p-plum{--p:var(--plum)}.p-sky{--p:var(--sky)}.p-berry{--p:var(--berry)}.p-blueberry{--p:var(--blueberry)}.p-rest{--p:var(--rest)}
+.category-tile{background:var(--p,var(--sky));color:var(--on-paint);border-radius:var(--radius-tile);padding:var(--pad-tile);min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+@media (max-width:560px){.category-tile{border-radius:24px;padding:16px;min-height:0}}
+
+/* The category glyph: a category's mark, its colour bar over a dashed inner card, drawn in the
+   category's paint (set with a .p-* class). On a category tile it turns light. */
+.glyph{position:relative;display:inline-block;width:34px;height:27px;border-radius:7px;flex:none;color:var(--p,var(--sky));background:color-mix(in oklab,var(--p,var(--sky)) var(--gmix),var(--gbase))}
+.glyph::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-radius:7px 7px 2px 2px;background:currentColor}
+.glyph::after{content:"";position:absolute;left:6px;right:6px;top:10px;bottom:5px;border:1.5px dashed currentColor;border-radius:3px}
+.glyph.small{width:22px;height:18px;border-radius:5px}
+.glyph.small::before{height:5px;border-radius:5px 5px 2px 2px}
+.glyph.small::after{left:4px;right:4px;top:7px;bottom:3px}
+.category-tile .glyph{color:color-mix(in oklab,var(--p,var(--sky)) 15%,var(--on-paint));background:color-mix(in srgb,var(--on-paint) 12%,transparent)}
+
+/* The coming-soon note (the pill) and the coming-soon close (the card at a page's end). */
+.soonnote{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--tile);color:var(--ink);font:600 1rem/1.3 var(--text);text-decoration:none}
+.soonnote .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold);flex:none}
+.stage .soonnote{background:var(--stage-chip);color:var(--on-stage)}
+.soon-close{display:flex;align-items:center;gap:22px;margin-top:clamp(28px,4vw,48px);padding:30px;border-radius:var(--radius-tile);background:var(--stage);color:var(--on-stage)}
+.soon-close img{width:72px;height:72px;border-radius:17px;flex:none}
+.soon-close p{margin:0}
+.soon-close .soon-copy{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.soon-close .soon-title{font:800 1.375rem/1.25 var(--display);color:var(--on-stage-strong)}
+.soon-close .soon-line{font-size:1.0625rem;line-height:1.45;color:var(--on-stage2)}
+.soon-close a.soon-action{flex:none;padding:12px 20px;border-radius:999px;background:#FF5C39;color:#FFFFFF;font:600 1rem/1 var(--text);text-decoration:none}
+.soon-close a.soon-action:hover{filter:brightness(1.06)}
+@media (max-width:640px){.soon-close{flex-direction:column;align-items:flex-start;padding:24px;gap:16px}.soon-close img{width:56px;height:56px;border-radius:13px}}
+
+/* Footer */
+.site-footer{background:var(--tile);color:var(--ink2);font-size:.9375rem;border-top:1px solid var(--hair)}
+.site-footer .w{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.site-footer a{color:var(--ink2);text-decoration:none}
+.site-footer a:hover{color:var(--ink)}
+.site-footer .brand{color:var(--ink);font-size:1.125rem}
+.site-footer .brand img{width:28px;height:28px}
+.mugo-credit-row{width:100%;display:flex;padding-top:18px;margin-top:6px;border-top:1px solid var(--hair)}

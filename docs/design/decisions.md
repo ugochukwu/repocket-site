@@ -61,7 +61,8 @@ still open.
 - **Why:** Michel took the recommended answer, "One shared sheet". About 20 pages in two
   languages each carrying their own inline CSS are too many to keep self-contained.
 - **Rejected:** keeping every page self-contained with its own inline `<style>`.
-- **Values:** none yet; the ADR sets them.
+- **Values:** [ADR-0001](../adr/2026-12-18-shared-stylesheet-and-page-template.md): `assets/site.css`
+  and the page template `docs/templates/page.html`.
 - **Canvas:** artboard Main, D3.
 
 ## Imagery: the five illustrations are retired (2026-12-18)

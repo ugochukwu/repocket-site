@@ -15,6 +15,7 @@ from the code or re-litigate settled trade-offs.
 
 | # | Date | Title | Status |
 |---|------|-------|--------|
+| [ADR-0001](2026-12-18-shared-stylesheet-and-page-template.md) | 2026-12-18 | One shared stylesheet and a copied page template | Accepted |
 
 <!-- Add a row per ADR, newest at the bottom. -->
 
