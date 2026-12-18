@@ -107,6 +107,11 @@ app or master's copy has it.
 - **Tag** (German "Tag", plural "Tags", 1.3): a word a person puts on an expense to group
   expenses across categories, such as a trip. An expense has one category and any number of tags.
   Not "label", "hashtag" or "subcategory".
+- **Icon** (German "Symbol", approved by Michel on 2026-12-18): the symbol inside a category's
+  glyph. Repocket picks it to match the category's name, and a person can pick another from the
+  category's menu (the app's category symbol, D-125, from release 1.2, which the app's copy calls
+  an icon). Copy describes it as 1.2 has it (Michel, 2026-12-18). Not "emoji", "avatar" or
+  "logo". Not the app icon, which names the Repocket icon itself.
 - **Widget**: a Home Screen widget, in the app's words. Copy today: "A widget shows this month's
   total and your biggest categories, with a button to log the next expense."
 
