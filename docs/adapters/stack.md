@@ -55,7 +55,16 @@ bead at a time, so until every page has moved the site has two kinds of page:
   the app repo's `docs/marketing/header/` renders (riffs 1, 2 and 3, riff 5 "people pockets" at
   3:2, and the en-US payday wheel poster), resized and saved with `cwebp -q 85` (the poster at
   `-q 90`).
-- `assets/mark.svg` — the app mark used for favicon, nav, footer.
+- The app icon (see [Terminology](../guide/terminology.md)), derived from the 1024 px Default
+  rendition exported from the app repo's `Template/App/AppIcon.icon` with Icon Composer's `ictool`
+  (masked, transparent corners; bead repocket-site-tlt.3 says how):
+  `assets/app-icon.webp` (216 px, `cwebp -q 90 -alpha_q 100`) for every header, footer and
+  coming-soon close image; `assets/favicon-32.png` and `assets/favicon-16.png` for the favicon
+  links; and `assets/apple-touch-icon.png` (180 px), flattened onto `icon.json`'s navy background
+  gradient because iOS paints transparent corners black. Resample with premultiplied alpha.
+  `assets/ring-open.svg` is the open ring, the Arc, Ahead and Coin layers with `icon.json`'s paths
+  and fills, shown by the link preview. `assets/mark-on-light.svg` is the mugo mark in the
+  "BY MUGO WORKS" lockups, not the app icon.
 - `assets/og.png`: the 1200×630 link preview that every page's `og:image` and `twitter:image`
   meta tags point at, rendered from `docs/og/og.html` (see **Generated artifacts**).
 - `assets/screens/<locale>/` holds the landing page's phone screens: real 1.0.1 captures from the
@@ -200,7 +209,12 @@ locally before trusting the check, per the kit's usual practice:
 
 - **Docs index** — the generated list in `docs/README.md` is built from each doc's frontmatter.
   Regenerate with `scripts/gen-doc-index` after adding or renaming a doc under `docs/`.
-- **Link preview**: `assets/og.png` is a screenshot of `docs/og/og.html` (the mark over the
-  1.1 headline in Outfit 700, ink on the light ground `#F4F1FF`, with one line under it). Edit the HTML, then run
-  `scripts/render-og` (Python Playwright with its Chromium) to rewrite `assets/og.png` at
-  1200×630, and look at the result before committing.
+- **Link preview**: `assets/og.png` is a screenshot of `docs/og/og.html`, the board's link
+  preview (`Brand.dc.html`) at full size: the navy stage, the open ring at the right, the app
+  icon and wordmark, "Plan the month. Track every expense." in Outfit 700 with "expense." in the
+  stage accent, and getrepocket.com. Edit the HTML, then run `scripts/render-og` (Python
+  Playwright with its own Chromium, or the installed Google Chrome when that is missing; it fails
+  if a font or image does not load) to rewrite `assets/og.png` at 1200×630, run
+  `oxipng -o 4 --strip safe assets/og.png`, and look at the result before committing. A new
+  `og.png` bumps the `?v=` on every page's `og:image` and `twitter:image` (and the page
+  template's), so link previews fetch it again.
