@@ -18,8 +18,8 @@ repo's `docs/guide/terminology.md` (2026-12-17). Where the two disagree, the app
 this one is corrected. Three things come from elsewhere:
 
 - The price and the tagline come from master's `index.html` (the price card and the `h1`).
-- German words come from the app's `TRANSLATION.md`, the German pages under `/de/`, or master's
-  `data-l="de"` copy as it stood before the main page moved to `/de/` (2026-12-18), and are
+- German words come from the app's `TRANSLATION.md` or the `data-l="de"` copy master's
+  `index.html` carried until the main page moved to `/de/` (bead repocket-site-tlt.4), and are
   never written fresh. Many of the app's German words are still marked provisional there.
 - Site-only terms (the site payload, How to, the press kit, the page names) are this repo's own.
 
