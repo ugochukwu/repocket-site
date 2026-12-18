@@ -163,7 +163,7 @@ them only when quoting the app repo, never in site copy:
   use Repocket.") links two **guides**: the **everyday guide** (`how-to/everyday.html`) and the
   **people guide** (`how-to/people.html`). They still show the 1.0 app, so since 2026-11-20
   (master 89fcdbf) the main page, support, privacy and impressum no longer link them (only the
-  press kit and the How to pages link each other) and they are out of the sitemap until they are
+  How to pages link each other) and they are out of the sitemap until they are
   redone.
   Epic repocket-site-tlt rebuilds the section as short product guides in English and German.
   Written "How to" in copy (two words, no hyphen); `how-to` only in paths.

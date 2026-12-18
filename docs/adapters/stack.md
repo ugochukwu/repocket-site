@@ -53,7 +53,8 @@ bead at a time, so until every page has moved the site has two kinds of page:
   in the same change.
 
 - `index.html`, `privacy.html`, `support.html`, `press.html`, `impressum.html`: the five pages the
-  site ships, plus the German twins of the main page, the legal pages and support under `de/`.
+  site ships, plus the German twins of the main page, the legal pages, support and the press kit
+  under `de/`.
   All five (and their twins) are on the page template. Every page on the template has the footer
   links Privacy, Support, Impressum and Press kit, in that order (German Datenschutz, Support,
   Impressum, Pressematerial); How to goes before Press kit once its bead adds it. Each German
