@@ -16,18 +16,42 @@ commands — so swapping the stack means editing this one file.
 Plain HTML/CSS/JS static site, no build step, no framework, no bundler — the site is exactly
 the files served. Source lives at the **repository root** (not under a `site/` subfolder): the
 brief's own README says "Copy the contents of `site/` to the repo root, including the dotfile
-`.nojekyll`." GitHub Pages serves branch `master`, path `/`, from the default `<user>.github.io/<repo>/`
-URL until a custom domain is added.
+`.nojekyll`." GitHub Pages serves branch `master`, path `/`, at the custom domain in `CNAME`
+(`getrepocket.com`), so the site sits at the domain's root and root-absolute paths
+(`/assets/site.css`) resolve.
 
-- `index.html`, `privacy.html`, `support.html`, `press.html`, `impressum.html` — the five pages the site ships,
-  each self-contained (inline `<style>` and `<script>`, no shared CSS/JS files).
+Pages share one stylesheet and start from one page template
+([ADR-0001](../adr/2026-12-18-shared-stylesheet-and-page-template.md)). Pages move onto them one
+bead at a time, so until every page has moved the site has two kinds of page:
+
+- **On the page template:** `privacy.html`. It links `/assets/site.css` and carries no `<style>`.
+- **Self-contained:** every other page, with its own inline `<style>` (and `<script>` where it
+  has one), as described below.
+
+- `assets/site.css`: the shared stylesheet. It holds the Direction C tokens (master's
+  `index.html` `:root` names and values, light and dark, plus the stage's own tokens), the
+  `@font-face` rules for `assets/fonts`, the type scale, the stage with its curved edge, the
+  header, the nav, prose, tiles, category tiles, the category glyph, the coming-soon note and
+  close, and the footer. Changing it changes every page on the template, so render all of them.
+- `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
+  comments say what to fill in and what stays. It is linted like every page, and it renders at
+  `http://localhost:8000/docs/templates/page.html` (`robots.txt` keeps `/docs/` out of search).
+  A change to its header, nav, footer or coming-soon close is made in every page on the template
+  in the same change.
+
+- `index.html`, `privacy.html`, `support.html`, `press.html`, `impressum.html`: the five pages the
+  site ships. `privacy.html` is on the page template; the other four are self-contained (inline
+  `<style>` and `<script>`), until their beads move them.
 - `how-to/index.html`, `how-to/everyday.html`, `how-to/people.html`: the How to hub and its two
-  guides, served at `/how-to/`. Self-contained like the pages above (inline `<style>`, no
-  `<script>` at all) and English only (German deferred, owner 2026-10-13), so they carry no
-  `data-l` spans and no language switcher. Every other page links the hub from its nav and footer,
-  and `support.html` from the top of its English block, with an English-only `data-l="en"` link,
-  the way the English-only bank chips were added, so the German view is unchanged.
-- `assets/illustrations/`: the brand illustrations the How to pages show, as WebP derived from
+  guides, served at `/how-to/`. Self-contained (inline `<style>`, no `<script>` at all) and
+  English only (German deferred, owner 2026-10-13), so they carry no `data-l` spans and no
+  language switcher. Every other page links the hub from its nav and footer, and `support.html`
+  from the top of its English block, with an English-only `data-l="en"` link, the way the
+  English-only bank chips were added, so the German view is unchanged.
+- `assets/illustrations/`: retired (D5 in the [decisions log](../design/decisions.md),
+  2026-12-18): no new page uses them, and app screens drawn in the navy tokens take their place.
+  Only the How to pages still show them, until bead repocket-site-tlt.7 redoes those pages (the
+  press kit carries its own copies under `assets/press/`). They are the brand illustrations, as WebP derived from
   the app repo's `docs/marketing/header/` renders (riffs 1, 2 and 3, riff 5 "people pockets" at
   3:2, and the en-US payday wheel poster), resized and saved with `cwebp -q 85` (the poster at
   `-q 90`).
@@ -98,8 +122,7 @@ URL until a custom domain is added.
   default, and this repo's docs (`docs/**/*.md`) carry `---` frontmatter that Jekyll would
   otherwise try to build into pages. `.nojekyll` disables that processing entirely so Pages
   serves every file as-is.
-- **No CNAME yet.** Custom domain is deferred (per the design handoff's step 5). When a domain
-  is added later, `CNAME` at the repo root controls it.
+- `CNAME`: the custom domain, `getrepocket.com`.
 
 The one toolchain dependency is Node, used only to run `html-validate` in the lint step via
 `npx` — pinned as a `devDependency` in `package.json` so `npm ci` gives every agent and CI run
@@ -150,7 +173,7 @@ locally before trusting the check, per the kit's usual practice:
 
 ## UI render check
 
-- Trigger paths: `*.html`, `how-to/*.html`, `assets/**`.
+- Trigger paths: `*.html`, `how-to/*.html`, `docs/templates/*.html`, `assets/**`.
 - Harness: start the local server above, then use the browser preview tool
   (`preview_start`/`navigate`/`computer` screenshot) to load the changed page(s) at both a
   mobile width (375px) and a desktop width (1280px), in English (every page always

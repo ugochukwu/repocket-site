@@ -1,7 +1,7 @@
 ---
 title: ADR index & conventions
 summary: Index of architecture decision records and the one-file-per-decision / supersede-not-edit conventions.
-updated: 2026-08-05
+updated: 2026-12-18
 status: living
 ---
 
@@ -15,6 +15,7 @@ from the code or re-litigate settled trade-offs.
 
 | # | Date | Title | Status |
 |---|------|-------|--------|
+| [ADR-0001](2026-12-18-shared-stylesheet-and-page-template.md) | 2026-12-18 | One shared stylesheet and a copied page template | Accepted |
 
 <!-- Add a row per ADR, newest at the bottom. -->
 

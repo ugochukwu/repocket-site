@@ -30,6 +30,7 @@ renaming a doc.
 
 ### adr/
 
+- [ADR-0001: One shared stylesheet and a copied page template](adr/2026-12-18-shared-stylesheet-and-page-template.md) — Every page links assets/site.css and starts as a copy of docs/templates/page.html; no generator, no build step, no client-side includes.
 - [ADR index & conventions](adr/README.md) — Index of architecture decision records and the one-file-per-decision / supersede-not-edit conventions.
 
 ### design/
