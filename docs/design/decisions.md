@@ -248,8 +248,9 @@ still open.
   them sit the press contact and the coming-soon close. The Screens tile is left out until
   Repocket 1.3 captures exist; the payday video, the illustrations, the 1.0 screens and the
   pocket icon files leave the kit. The nav is the one every page on the template has (How to,
-  Price, Privacy, the language switch), not the board's Guides, Blog and Press: the blog is not
-  there yet, and the press kit is linked from the footer.
+  Blog, Price, Privacy, the language switch; Blog joined it with the blog, bead
+  repocket-site-tlt.9), not the board's Guides, Blog and Press: the press kit is linked from the
+  footer.
 - **Why:** bead repocket-site-tlt.6. The board's note on the press kit says the Screens tile
   promises light and dark, English and German captures, which wait for 1.3; shipping the 1.0
   screens would show the retired app.

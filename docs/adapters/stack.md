@@ -1,7 +1,7 @@
 ---
 title: Stack adapter
 summary: Every command an agent runs against Repocket-site's code — build, test, lint, the CI-mirror quality gate, running the site, and the UI render check.
-updated: 2026-12-18
+updated: 2026-12-19
 status: living
 ---
 
@@ -26,11 +26,13 @@ bead at a time, so until every page has moved the site has two kinds of page:
 
 - **On the page template:** the main page `index.html`, `privacy.html`, `support.html`,
   `impressum.html`, the press kit `press.html`, the How to hub `how-to/index.html` and its guide
-  `how-to/set-up-budget-categories.html`, and their German twins `de/index.html` (served at
+  `how-to/set-up-budget-categories.html`, the blog `blog/index.html` and its post
+  `blog/simple-expense-tracker-iphone.html`, and their German twins `de/index.html` (served at
   `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/press.html`,
-  `de/how-to/index.html` and `de/how-to/set-up-budget-categories.html`. They link
-  `/assets/site.css` and carry no `<style>`, and no `<script>` except the press kit's few
-  lines for its Copy button (shown only where the clipboard can be written). Each language has its own URL (English at `/<page>`,
+  `de/how-to/index.html`, `de/how-to/set-up-budget-categories.html`, `de/blog/index.html` and
+  `de/blog/haushaltsbuch-app-iphone.html`. They link `/assets/site.css` and carry no
+  `<style>`, and no `<script>` except the press kit's few lines for its Copy button (shown only
+  where the clipboard can be written). Each language has its own URL (English at `/<page>`,
   German at `/de/<page>`, `<html lang="de">`), so they carry no `data-l` spans and no language
   script: the nav's language switch links the twin, and each page has a self canonical and the
   same hreflang trio (`en`, `de`, `x-default` on the English URL). The main page's canonicals are
@@ -51,8 +53,11 @@ bead at a time, so until every page has moved the site has two kinds of page:
   pages' own classes: the guide's step dots on the stage, one tile per step with its screen drawn
   in the tokens (the starter names, the amount and the category tapped, a budget, what's left),
   and the hub's guide card; then the press kit's own part: its stage with the tagline, the
-  one-line description and the app icon, the facts, the downloads and the press contact.
-  Changing it changes every page on the template, so render all of them.
+  one-line description and the app icon, the facts, the downloads and the press contact. Last
+  come the blog's classes: the post's stage title with the open ring, the post's body beside "In
+  this post" and its guide card, the drawings on tiles (the amount and the category tapped, the
+  category list, what's left), the ways to log, and the index's post card. Changing it changes
+  every page on the template, so render all of them.
 - `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
   comments say what to fill in and what stays. It is linted like every page, and it renders at
   `http://localhost:8000/docs/templates/page.html` (`robots.txt` keeps `/docs/` out of search).
@@ -73,6 +78,15 @@ bead at a time, so until every page has moved the site has two kinds of page:
   the tokens, not captured. Every page on the template links the hub from its nav and its footer
   (German "Anleitungen"). The hub lists only guides that exist; the guides for covers, Settle up
   and money held for someone else come with bead repocket-site-tlt.8.
+- `blog/index.html` (served at `/blog/`) and `blog/simple-expense-tracker-iphone.html`: the blog
+  and its first post, "A simple expense tracker for iPhone: log each expense in seconds", on the
+  page template with German twins under `de/blog/` (the post's twin is
+  `de/blog/haushaltsbuch-app-iphone.html`, a German slug (owner, 2026-12-19), titled "Einfache
+  Haushaltsbuch-App fürs iPhone: Ausgaben eintragen, Budgets im Blick"), as Direction C's post
+  artboards (`docs/design/site-1-3/board/PostEN.dc.html` and `PostDE.dc.html`). A post carries
+  `BlogPosting` JSON-LD and `og:type` `article`, draws its screens in HTML with the tokens, links
+  the main page and its guide, and ends with the coming-soon close. Every page on the template
+  links the blog from its nav (German "Blog"). The index lists only posts that exist.
 - `how-to/everyday.html` and `how-to/people.html`: the 1.0 guides' old URLs, kept so links to
   them still land. Each is a short page with a meta refresh, a canonical to its successor and a
   visible link (GitHub Pages has no server redirects): `everyday.html` goes to
@@ -129,9 +143,11 @@ bead at a time, so until every page has moved the site has two kinds of page:
 - `sitemap.xml` lists the linked pages: `index.html` (as `https://getrepocket.com/`),
   `privacy.html`, `support.html`, `impressum.html`, the How to hub (as
   `https://getrepocket.com/how-to/`) and its guide, the German hub and guide under
-  `de/how-to/`, and the press kit `press.html` and `de/press.html`; `robots.txt` points crawlers
-  at it. The other German twins under `de/` are not in it yet: bead repocket-site-tlt.13 adds
-  them with every page's language alternates. A page left out of the links is left out of it; a page
+  `de/how-to/`, the press kit `press.html` and `de/press.html`, and the blog (as
+  `https://getrepocket.com/blog/`) and its post with their German twins under `de/blog/`;
+  `robots.txt` points crawlers at it. The other German twins under `de/` are not in it yet: bead
+  repocket-site-tlt.13 adds them with every page's language alternates. A page left out of the
+  links is left out of it; a page
   linked again means an entry added back. Each
   `<lastmod>` is the date of the last commit that touched that page,
   `git log -1 --format=%ad --date=short -- <page>`, refreshed from `git log` whenever the
@@ -192,14 +208,15 @@ locally before trusting the check, per the kit's usual practice:
 
 ## UI render check
 
-- Trigger paths: `*.html`, `de/*.html`, `how-to/*.html`, `de/how-to/*.html`,
+- Trigger paths: `*.html`, `de/*.html`, `how-to/*.html`, `de/how-to/*.html`, `blog/*.html`,
+  `de/blog/*.html`,
   `docs/templates/*.html`, `assets/**`.
 - Harness: start the local server above, then use the browser preview tool
   (`preview_start`/`navigate`/`computer` screenshot) to load the changed page(s) at both a
   mobile width (375px) and a desktop width (1280px). For pages with a `/de/` twin (the main page,
-  privacy, support, impressum, the How to hub and guide, and the press kit), render the English
-  page and its twin, light and dark, and follow the language switch both ways. Take a screenshot
-  of each changed page at each width, as evidence.
+  privacy, support, impressum, the How to hub and guide, the press kit, and the blog and its
+  post), render the English page and its twin, light and dark, and follow the language switch
+  both ways. Take a screenshot of each changed page at each width, as evidence.
 - The main page has no script. Its hero ring turns in and the category split grows on load, in
   CSS, and the Coming soon section's plan ring turns in as it scrolls into view (a scroll-driven
   CSS animation, where the browser supports one). All three stay still under
