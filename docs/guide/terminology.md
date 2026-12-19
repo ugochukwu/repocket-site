@@ -184,7 +184,8 @@ them only when quoting the app repo, never in site copy:
   `de/blog/haushaltsbuch-app-iphone.html` (owner, 2026-12-19). The second is
   `blog/easy-budget-planner-app.html`, its twin `de/blog/einfache-budget-app.html`. The third
   is `blog/track-expenses-without-bank.html`, its twin
-  `de/blog/haushaltsbuch-app-ohne-bankverbindung.html`. **Keep
+  `de/blog/haushaltsbuch-app-ohne-bankverbindung.html`. The fourth is
+  `blog/budget-multiple-bank-accounts.html`, its twin `de/blog/umschlagmethode-digital.html`. **Keep
   reading** (German "Weiterlesen") is the section under a post that links the other posts.
 - **Press kit** (German "Pressematerial", the name master's former `data-l="de"` copy gave it):
   `press.html`, its German twin `de/press.html`, and the files under `assets/press/`. Redone in
