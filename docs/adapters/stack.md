@@ -28,11 +28,13 @@ guides' old URLs:
 - **On the page template:** the main page `index.html`, `privacy.html`, `support.html`,
   `impressum.html`, the press kit `press.html`, the How to hub `how-to/index.html` and its guide
   `how-to/set-up-budget-categories.html`, the blog `blog/index.html` and its posts
-  `blog/simple-expense-tracker-iphone.html` and `blog/easy-budget-planner-app.html`, and their
+  `blog/simple-expense-tracker-iphone.html`, `blog/easy-budget-planner-app.html` and
+  `blog/track-expenses-without-bank.html`, and their
   German twins `de/index.html` (served at
   `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/press.html`,
   `de/how-to/index.html`, `de/how-to/set-up-budget-categories.html`, `de/blog/index.html`,
-  `de/blog/haushaltsbuch-app-iphone.html` and `de/blog/einfache-budget-app.html`. They link `/assets/site.css` and carry no
+  `de/blog/haushaltsbuch-app-iphone.html`, `de/blog/einfache-budget-app.html` and
+  `de/blog/haushaltsbuch-app-ohne-bankverbindung.html`. They link `/assets/site.css` and carry no
   `<style>` and no JavaScript except the press kit's few lines for its Copy button (shown only
   where the clipboard can be written); the main page and the posts carry JSON-LD in a
   `<script type="application/ld+json">`. Each language has its own URL (English at `/<page>`,
@@ -98,6 +100,11 @@ guides' old URLs:
   them. The second post is `blog/easy-budget-planner-app.html`, "An easy budget planner: give
   each category a budget", with its German twin on a German slug,
   `de/blog/einfache-budget-app.html` ("Einfache Budget-App: Gib jeder Kategorie ein Budget").
+  The third is `blog/track-expenses-without-bank.html`, "Track every expense by hand, in a few
+  seconds", its twin `de/blog/haushaltsbuch-app-ohne-bankverbindung.html` ("Jede Ausgabe von
+  Hand, in ein paar Sekunden"); its target search is a bank-connection phrase, which only its
+  title, meta description, URL and JSON-LD carry (owner, 2026-12-19; see
+  [Terminology](../guide/terminology.md)).
   Every page on the template links the blog from its nav (German "Blog"). The index lists only
   posts that exist, newest first.
 - `how-to/everyday.html` and `how-to/people.html`: the 1.0 guides' old URLs, kept so links to

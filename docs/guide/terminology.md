@@ -153,7 +153,9 @@ them only when quoting the app repo, never in site copy:
     - "no bank login" in the main page's meta description and JSON-LD (owner, 2026-11-30);
     - a post whose target search is a bank-connection negation ("budget app without bank sync",
       "Haushaltsbuch App ohne Bankverbindung") may carry that phrase in its title, meta
-      description and URL only; its body describes what is there (owner, 2026-12-18).
+      description and URL only, and its JSON-LD headline and description may mirror them; its
+      H1, kicker, body, index card and Keep reading card describe what is there (owner,
+      2026-12-18 and 2026-12-19).
 
   Never "no subscription" or "ohne Abo" anywhere new: sharing will be a subscription, so copy
   says Repocket Unlocked is one purchase.
@@ -180,7 +182,9 @@ them only when quoting the app repo, never in site copy:
   relates to (owner, 2026-12-18) and the main page. German "Beitrag" for a post. The first post
   is `blog/simple-expense-tracker-iphone.html`; its German twin has a German slug,
   `de/blog/haushaltsbuch-app-iphone.html` (owner, 2026-12-19). The second is
-  `blog/easy-budget-planner-app.html`, its twin `de/blog/einfache-budget-app.html`. **Keep
+  `blog/easy-budget-planner-app.html`, its twin `de/blog/einfache-budget-app.html`. The third
+  is `blog/track-expenses-without-bank.html`, its twin
+  `de/blog/haushaltsbuch-app-ohne-bankverbindung.html`. **Keep
   reading** (German "Weiterlesen") is the section under a post that links the other posts.
 - **Press kit** (German "Pressematerial", the name master's former `data-l="de"` copy gave it):
   `press.html`, its German twin `de/press.html`, and the files under `assets/press/`. Redone in
