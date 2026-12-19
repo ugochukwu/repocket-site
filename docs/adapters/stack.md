@@ -26,11 +26,12 @@ bead at a time, so until every page has moved the site has two kinds of page:
 
 - **On the page template:** the main page `index.html`, `privacy.html`, `support.html`,
   `impressum.html`, the press kit `press.html`, the How to hub `how-to/index.html` and its guide
-  `how-to/set-up-budget-categories.html`, the blog `blog/index.html` and its post
-  `blog/simple-expense-tracker-iphone.html`, and their German twins `de/index.html` (served at
+  `how-to/set-up-budget-categories.html`, the blog `blog/index.html` and its posts
+  `blog/simple-expense-tracker-iphone.html` and `blog/easy-budget-planner-app.html`, and their
+  German twins `de/index.html` (served at
   `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/press.html`,
-  `de/how-to/index.html`, `de/how-to/set-up-budget-categories.html`, `de/blog/index.html` and
-  `de/blog/haushaltsbuch-app-iphone.html`. They link `/assets/site.css` and carry no
+  `de/how-to/index.html`, `de/how-to/set-up-budget-categories.html`, `de/blog/index.html`,
+  `de/blog/haushaltsbuch-app-iphone.html` and `de/blog/einfache-budget-app.html`. They link `/assets/site.css` and carry no
   `<style>`, and no `<script>` except the press kit's few lines for its Copy button (shown only
   where the clipboard can be written). Each language has its own URL (English at `/<page>`,
   German at `/de/<page>`, `<html lang="de">`), so they carry no `data-l` spans and no language
@@ -56,8 +57,10 @@ bead at a time, so until every page has moved the site has two kinds of page:
   one-line description and the app icon, the facts, the downloads and the press contact. Last
   come the blog's classes: the post's stage title with the open ring, the post's body beside "In
   this post" and its guide card, the drawings on tiles (the amount and the category tapped, the
-  category list, what's left), the ways to log, and the index's post card. Changing it changes
-  every page on the template, so render all of them.
+  category list, what's left), the ways to log, and the index's post card; then a post's budgets
+  drawing (each category's row with what's left or over and its bar in the category's paint) and
+  Keep reading, the cards linking the other posts. Changing it changes every page on the
+  template, so render all of them.
 - `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
   comments say what to fill in and what stays. It is linted like every page, and it renders at
   `http://localhost:8000/docs/templates/page.html` (`robots.txt` keeps `/docs/` out of search).
@@ -85,8 +88,13 @@ bead at a time, so until every page has moved the site has two kinds of page:
   Haushaltsbuch-App fürs iPhone: Ausgaben eintragen, Budgets im Blick"), as Direction C's post
   artboards (`docs/design/site-1-3/board/PostEN.dc.html` and `PostDE.dc.html`). A post carries
   `BlogPosting` JSON-LD and `og:type` `article`, draws its screens in HTML with the tokens, links
-  the main page and its guide, and ends with the coming-soon close. Every page on the template
-  links the blog from its nav (German "Blog"). The index lists only posts that exist.
+  the main page and its guide, and ends with the coming-soon close; under the post and its aside,
+  Keep reading (German "Weiterlesen") links the other posts, and each post is linked back from
+  them. The second post is `blog/easy-budget-planner-app.html`, "An easy budget planner: give
+  each category a budget", with its German twin on a German slug,
+  `de/blog/einfache-budget-app.html` ("Einfache Budget-App: Gib jeder Kategorie ein Budget").
+  Every page on the template links the blog from its nav (German "Blog"). The index lists only
+  posts that exist, newest first.
 - `how-to/everyday.html` and `how-to/people.html`: the 1.0 guides' old URLs, kept so links to
   them still land. Each is a short page with a meta refresh, a canonical to its successor and a
   visible link (GitHub Pages has no server redirects): `everyday.html` goes to
@@ -144,7 +152,7 @@ bead at a time, so until every page has moved the site has two kinds of page:
   `privacy.html`, `support.html`, `impressum.html`, the How to hub (as
   `https://getrepocket.com/how-to/`) and its guide, the German hub and guide under
   `de/how-to/`, the press kit `press.html` and `de/press.html`, and the blog (as
-  `https://getrepocket.com/blog/`) and its post with their German twins under `de/blog/`;
+  `https://getrepocket.com/blog/`) and its posts with their German twins under `de/blog/`;
   `robots.txt` points crawlers at it. The other German twins under `de/` are not in it yet: bead
   repocket-site-tlt.13 adds them with every page's language alternates. A page left out of the
   links is left out of it; a page
