@@ -176,7 +176,8 @@ them only when quoting the app repo, never in site copy:
 - **Blog** and **post**: the blog at `/blog/` (German `/de/blog/`, also "Blog") holds the posts
   written from the SEO content plan, linked from every page's nav; a post links the guide it
   relates to (owner, 2026-12-18) and the main page. German "Beitrag" for a post. The first post
-  is `blog/simple-expense-tracker-iphone.html`.
+  is `blog/simple-expense-tracker-iphone.html`; its German twin has a German slug,
+  `de/blog/haushaltsbuch-app-iphone.html` (owner, 2026-12-19).
 - **Press kit** (German "Pressematerial", the name master's former `data-l="de"` copy gave it):
   `press.html`, its German twin `de/press.html`, and the files under `assets/press/`. Redone in
   Direction C (bead repocket-site-tlt.6), it is linked from the footer of every page on the page

@@ -30,7 +30,7 @@ bead at a time, so until every page has moved the site has two kinds of page:
   `blog/simple-expense-tracker-iphone.html`, and their German twins `de/index.html` (served at
   `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/press.html`,
   `de/how-to/index.html`, `de/how-to/set-up-budget-categories.html`, `de/blog/index.html` and
-  `de/blog/simple-expense-tracker-iphone.html`. They link `/assets/site.css` and carry no
+  `de/blog/haushaltsbuch-app-iphone.html`. They link `/assets/site.css` and carry no
   `<style>`, and no `<script>` except the press kit's few lines for its Copy button (shown only
   where the clipboard can be written). Each language has its own URL (English at `/<page>`,
   German at `/de/<page>`, `<html lang="de">`), so they carry no `data-l` spans and no language
@@ -80,7 +80,8 @@ bead at a time, so until every page has moved the site has two kinds of page:
   and money held for someone else come with bead repocket-site-tlt.8.
 - `blog/index.html` (served at `/blog/`) and `blog/simple-expense-tracker-iphone.html`: the blog
   and its first post, "A simple expense tracker for iPhone: log each expense in seconds", on the
-  page template with German twins under `de/blog/` (the post's German title "Einfache
+  page template with German twins under `de/blog/` (the post's twin is
+  `de/blog/haushaltsbuch-app-iphone.html`, a German slug (owner, 2026-12-19), titled "Einfache
   Haushaltsbuch-App fürs iPhone: Ausgaben eintragen, Budgets im Blick"), as Direction C's post
   artboards (`docs/design/site-1-3/board/PostEN.dc.html` and `PostDE.dc.html`). A post carries
   `BlogPosting` JSON-LD and `og:type` `article`, draws its screens in HTML with the tokens, links
