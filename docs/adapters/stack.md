@@ -22,7 +22,8 @@ brief's own README says "Copy the contents of `site/` to the repo root, includin
 
 Pages share one stylesheet and start from one page template
 ([ADR-0001](../adr/2026-12-18-shared-stylesheet-and-page-template.md)). Pages move onto them one
-bead at a time, so until every page has moved the site has two kinds of page:
+bead at a time, so until every page has moved the site has two kinds of page, plus the 1.0
+guides' old URLs:
 
 - **On the page template:** the main page `index.html`, `privacy.html`, `support.html`,
   `impressum.html`, the press kit `press.html`, the How to hub `how-to/index.html` and its guide
@@ -32,15 +33,18 @@ bead at a time, so until every page has moved the site has two kinds of page:
   `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/press.html`,
   `de/how-to/index.html`, `de/how-to/set-up-budget-categories.html`, `de/blog/index.html`,
   `de/blog/haushaltsbuch-app-iphone.html` and `de/blog/einfache-budget-app.html`. They link `/assets/site.css` and carry no
-  `<style>`, and no `<script>` except the press kit's few lines for its Copy button (shown only
-  where the clipboard can be written). Each language has its own URL (English at `/<page>`,
+  `<style>` and no JavaScript except the press kit's few lines for its Copy button (shown only
+  where the clipboard can be written); the main page and the posts carry JSON-LD in a
+  `<script type="application/ld+json">`. Each language has its own URL (English at `/<page>`,
   German at `/de/<page>`, `<html lang="de">`), so they carry no `data-l` spans and no language
   script: the nav's language switch links the twin, and each page has a self canonical and the
   same hreflang trio (`en`, `de`, `x-default` on the English URL). The main page's canonicals are
   `https://getrepocket.com/` and `https://getrepocket.com/de/`, and the hub's
   `https://getrepocket.com/how-to/` and `https://getrepocket.com/de/how-to/`.
-- **Self-contained:** every other page, with its own inline `<style>` (and `<script>` where it
-  has one), as described below.
+- **Self-contained:** `404.html` and `join/index.html`, each with its own inline `<style>` (and
+  `404.html` its `<script>`), as described below. The 1.0 guides' old URLs
+  (`how-to/everyday.html`, `how-to/people.html`) are neither: short pages that link
+  `/assets/site.css` and send visitors on, described below.
 
 - `assets/site.css`: the shared stylesheet. It holds the Direction C tokens (master's
   `index.html` `:root` names and values, light and dark, plus the stage's own tokens), the
@@ -67,10 +71,11 @@ bead at a time, so until every page has moved the site has two kinds of page:
   A change to its header, nav, footer or coming-soon close is made in every page on the template
   in the same change.
 
-- `index.html`, `privacy.html`, `support.html`, `press.html`, `impressum.html`: the five pages the
-  site ships, plus the German twins of the main page, the legal pages, support and the press kit
-  under `de/`.
-  All five (and their twins) are on the page template. Every page on the template has the footer
+- `index.html`, `privacy.html`, `support.html`, `press.html`, `impressum.html`: the main page,
+  the legal pages, support and the press kit, with their German twins under `de/`, all on the
+  page template; the How to pages and the blog below are too. Every page on the template has the
+  nav links How to, Blog, Price and Privacy, then the language switch (German Anleitungen, Blog,
+  Preis, Datenschutz), and the footer
   links Privacy, Support, Impressum, How to and Press kit, in that order (German Datenschutz,
   Support, Impressum, Anleitungen, Pressematerial). Each German twin's brand, Price and
   coming-soon links point at the German main page (`/de/`, `/de/#price`, `/de/#soon`).
@@ -100,13 +105,17 @@ bead at a time, so until every page has moved the site has two kinds of page:
   visible link (GitHub Pages has no server redirects): `everyday.html` goes to
   `/how-to/set-up-budget-categories.html`, `people.html` to the hub until its successor exists
   (bead repocket-site-tlt.8). They carry no nav, are English only and stay out of the sitemap.
-- `assets/illustrations/`: retired (D5 in the [decisions log](../design/decisions.md),
-  2026-12-18): no new page uses them, and app screens drawn in the navy tokens take their place.
-  No page shows them since bead repocket-site-tlt.7 redid the How to pages, and the press kit no
-  longer carries them. They are the brand illustrations, as WebP derived from
-  the app repo's `docs/marketing/header/` renders (riffs 1, 2 and 3, riff 5 "people pockets" at
-  3:2, and the en-US payday wheel poster), resized and saved with `cwebp -q 85` (the poster at
-  `-q 90`).
+- `404.html` and `join/index.html`: self-contained (inline `<style>`), `noindex` and out of the
+  sitemap. `404.html` is GitHub Pages' not-found page; its script sends any `/join/<anything>`
+  URL to `/join/`. `join/index.html` is the page a shared-category invite link opens when the
+  app is too old to open it ("Update Repocket to join"). Neither is on the page template: their
+  footers link only the main page, Privacy, Support and Impressum, and their headers carry no
+  nav links.
+- `assets/illustrations/` and `assets/screens/` are gone (bead repocket-site-vfo, 2026-12-19):
+  the brand illustrations were retired (D5 in the [decisions log](../design/decisions.md)), and
+  no page showed them or the 1.0 phone screens once the main page, the How to pages and the
+  press kit moved to Direction C: the pages draw the app's screens in HTML with the tokens, and
+  the press kit carries no screens. Their last versions are in master's history at 59a4c6b.
 - The app icon (see [Terminology](../guide/terminology.md)), derived from the 1024 px Default
   rendition exported from the app repo's `Template/App/AppIcon.icon` with Icon Composer's `ictool`
   (masked, transparent corners; bead repocket-site-tlt.3 says how):
@@ -121,15 +130,6 @@ bead at a time, so until every page has moved the site has two kinds of page:
   "BY MUGO WORKS" lockups, not the app icon.
 - `assets/og.png`: the 1200×630 link preview that every page's `og:image` and `twitter:image`
   meta tags point at, rendered from `docs/og/og.html` (see **Generated artifacts**).
-- `assets/screens/<locale>/` holds the landing page's phone screens: real 1.0.1 captures from the
-  app repo's App Store screenshot pipeline, `docs/marketing/screenshots/appstore/set-2/<locale>/sources/`
-  (`home`, `log`, `widget-large`, `all-square`), resized to about 2x the drawn phone's rendered
-  width (640x1392, the widget 560x587) and saved with `cwebp -q 85`. English shows `en-US` (US
-  dollars, the same captures the 1.0 press kit carried, except `log`, retaken
-  from the same `testMarketingLogScreenshot` flow at $45.50 on Wed, Sep 2 so it matches beat 1);
-  German shows `en-GB` (British pounds, the travel pocket named Travel) until German captures exist.
-- `assets/screens/how-to/`: the 1.0 How to guides' phone screens (en-US captures, 640x1392
-  WebP). No page shows them since bead repocket-site-tlt.7: the guides draw their screens in HTML.
 - `assets/press/` holds the press kit files that `press.html` and `de/press.html` link, the
   same files from both: `README.txt`, `fact-sheet.txt` and `copy.txt`; under `brand/` the app
   icon as the 1024 px Default export (`repocket-app-icon-1024.png`, see the app icon below, run
@@ -147,7 +147,7 @@ bead at a time, so until every page has moved the site has two kinds of page:
   out of the kit until Repocket 1.3 captures exist (light and dark, English and German); the
   1.0 screens, the payday wheel video, the illustrations and the pocket icon files were retired
   from the kit (bead repocket-site-tlt.6). The GitHub releases `press-kit-2026-10-12` and
-  `press-kit-2026-10-14` still carry the 1.0 kit, and no page links them.
+  `press-kit-2026-10-14`, which carried the 1.0 kit, were deleted with their tags on 2026-12-19.
 - `sitemap.xml` lists the linked pages: `index.html` (as `https://getrepocket.com/`),
   `privacy.html`, `support.html`, `impressum.html`, the How to hub (as
   `https://getrepocket.com/how-to/`) and its guide, the German hub and guide under
@@ -223,10 +223,10 @@ locally before trusting the check, per the kit's usual practice:
   (`preview_start`/`navigate`/`computer` screenshot) to load the changed page(s) at both a
   mobile width (375px) and a desktop width (1280px). For pages with a `/de/` twin (the main page,
   privacy, support, impressum, the How to hub and guide, the press kit, and the blog and its
-  post), render the English page and its twin, light and dark, and follow the language switch
+  posts), render the English page and its twin, light and dark, and follow the language switch
   both ways. Take a screenshot of each changed page at each width, as evidence.
-- The main page has no script. Its hero ring turns in and the category split grows on load, in
-  CSS, and the Coming soon section's plan ring turns in as it scrolls into view (a scroll-driven
+- The main page has no JavaScript (only its JSON-LD). Its hero ring turns in and the category
+  split grows on load, in CSS, and the Coming soon section's plan ring turns in as it scrolls into view (a scroll-driven
   CSS animation, where the browser supports one). All three stay still under
   `prefers-reduced-motion`: emulate reduced motion in DevTools and confirm the page is fully
   rendered with no animation. Its questions are `<details>`: open each.

@@ -247,7 +247,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .cat-name{font:600 clamp(.9375rem,.85rem + .35vw,1.25rem)/1.25 var(--text)}
 .cat-amount{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.5rem);font-weight:800;line-height:1.1}
 .cat-note{font:600 clamp(.8125rem,.78rem + .2vw,.9375rem)/1.3 var(--text);opacity:.85}
-.cat-note b{font-weight:800}
+.cat-note b{font-weight:700}
 /* A tile line for a feature that is not in the store yet carries the coming-soon dot and word
    (Saving up, 1.3: Michel, 2026-12-18). */
 .soon-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--on-paint) 16%,transparent);font:600 .75rem/1.2 var(--text)}

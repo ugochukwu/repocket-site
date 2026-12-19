@@ -1,7 +1,7 @@
 ---
 title: Design decisions
 summary: The site's design decisions log, one entry per ruling, appended as each decision is made.
-updated: 2026-12-18
+updated: 2026-12-19
 status: living
 related: [docs/design/site-1-3/board/README.md, docs/guide/terminology.md]
 ---
@@ -145,9 +145,10 @@ still open.
 ## Main page: the board's cuts stand, the ways to log stay (2026-12-18)
 
 - **Chosen:** the sections Direction C does not draw stay off the main page: the "Went over? It
-  just tells you." headline (the Eating out tile shows "€40.40 over"), the second Categorise lede,
-  the bank chips, the moves drawing and "Repocket never moves money", the three bank-login
-  details, the price slip and both tier lists, and the closing line "Plan the month. Log in
+  just tells you." headline (the Eating out tile shows "€40.40 over"), master's first Categorise
+  lede ("Every category shows what you’ve spent this month. Tap one to see the expenses behind
+  the number."), the bank chips, the moves drawing and "Repocket never moves money", the three
+  bank-login details, the price slip and both tier lists, and the closing line "Plan the month. Log in
   seconds." The ways to log come back as one line on the widget card: "You can also log from the
   Log widget, the Lock Screen, Control Centre or the Action button, all free." The questions and
   the maker note stay.
