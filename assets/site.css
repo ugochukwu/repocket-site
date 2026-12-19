@@ -334,9 +334,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .soon-list p{font-size:1rem;line-height:1.5;color:var(--on-stage2)}
 /* Each Coming soon card opens on a drawing of what it brings, in a darker inset panel: the plan
    ring, Insights, a tag being added, the iPad split view (Michel, 2026-12-18; the drawings of
-   the pre-Direction-C page), and a bill with Set aside (bead repocket-site-tlt.17). The panel carries the dark token values, as the hero's split carries
-   the dark paints, so the drawings read on the navy in light and dark alike. Leave --ground on the
-   panel, not the band: the band's curved edge fills with the page's --ground. */
+   the pre-Direction-C page), and a bill with Set aside (bead repocket-site-tlt.17). The panel
+   carries the dark token values, as the hero's split carries the dark paints, so the drawings
+   read on the navy in light and dark alike. Leave --ground on the panel, not the band: the
+   band's curved edge fills with the page's --ground. */
 .soon-art{
   --ground:#0A1B35; --tile:#162A4B; --raised:#21385F; --ink:#EAF2FF; --ink2:#A9C0E0; --ink3:#7F95B6; --rest:#365280;
   --track:rgba(234,242,255,.14); --hair:rgba(234,242,255,.12);

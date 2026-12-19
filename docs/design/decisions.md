@@ -277,6 +277,7 @@ still open.
   goes.
 - **Rejected:** placing Set aside as a 1.2 feature apart from 1.3 (1.2 does not reach the store
   on its own).
-- **Values:** the German lines (Zurücklegen, "Alle 3 Monate", "Heute zurücklegen", the text and
-  its never line) are drafts awaiting Michel's approval.
+- **Values:** the site's German lines (Zurücklegen, "Alle 3 Monate", "Heute zurücklegen", the
+  text and its never line "Nie wieder böse überrascht.") were approved by Michel on 2026-12-19;
+  the words stay drafts in the app's `TRANSLATION.md`.
 - **Canvas:** none; bead repocket-site-tlt.17.

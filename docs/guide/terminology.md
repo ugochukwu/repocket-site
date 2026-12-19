@@ -89,11 +89,11 @@ app or master's copy has it.
   "Zurückgelegt: 18,36 € von 55,08 €"). **Already set aside** (German "Schon zurückgelegt") is
   only the editor's label over its three answers when Set aside is switched on part way through,
   never the running figure. Set aside names an amount and a bill only: copy never says where the
-  money goes, and Repocket never moves it. Distinct from Saving up, which is a category's amount
-  toward a goal ("zurücklegen", never "sparen" or "Ansparen"). Never "installment", "round" or
-  "share" for a month's part of a bill (German never "Rate" or "Runde"), and never "plan" for it.
-  The German words are drafts in the app's `TRANSLATION.md`, pending Michel's approval for the
-  site.
+  money goes, and Repocket never moves it. Distinct from Saving up (German "Ansparen"), a
+  category's amount toward a goal. Set aside is "zurücklegen", never "sparen" or "ansparen".
+  Never "installment", "round" or "share" for a month's part of a bill (German never "Rate" or
+  "Runde"), and never "plan" for it. The site's German was approved by Michel on 2026-12-19; the
+  words stay drafts in the app's `TRANSLATION.md`.
 - **Cover** / **covered**: when one category pays for an expense another category should have
   paid. "Holiday covered Groceries for €45.50": the category that paid comes first. A logged one
   is "a cover" ("Log a cover"). German copy says "Einspringen" for covers (master's price card)
