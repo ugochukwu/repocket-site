@@ -16,5 +16,5 @@ node_modules/
 .beads-credential-key
 .beads/proxieddb/
 
-# Large press kit release files (the 1.0 kit's full-resolution MP4s), published as a GitHub release, never committed. The press ZIP itself is committed under assets/press/.
+# Large press kit release files (the 1.0 kit's full-resolution MP4s), never committed. They were published as the GitHub releases press-kit-2026-10-12 and press-kit-2026-10-14, deleted with their tags on 2026-12-19. The press ZIP itself is committed under assets/press/.
 dist/

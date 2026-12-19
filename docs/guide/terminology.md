@@ -134,8 +134,8 @@ them only when quoting the app repo, never in site copy:
 - Every page ships in English and German at its own URL: English at `/<page>`, German at
   `/de/<page>`, with hreflang on both (since 2026-12-18, see the
   [decisions log](../design/decisions.md)). Never add a string to one twin only; a German twin
-  missing a line its English page has is a bounce. The main page, privacy, support, impressum,
-  the How to pages and the press kit have moved.
+  missing a line its English page has is a bounce. Every page on the page template has moved:
+  the main page, privacy, support, impressum, the How to pages, the press kit and the blog.
 - German amounts use a comma (`14,99 €`), never a dot. German dates follow the design file's
   format (e.g. `Sa 5 Sep`, `Fr 28 Aug`), never a locale-mixed variant.
 - No hype, no superlatives ("best", "amazing", "revolutionary", "ultimate", "powerful"), no
@@ -162,10 +162,12 @@ them only when quoting the app repo, never in site copy:
 
 - **Site payload**: the HTML pages at the repo root (`index.html`, `privacy.html`,
   `support.html`, `press.html`, `impressum.html`, `404.html`), their German twins under `de/`,
-  the How to pages under `how-to/`, the blog under `blog/`, `assets/`, and `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
+  the How to pages under `how-to/`, the blog under `blog/`, the invite page `join/index.html`,
+  `assets/`, the root `favicon.ico`, `robots.txt`, `sitemap.xml`, `CNAME`, `.well-known/` and
+  `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
   build step) or "the deploy" (that is what Pages does with the payload).
 - **How to**: the guide section at `/how-to/` (German `/de/how-to/`), short product guides in
-  English and German, linked from every page's nav and footer. The **hub** (`how-to/index.html`,
+  English and German, linked from the nav and footer of every page on the page template. The **hub** (`how-to/index.html`,
   "Repocket, step by step.") links each **guide**; the first is the **categories guide**
   (`how-to/set-up-budget-categories.html`, "Set up your budget categories in a minute."). The
   1.0 **everyday guide** (`how-to/everyday.html`) and **people guide** (`how-to/people.html`) are
@@ -174,7 +176,7 @@ them only when quoting the app repo, never in site copy:
   repocket-site-tlt.8). Written "How to" in copy (two words, no hyphen), German "Anleitungen"
   (one guide is "Anleitung"); `how-to` only in paths.
 - **Blog** and **post**: the blog at `/blog/` (German `/de/blog/`, also "Blog") holds the posts
-  written from the SEO content plan, linked from every page's nav; a post links the guide it
+  written from the SEO content plan, linked from the nav of every page on the page template; a post links the guide it
   relates to (owner, 2026-12-18) and the main page. German "Beitrag" for a post. The first post
   is `blog/simple-expense-tracker-iphone.html`; its German twin has a German slug,
   `de/blog/haushaltsbuch-app-iphone.html` (owner, 2026-12-19). The second is
@@ -209,9 +211,9 @@ them only when quoting the app repo, never in site copy:
   Direction C's field of colour.
 - **Category glyph**: a category's small mark, a colour bar over a dashed inner card, drawn in
   its paint (`.glyph`). Not "pocket icon".
-- **Screen slot**: a fixed image path a page shows a phone screen from (for example
-  `assets/screens/how-to/people-log.webp`). The page's markup and alt text describe the final
-  screen, so a new capture replaces the file and nothing else.
+- **Screen slot**: retired. A fixed image path a 1.0 page showed a phone screen from, so a new
+  capture replaced the file and nothing else. No page has one today: Direction C draws the app's
+  screens in HTML with the tokens, and `assets/screens/` is gone (bead repocket-site-vfo).
 - **Design handoff**: the frozen brief and its `site/` reference copy under
   [`docs/design/2026-09-09-repocket-launch/`](../design/2026-09-09-repocket-launch/). This is
   the definition of done for the launch bead.
