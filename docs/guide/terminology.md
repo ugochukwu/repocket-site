@@ -162,7 +162,7 @@ them only when quoting the app repo, never in site copy:
 
 - **Site payload**: the HTML pages at the repo root (`index.html`, `privacy.html`,
   `support.html`, `press.html`, `impressum.html`, `404.html`), their German twins under `de/`,
-  the How to pages under `how-to/`, the blog under `blog/`, the invite page `join/index.html`,
+  the How to pages under `how-to/`, the blog under `blog/`, `join/index.html`,
   `assets/`, the root `favicon.ico`, `robots.txt`, `sitemap.xml`, `CNAME`, `.well-known/` and
   `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
   build step) or "the deploy" (that is what Pages does with the payload).
@@ -189,8 +189,8 @@ them only when quoting the app repo, never in site copy:
 - **Coming-soon note**: the pill on the main page that reads "Coming soon: Repocket 1.3 and iPad"
   (German "Bald da: Repocket 1.3 und iPad") and links the Coming soon section. The
   **coming-soon close** is the same note at the end of a post or a guide, linking the main page
-  and the related guide. Until 1.3 ships, every page closes with it instead of an App Store
-  link (owner, 2026-12-18).
+  and the related guide. Until 1.3 ships, every page on the page template closes with it
+  instead of an App Store link (owner, 2026-12-18).
 - **Shared stylesheet**: `assets/site.css`, the one stylesheet every page on the page template
   links. It holds the tokens (master's `index.html` `:root`, light and dark), the fonts, the type
   scale and every shared component. See

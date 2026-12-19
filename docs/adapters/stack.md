@@ -22,7 +22,8 @@ brief's own README says "Copy the contents of `site/` to the repo root, includin
 
 Pages share one stylesheet and start from one page template
 ([ADR-0001](../adr/2026-12-18-shared-stylesheet-and-page-template.md)). Pages move onto them one
-bead at a time, so until every page has moved the site has two kinds of page:
+bead at a time, so until every page has moved the site has two kinds of page, plus the 1.0
+guides' old URLs:
 
 - **On the page template:** the main page `index.html`, `privacy.html`, `support.html`,
   `impressum.html`, the press kit `press.html`, the How to hub `how-to/index.html` and its guide
