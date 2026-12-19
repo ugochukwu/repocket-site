@@ -1,7 +1,7 @@
 ---
 title: Terminology
 summary: Repocket's binding domain language for code, docs, ADRs, bead titles, and PR text.
-updated: 2026-12-18
+updated: 2026-12-19
 status: living
 ---
 
@@ -162,7 +162,7 @@ them only when quoting the app repo, never in site copy:
 
 - **Site payload**: the HTML pages at the repo root (`index.html`, `privacy.html`,
   `support.html`, `press.html`, `impressum.html`, `404.html`), their German twins under `de/`,
-  the How to pages under `how-to/`, `assets/`, and `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
+  the How to pages under `how-to/`, the blog under `blog/`, `assets/`, and `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
   build step) or "the deploy" (that is what Pages does with the payload).
 - **How to**: the guide section at `/how-to/` (German `/de/how-to/`), short product guides in
   English and German, linked from every page's nav and footer. The **hub** (`how-to/index.html`,
@@ -173,8 +173,10 @@ them only when quoting the app repo, never in site copy:
   categories guide and the people guide's to the hub until its successor exists (bead
   repocket-site-tlt.8). Written "How to" in copy (two words, no hyphen), German "Anleitungen"
   (one guide is "Anleitung"); `how-to` only in paths.
-- **Blog** and **post**: the blog at `/blog/` holds the posts written from the SEO content plan;
-  a post links the guide it relates to (owner, 2026-12-18).
+- **Blog** and **post**: the blog at `/blog/` (German `/de/blog/`, also "Blog") holds the posts
+  written from the SEO content plan, linked from every page's nav; a post links the guide it
+  relates to (owner, 2026-12-18) and the main page. German "Beitrag" for a post. The first post
+  is `blog/simple-expense-tracker-iphone.html`.
 - **Press kit**: `press.html` and the files under `assets/press/`. Since 2026-11-20 (master
   89fcdbf) no linked page links it, and it is out of the sitemap until it is redone (bead
   repocket-site-tlt.6).
