@@ -496,7 +496,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .post-title>*:not(.post-ring){position:relative;z-index:1}
 .post-ring{position:absolute;right:max(clamp(16px,5.56vw,80px),env(safe-area-inset-right,0px));bottom:clamp(30px,4vw,56px);width:clamp(76px,14vw,120px);height:auto;max-width:none;opacity:.9;pointer-events:none}
 /* Below 1180px the ring sits at the bottom right, so the meta line keeps clear of it. */
-@media (max-width:1179px){.post-title .meta{padding-right:calc(clamp(76px,14vw,120px) + 12px)}}
+@media (max-width:1179px){.post-title .meta{padding-right:calc(clamp(76px,14vw,120px) + 12px)}.post-title .meta>[aria-hidden]{display:none}}
 @media (min-width:1180px){.post-title>*:not(.post-ring){max-width:min(860px,calc(100% - 440px))}.post-ring{top:0;bottom:auto;width:min(400px,28vw)}}
 
 /* The post: the body in a reading column, "In this post" and the guide beside it on a wide screen;
