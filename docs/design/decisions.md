@@ -260,3 +260,23 @@ still open.
 - **Values:** German name "Pressematerial". The ZIP is committed as
   `assets/press/repocket-press-kit.zip`.
 - **Canvas:** artboard Press; the board's press note.
+
+## Main page: a fifth Coming soon card, Set aside (2026-12-19)
+
+- **Chosen:** a fifth card in the Coming soon section, after Repocket for iPad: Set aside for
+  bills that come every few months (German "Zurücklegen"). Its drawing is the bill ARD, €55.08
+  every 3 months, with its strip of one piece a month (the first ticked, the second due, the third
+  still to come), €18.36 of €55.08 set aside, and the row with the circle that ticks today's
+  €18.36. Its text closes on "Never be caught by surprise again." From 1321px the list is six
+  columns, the first two cards three wide and the last three two wide; from 681px two columns
+  with the fifth card across both; one column below.
+- **Why:** Michel asked for the card (bead repocket-site-tlt.17), ruled that Set aside ships
+  with 1.3, so the card sits under the section's "Repocket 1.3" heading, and approved the never
+  line as an exception to the rule that copy never states what is missing. The words follow the
+  app (R-RECURRING-69 to 76, D-165): Set aside names an amount and a bill, never where the money
+  goes.
+- **Rejected:** placing Set aside as a 1.2 feature apart from 1.3 (1.2 does not reach the store
+  on its own).
+- **Values:** the German lines (Zurücklegen, "Alle 3 Monate", "Heute zurücklegen", the text and
+  its never line) are drafts awaiting Michel's approval.
+- **Canvas:** none; bead repocket-site-tlt.17.

@@ -55,8 +55,8 @@ guides' old URLs:
   close, and the footer. Its last part is the main page's own: the hero with the open ring
   (`assets/ring-open.svg`) framing the month's total and the category split, the field of category
   tiles, one card per idea (what's left, Stats, the widget, a cover, the bank login, the price),
-  the questions and the Coming soon section, whose four cards each open on a drawing (the plan
-  ring, Insights, a tag, the iPad split view) in the dark token values. After it come the How to
+  the questions and the Coming soon section, whose five cards each open on a drawing (the plan
+  ring, Insights, a tag, the iPad split view, a bill with Set aside) in the dark token values. After it come the How to
   pages' own classes: the guide's step dots on the stage, one tile per step with its screen drawn
   in the tokens (the starter names, the amount and the category tapped, a budget, what's left),
   and the hub's guide card; then the press kit's own part: its stage with the tagline, the
