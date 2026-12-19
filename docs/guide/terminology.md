@@ -107,6 +107,11 @@ app or master's copy has it.
 - **Tag** (German "Tag", plural "Tags", 1.3): a word a person puts on an expense to group
   expenses across categories, such as a trip. An expense has one category and any number of tags.
   Not "label", "hashtag" or "subcategory".
+- **Icon** (German "Symbol", approved by Michel on 2026-12-18): the symbol inside a category's
+  glyph. Repocket picks it to match the category's name, and a person can pick another from the
+  category's menu (the app's category symbol, D-125, from release 1.2, which the app's copy calls
+  an icon). Copy describes it as 1.2 has it (Michel, 2026-12-18). Not "emoji", "avatar" or
+  "logo". Not the app icon, which names the Repocket icon itself.
 - **Widget**: a Home Screen widget, in the app's words. Copy today: "A widget shows this month's
   total and your biggest categories, with a button to log the next expense."
 
@@ -129,8 +134,8 @@ them only when quoting the app repo, never in site copy:
 - Every page ships in English and German at its own URL: English at `/<page>`, German at
   `/de/<page>`, with hreflang on both (since 2026-12-18, see the
   [decisions log](../design/decisions.md)). Never add a string to one twin only; a German twin
-  missing a line its English page has is a bounce. The main page, privacy, support, impressum and
-  the press kit have moved. Until their bead moves them, the How to pages are English only.
+  missing a line its English page has is a bounce. The main page, privacy, support, impressum,
+  the How to pages and the press kit have moved.
 - German amounts use a comma (`14,99 €`), never a dot. German dates follow the design file's
   format (e.g. `Sa 5 Sep`, `Fr 28 Aug`), never a locale-mixed variant.
 - No hype, no superlatives ("best", "amazing", "revolutionary", "ultimate", "powerful"), no
@@ -159,14 +164,15 @@ them only when quoting the app repo, never in site copy:
   `support.html`, `press.html`, `impressum.html`, `404.html`), their German twins under `de/`,
   the How to pages under `how-to/`, `assets/`, and `.nojekyll`: the actual thing GitHub Pages serves. Not "the build" (there is no
   build step) or "the deploy" (that is what Pages does with the payload).
-- **How to**: the guide section at `/how-to/`. The **hub** (`how-to/index.html`, "Two ways to
-  use Repocket.") links two **guides**: the **everyday guide** (`how-to/everyday.html`) and the
-  **people guide** (`how-to/people.html`). They still show the 1.0 app, so since 2026-11-20
-  (master 89fcdbf) the main page, support, privacy and impressum no longer link them (only the
-  How to pages link each other) and they are out of the sitemap until they are
-  redone.
-  Epic repocket-site-tlt rebuilds the section as short product guides in English and German.
-  Written "How to" in copy (two words, no hyphen); `how-to` only in paths.
+- **How to**: the guide section at `/how-to/` (German `/de/how-to/`), short product guides in
+  English and German, linked from every page's nav and footer. The **hub** (`how-to/index.html`,
+  "Repocket, step by step.") links each **guide**; the first is the **categories guide**
+  (`how-to/set-up-budget-categories.html`, "Set up your budget categories in a minute."). The
+  1.0 **everyday guide** (`how-to/everyday.html`) and **people guide** (`how-to/people.html`) are
+  retired: their URLs are short pages that send visitors on, the everyday guide's to the
+  categories guide and the people guide's to the hub until its successor exists (bead
+  repocket-site-tlt.8). Written "How to" in copy (two words, no hyphen), German "Anleitungen"
+  (one guide is "Anleitung"); `how-to` only in paths.
 - **Blog** and **post**: the blog at `/blog/` holds the posts written from the SEO content plan;
   a post links the guide it relates to (owner, 2026-12-18).
 - **Press kit** (German "Pressematerial", the name master's former `data-l="de"` copy gave it):
@@ -213,7 +219,8 @@ them only when quoting the app repo, never in site copy:
   Coin and Bars. The **open ring** is the icon without the Bars layer and without its tile
   (`assets/ring-open.svg`), drawn large as decoration on the stage and the link preview. The
   site shows the icon as `assets/app-icon.webp` (headers, footers, the coming-soon close), the
-  favicons `assets/favicon-32.png` and `assets/favicon-16.png`, and `assets/apple-touch-icon.png`.
+  favicons `assets/favicon-32.png`, `assets/favicon-16.png` and the root `favicon.ico`, and
+  `assets/apple-touch-icon.png`.
   It replaced the **pocket mark** (the retired `assets/mark.svg`), which no page shows. Not
   "logo". The mugo mark (`assets/mark-on-light.svg`) is mugo works' own, not the app icon.
 - **Lockup**: a fixed composition of a mark plus text that must stay grouped as one unit:

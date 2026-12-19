@@ -205,6 +205,41 @@ still open.
 - **Values:** the lines as they stand in `de/index.html`.
 - **Canvas:** none; bead repocket-site-tlt.4.
 
+## Main page: the Coming soon cards get their drawings back (2026-12-18)
+
+- **Chosen:** each of the four Coming soon cards opens on its drawing from the pre-Direction-C
+  page (master 6be283e): the plan ring "€2,850 planned" with Bills, 10 more and €150 available;
+  Insights with "Spent €3,010.96", the split bar, "This week €1,047.00" and the day bars; "Add to
+  Lisbon" with 2 ticked; and Repocket for iPad's December list beside the open Car. They sit in a
+  darker inset panel on the navy band, drawn in the dark token values and the figures font, above
+  each card's title and text, which are unchanged. The plan ring turns in as it scrolls into view
+  and stays still under reduced motion. Four columns from 1321px wide, two from 681px, one below.
+- **Why:** Michel asked for the Coming soon section to carry visuals like the old page; bead
+  repocket-site-tlt.4 had dropped them without a ruling. Michel approved the four German text
+  alternatives, written from master's German words, and the expense notes "Azulejo tiles" and
+  "Pingo Doce" stay as they are on `/de/`: they are the person's own notes.
+- **Rejected:** the text-only cards.
+- **Values:** the panel `#0A1B35`, its inner cards `#162A4B`, ink `#EAF2FF`, and the dark paints.
+- **Canvas:** none; master 6be283e's `#soon`, bead repocket-site-tlt.16.
+
+## Main page: the categories' lede says you choose (2026-12-18)
+
+- **Chosen:** the field of colour's lede reads "Each category gets its own colour and an icon to
+  match its name, and you can pick another colour or icon whenever you like." (German "Jede
+  Kategorie bekommt eine eigene Farbe und ein Symbol passend zu ihrem Namen, und du kannst
+  jederzeit eine andere Farbe oder ein anderes Symbol wählen."). The heading above it already says "Categorise your spending." (German
+  "Ordne deine Ausgaben in Kategorien."), so the lede does not repeat it.
+- **Why:** Michel asked for the lede to say you categorise your spending and can personalise a
+  category's colour and icon if you choose to. True to the app: every category gets a paint
+  automatically and the palette row picks another (the app's R-DS-30, in the store's 1.1); its
+  icon is worked out from its name, and the category menu's Icon item picks another (the app's
+  D-125, both release 1.2). Michel ruled the lede describes icons as 1.2 has them, and approved
+  the German line and "Symbol" for icon.
+- **Rejected:** "You name the categories, and Repocket gives each one its own colour so you can
+  spot it without reading."; a colour-only pick, true to the store's 1.1.
+- **Values:** none.
+- **Canvas:** none; bead repocket-site-tlt.16.
+
 ## Press kit: the board's top, without the Screens tile (2026-12-18)
 
 - **Chosen:** the press kit follows the board's Press artboard: the tagline, the one-line
@@ -212,9 +247,9 @@ still open.
   1024 Default export and the four layers), Fact sheet and copy, and Everything (one ZIP). Under
   them sit the press contact and the coming-soon close. The Screens tile is left out until
   Repocket 1.3 captures exist; the payday video, the illustrations, the 1.0 screens and the
-  pocket icon files leave the kit. The nav is the one every page on the template has (Price,
-  Privacy, the language switch), not the board's Guides, Blog and Press, which link pages that
-  are not there.
+  pocket icon files leave the kit. The nav is the one every page on the template has (How to,
+  Price, Privacy, the language switch), not the board's Guides, Blog and Press: the blog is not
+  there yet, and the press kit is linked from the footer.
 - **Why:** bead repocket-site-tlt.6. The board's note on the press kit says the Screens tile
   promises light and dark, English and German captures, which wait for 1.3; shipping the 1.0
   screens would show the retired app.
