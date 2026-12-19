@@ -25,11 +25,12 @@ Pages share one stylesheet and start from one page template
 bead at a time, so until every page has moved the site has two kinds of page:
 
 - **On the page template:** the main page `index.html`, `privacy.html`, `support.html`,
-  `impressum.html`, the How to hub `how-to/index.html` and its guide
+  `impressum.html`, the press kit `press.html`, the How to hub `how-to/index.html` and its guide
   `how-to/set-up-budget-categories.html`, and their German twins `de/index.html` (served at
-  `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/how-to/index.html` and
-  `de/how-to/set-up-budget-categories.html`. They link `/assets/site.css`
-  and carry no `<style>` and no `<script>`. Each language has its own URL (English at `/<page>`,
+  `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/press.html`,
+  `de/how-to/index.html` and `de/how-to/set-up-budget-categories.html`. They link
+  `/assets/site.css` and carry no `<style>`, and no `<script>` except the press kit's few
+  lines for its Copy button (shown only where the clipboard can be written). Each language has its own URL (English at `/<page>`,
   German at `/de/<page>`, `<html lang="de">`), so they carry no `data-l` spans and no language
   script: the nav's language switch links the twin, and each page has a self canonical and the
   same hreflang trio (`en`, `de`, `x-default` on the English URL). The main page's canonicals are
@@ -49,7 +50,9 @@ bead at a time, so until every page has moved the site has two kinds of page:
   ring, Insights, a tag, the iPad split view) in the dark token values. After it come the How to
   pages' own classes: the guide's step dots on the stage, one tile per step with its screen drawn
   in the tokens (the starter names, the amount and the category tapped, a budget, what's left),
-  and the hub's guide card. Changing it changes every page on the template, so render all of them.
+  and the hub's guide card; then the press kit's own part: its stage with the tagline, the
+  one-line description and the app icon, the facts, the downloads and the press contact.
+  Changing it changes every page on the template, so render all of them.
 - `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
   comments say what to fill in and what stays. It is linted like every page, and it renders at
   `http://localhost:8000/docs/templates/page.html` (`robots.txt` keeps `/docs/` out of search).
@@ -57,11 +60,12 @@ bead at a time, so until every page has moved the site has two kinds of page:
   in the same change.
 
 - `index.html`, `privacy.html`, `support.html`, `press.html`, `impressum.html`: the five pages the
-  site ships, plus the German twins of the main page, the legal pages and support under `de/`.
-  `index.html`, `privacy.html`, `support.html` and `impressum.html` (and their twins) are on the
-  page template; `press.html` is self-contained (inline `<style>` and `<script>`) until its bead
-  moves it. Each German twin's brand, Price and coming-soon links point at the German main page
-  (`/de/`, `/de/#price`, `/de/#soon`).
+  site ships, plus the German twins of the main page, the legal pages, support and the press kit
+  under `de/`.
+  All five (and their twins) are on the page template. Every page on the template has the footer
+  links Privacy, Support, Impressum, How to and Press kit, in that order (German Datenschutz,
+  Support, Impressum, Anleitungen, Pressematerial). Each German twin's brand, Price and
+  coming-soon links point at the German main page (`/de/`, `/de/#price`, `/de/#soon`).
 - `how-to/index.html` (served at `/how-to/`) and `how-to/set-up-budget-categories.html`: the How
   to hub and its first guide, "Set up your budget categories in a minute.", on the page template
   with German twins under `de/how-to/`, as Direction C's guide artboard
@@ -76,8 +80,8 @@ bead at a time, so until every page has moved the site has two kinds of page:
   (bead repocket-site-tlt.8). They carry no nav, are English only and stay out of the sitemap.
 - `assets/illustrations/`: retired (D5 in the [decisions log](../design/decisions.md),
   2026-12-18): no new page uses them, and app screens drawn in the navy tokens take their place.
-  No page shows them since bead repocket-site-tlt.7 redid the How to pages (the press kit
-  carries its own copies under `assets/press/`). They are the brand illustrations, as WebP derived from
+  No page shows them since bead repocket-site-tlt.7 redid the How to pages, and the press kit no
+  longer carries them. They are the brand illustrations, as WebP derived from
   the app repo's `docs/marketing/header/` renders (riffs 1, 2 and 3, riff 5 "people pockets" at
   3:2, and the en-US payday wheel poster), resized and saved with `cwebp -q 85` (the poster at
   `-q 90`).
@@ -99,27 +103,35 @@ bead at a time, so until every page has moved the site has two kinds of page:
   app repo's App Store screenshot pipeline, `docs/marketing/screenshots/appstore/set-2/<locale>/sources/`
   (`home`, `log`, `widget-large`, `all-square`), resized to about 2x the drawn phone's rendered
   width (640x1392, the widget 560x587) and saved with `cwebp -q 85`. English shows `en-US` (US
-  dollars, the same captures as the press kit's app screens and widget, except `log`, retaken
+  dollars, the same captures the 1.0 press kit carried, except `log`, retaken
   from the same `testMarketingLogScreenshot` flow at $45.50 on Wed, Sep 2 so it matches beat 1);
   German shows `en-GB` (British pounds, the travel pocket named Travel) until German captures exist.
 - `assets/screens/how-to/`: the 1.0 How to guides' phone screens (en-US captures, 640x1392
   WebP). No page shows them since bead repocket-site-tlt.7: the guides draw their screens in HTML.
-- `assets/press/` holds the press kit files that `press.html` shows and links: the en-US App
-  Store frames, app screens and widgets (PNG, copied unchanged from the app repo's 1.0.1 set 2
-  and How to captures, the widgets from its `testMarketingWidgetScreenshots`), the four
-  illustrations at 21:9, 16:9 and 3:2 (plus 1200px WebP previews for the page), the app icon (SVG,
-  a 1024 PNG and the three layer SVGs), the payday wheel `-iphone.mp4` video preview with WebP
-  posters, and `README.txt`, `fact-sheet.txt` and `copy.txt`. The full-resolution MP4s and the
-  press ZIP are too large for the repo: they are prepared in `dist/press-kit-<date>/` (gitignored)
-  and published as the GitHub release `press-kit-<date>`, which the page's download links point at.
-  A later release can carry only the rebuilt ZIP: the payday wheel MP4s are unchanged, so their
-  links stay on `press-kit-2026-10-12`, and the ZIP link moves to `press-kit-2026-10-14`.
+- `assets/press/` holds the press kit files that `press.html` and `de/press.html` link, the
+  same files from both: `README.txt`, `fact-sheet.txt` and `copy.txt`; under `brand/` the app
+  icon as the 1024 px Default export (`repocket-app-icon-1024.png`, see the app icon below, run
+  through `oxipng -o 4 --strip safe`) and its four layers as SVG
+  (`repocket-app-icon-layer-{coin,bars,ahead,arc}.svg`: each the app repo's
+  `Template/App/AppIcon.icon/Assets/<layer>.svg` with the fill `icon.json` gives that layer; the
+  Bars gradient spans the three bars together, so it is set in user space from y 436 to 588);
+  and `repocket-press-kit.zip`, everything in one download. The press kit's stage shows the icon
+  as `assets/app-icon-480.webp` (the same export, `cwebp -q 90 -alpha_q 100 -resize 480 480`).
+  The ZIP holds `README.txt`, `facts/` (the fact sheet and copy) and `brand/` (the icon and its
+  layers) in a folder `repocket-press-kit/`. Rebuild it whenever one of those files changes:
+  copy them into a scratch folder in that layout and run `zip -X -r repocket-press-kit.zip
+  repocket-press-kit` there, then replace `assets/press/repocket-press-kit.zip` and check it with
+  `unzip -l`. Without the videos it is small enough to commit (about 1.4 MB). Screens are left
+  out of the kit until Repocket 1.3 captures exist (light and dark, English and German); the
+  1.0 screens, the payday wheel video, the illustrations and the pocket icon files were retired
+  from the kit (bead repocket-site-tlt.6). The GitHub releases `press-kit-2026-10-12` and
+  `press-kit-2026-10-14` still carry the 1.0 kit, and no page links them.
 - `sitemap.xml` lists the linked pages: `index.html` (as `https://getrepocket.com/`),
   `privacy.html`, `support.html`, `impressum.html`, the How to hub (as
-  `https://getrepocket.com/how-to/`) and its guide, and the German hub and guide under
-  `de/how-to/`; `robots.txt` points crawlers at it. The other German twins under `de/` are not in
-  it yet: bead repocket-site-tlt.13 adds them with every page's language alternates. The press kit
-  (`press.html`) stays out of it, and no linked page links to it, until it is redone; a page
+  `https://getrepocket.com/how-to/`) and its guide, the German hub and guide under
+  `de/how-to/`, and the press kit `press.html` and `de/press.html`; `robots.txt` points crawlers
+  at it. The other German twins under `de/` are not in it yet: bead repocket-site-tlt.13 adds
+  them with every page's language alternates. A page left out of the links is left out of it; a page
   linked again means an entry added back. Each
   `<lastmod>` is the date of the last commit that touched that page,
   `git log -1 --format=%ad --date=short -- <page>`, refreshed from `git log` whenever the
@@ -155,7 +167,7 @@ cheapest first.
   design-locked markup that cannot change.
 - render: serve the site locally (see **Run the app** below) and load the changed page(s) in a
   browser. For a static site whose only motion is CSS (the main page's hero ring, category split
-  and Coming soon plan ring) and `press.html`'s small script, the running page IS the test. There is no headless test
+  and Coming soon plan ring) and the press kit's Copy button, the running page IS the test. There is no headless test
   runner yet.
 
 ## Quality gate (the CI mirror)
@@ -184,18 +196,18 @@ locally before trusting the check, per the kit's usual practice:
   `docs/templates/*.html`, `assets/**`.
 - Harness: start the local server above, then use the browser preview tool
   (`preview_start`/`navigate`/`computer` screenshot) to load the changed page(s) at both a
-  mobile width (375px) and a desktop width (1280px). Pages with a `/de/` twin (the main page,
-  privacy, support, impressum, the How to hub and guide) have no script: render the English page and its twin, light and
-  dark, and follow the language switch both ways. Take a screenshot of each changed page at each
-  width, as evidence.
+  mobile width (375px) and a desktop width (1280px). For pages with a `/de/` twin (the main page,
+  privacy, support, impressum, the How to hub and guide, and the press kit), render the English
+  page and its twin, light and dark, and follow the language switch both ways. Take a screenshot
+  of each changed page at each width, as evidence.
 - The main page has no script. Its hero ring turns in and the category split grows on load, in
   CSS, and the Coming soon section's plan ring turns in as it scrolls into view (a scroll-driven
   CSS animation, where the browser supports one). All three stay still under
   `prefers-reduced-motion`: emulate reduced motion in DevTools and confirm the page is fully
   rendered with no animation. Its questions are `<details>`: open each.
-- `press.html` has its own small script: three screenshot tabs, a Copy description button, and
-  muted looping videos that it starts itself (or leaves paused, with controls, under
-  `prefers-reduced-motion`). Click each tab, use the copy button, and confirm the videos play.
+- The press kit (`press.html`, `de/press.html`) has a few lines of script for its Copy button,
+  which copies the one-line description and reads "Copied" ("Kopiert") for two seconds; without
+  the clipboard the button stays hidden. Use it on both twins, and follow every download link.
 - Lighthouse: Performance ≥ 95, Accessibility ≥ 95, no console errors (per the design brief's
   acceptance criteria). Run Lighthouse against the local server; attach the score screenshot.
 - No JS unit tests exist yet; if a page grows real interactive logic beyond the two
