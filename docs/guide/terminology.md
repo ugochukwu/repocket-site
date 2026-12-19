@@ -39,8 +39,10 @@ the app (pocket, debt, the settle day, a ledger for what's left to settle) are r
   Freischaltung". It is one purchase: never "Pro", "Premium" or "subscription".
 - **Release names**: copy names what ships today without a version. **Repocket 1.3** names the
   coming release, and **Repocket for iPad** (German "Repocket fürs iPad") the iPad app. Plan your
-  month, Insights, tags and iPad are 1.3: they appear only in the coming-soon close and the
-  Coming soon section, never as shipping features.
+  month, Insights, tags, Set aside and iPad are 1.3: they appear only in the coming-soon close and
+  the Coming soon section, never as shipping features. Set aside is a 1.2 feature in the app's
+  docs, but 1.2 does not reach the store on its own, so the site names it with 1.3 (Michel,
+  2026-12-19).
 
 ## App words
 
@@ -67,7 +69,8 @@ app or master's copy has it.
   spends. "Give each category a budget." The screen that lists them is **Budgets**. A category's
   amount is never "a plan".
 - **Saving up** (German "Ansparen"; the amount is "Ansparbetrag"): the other kind of a
-  category's amount, which sets money aside toward a goal. "A budget or a Saving up amount".
+  category's amount, which puts money toward a goal. "A budget or a Saving up amount". Not Set
+  aside, which belongs to a bill.
 - **Plan** (German "Plan", plural "Pläne"): the month's plan, everything a person sets out for
   one month: income, bills, each category's budget or Saving up amount, and what is left to plan.
   "Plan the month", **Plan your month** (German "Plane deinen Monat", 1.3). Plan always means the
@@ -76,7 +79,21 @@ app or master's copy has it.
   "salary", "pay" or "payday".
 - **Bill** / **Bills** (German "Fixkosten"): a planned spend inside its category that comes round
   on its due days, such as rent or a phone contract. Never "subscription" for a bill, and never
-  "standing order" (a bill moves no money).
+  "standing order" (a bill moves no money). Fixkosten is plural only, so German copy names bills
+  in the plural ("Fixkosten, die alle paar Monate fällig werden") and never "Rechnung" for one.
+- **Set aside** (German "Zurücklegen", 1.3 on the site): a bill that comes every few months (every
+  3 months, every 6 months, every year) can carry it. Its switch is **Set aside monthly** (German
+  "Monatlich zurücklegen"); Repocket then names the amount to set aside for that bill each month
+  (ARD, €55.08 every 3 months: €18.36 a month), and the person ticks it off (German "Als
+  zurückgelegt markieren"). What is set aside so far reads "Set aside, €18.36 of €55.08" (German
+  "Zurückgelegt: 18,36 € von 55,08 €"). **Already set aside** (German "Schon zurückgelegt") is
+  only the editor's label over its three answers when Set aside is switched on part way through,
+  never the running figure. Set aside names an amount and a bill only: copy never says where the
+  money goes, and Repocket never moves it. Distinct from Saving up (German "Ansparen"), a
+  category's amount toward a goal. Set aside is "zurücklegen", never "sparen" or "ansparen".
+  Never "installment", "round" or "share" for a month's part of a bill (German never "Rate" or
+  "Runde"), and never "plan" for it. The site's German was approved by Michel on 2026-12-19; the
+  words stay drafts in the app's `TRANSLATION.md`.
 - **Cover** / **covered**: when one category pays for an expense another category should have
   paid. "Holiday covered Groceries for €45.50": the category that paid comes first. A logged one
   is "a cover" ("Log a cover"). German copy says "Einspringen" for covers (master's price card)
@@ -155,7 +172,9 @@ them only when quoting the app repo, never in site copy:
       "Haushaltsbuch App ohne Bankverbindung") may carry that phrase in its title, meta
       description and URL only, and its JSON-LD headline and description may mirror them; its
       H1, kicker, body, index card and Keep reading card describe what is there (owner,
-      2026-12-18 and 2026-12-19).
+      2026-12-18 and 2026-12-19);
+    - the Set aside card in the main page's Coming soon section closes on "Never be caught by
+      surprise again." (owner, 2026-12-19), and its German twin.
 
   Never "no subscription" or "ohne Abo" anywhere new: sharing will be a subscription, so copy
   says Repocket Unlocked is one purchase.

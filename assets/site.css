@@ -333,10 +333,11 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .soon-list h3{font-size:1.25rem;color:var(--on-stage-strong)}
 .soon-list p{font-size:1rem;line-height:1.5;color:var(--on-stage2)}
 /* Each Coming soon card opens on a drawing of what it brings, in a darker inset panel: the plan
-   ring, Insights, a tag being added, and the iPad split view (Michel, 2026-12-18; the drawings of
-   the pre-Direction-C page). The panel carries the dark token values, as the hero's split carries
-   the dark paints, so the drawings read on the navy in light and dark alike. Leave --ground on the
-   panel, not the band: the band's curved edge fills with the page's --ground. */
+   ring, Insights, a tag being added, the iPad split view (Michel, 2026-12-18; the drawings of
+   the pre-Direction-C page), and a bill with Set aside (bead repocket-site-tlt.17). The panel
+   carries the dark token values, as the hero's split carries the dark paints, so the drawings
+   read on the navy in light and dark alike. Leave --ground on the panel, not the band: the
+   band's curved edge fills with the page's --ground. */
 .soon-art{
   --ground:#0A1B35; --tile:#162A4B; --raised:#21385F; --ink:#EAF2FF; --ink2:#A9C0E0; --ink3:#7F95B6; --rest:#365280;
   --track:rgba(234,242,255,.14); --hair:rgba(234,242,255,.12);
@@ -405,6 +406,24 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .soon-ipad-bar i{display:block;width:var(--w);height:100%;border-radius:2px;background:var(--p)}
 .soon-ipad-detail .line{display:block;height:6px;border-radius:3px;background:var(--ground)}
 .soon-ipad-detail .line.short{width:70%}
+/* Set aside: a bill that comes every 3 months, its strip with one piece a month (the first
+   ticked, the second due, the third still to come), what is set aside of the bill so far, and the
+   row with the circle that ticks this month's amount. */
+.soon-setaside{width:calc(100% - 20px);max-width:320px;display:flex;flex-direction:column;gap:10px;padding:14px 14px 12px;border-radius:16px;background:var(--tile)}
+.soon-setaside-head{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center}
+.soon-setaside-head .name{min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 .8125rem/1.15 var(--text)}
+.soon-setaside-head .name small{display:block;font-weight:500;font-size:.6875rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
+.soon-setaside-head b.fig{font-size:.9375rem;font-weight:700;line-height:1;letter-spacing:-.01em}
+.soon-setaside-strip{display:flex;gap:3px;height:10px}
+.soon-setaside-strip i{flex:1;border-radius:5px;background:color-mix(in srgb,var(--ink2) 10%,transparent);box-shadow:inset 0 0 0 1.4px color-mix(in srgb,var(--ink2) 55%,transparent)}
+.soon-setaside-strip i.on{background:var(--p);box-shadow:none}
+.soon-setaside-strip i.due{background:color-mix(in srgb,var(--p) 32%,transparent);box-shadow:inset 0 0 0 1.6px var(--ink)}
+.soon-setaside-line{display:flex;align-items:baseline;gap:6px;font:500 .75rem/1 var(--text);color:var(--ink2)}
+.soon-setaside-line b.fig{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.soon-setaside-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0 0;box-shadow:inset 0 1px 0 var(--hair);font:600 .75rem/1.15 var(--text)}
+.soon-setaside-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.soon-setaside-row .tick{width:18px;height:18px;border-radius:50%;border:1.6px solid var(--ink)}
+.soon-setaside-row b.fig{font-size:.75rem;font-weight:600;line-height:1}
 /* The plan ring turns in as the band scrolls into view, where the browser ties animation to
    scrolling; it stays still under reduced motion. The band and the panel clip rather than hide
    their overflow there, so the page, not either of them, is the scroller the ring's view follows. */
@@ -415,7 +434,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   }
 }
 @keyframes soon-ring-in{from{opacity:0;transform:rotate(-240deg)}to{opacity:1;transform:rotate(-90deg)}}
-@media (max-width:1320px){.soon-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Five cards: six columns from 1321px, the first two cards three wide and the last three two
+   wide; two columns from 681px, the fifth card across both; one column below. */
+@media not all and (max-width:1320px){.soon-list{grid-template-columns:repeat(6,minmax(0,1fr))}.soon-list li{grid-column:span 2}.soon-list li:nth-child(-n+2){grid-column:span 3}}
+@media (max-width:1320px){.soon-list{grid-template-columns:repeat(2,minmax(0,1fr))}.soon-list li:nth-child(5){grid-column:1/-1}}
 @media (max-width:700px){.soon-head{grid-template-columns:minmax(0,1fr)}.soon-ring{display:none}}
 @media (max-width:680px){.soon-list{grid-template-columns:minmax(0,1fr);gap:10px}}
 
