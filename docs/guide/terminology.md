@@ -1,7 +1,7 @@
 ---
 title: Terminology
 summary: Repocket's binding domain language for code, docs, ADRs, bead titles, and PR text.
-updated: 2026-12-19
+updated: 2026-12-22
 status: living
 ---
 
@@ -21,6 +21,9 @@ this one is corrected. Three things come from elsewhere:
 - German words come from the app's `TRANSLATION.md` or the `data-l="de"` copy master's
   `index.html` carried until the main page moved to `/de/` (bead repocket-site-tlt.4), and are
   never written fresh. Many of the app's German words are still marked provisional there.
+    - German pages quote the app's menu and button names exactly as the app shows them, in
+      English ("Settings › Import a statement"), for as long as the app has no German. The
+      iPhone's own settings stay "iOS-Einstellungen".
 - Site-only terms (the site payload, How to, the press kit, the page names) are this repo's own.
 
 The first pass of this doc (2026-10-13) was drawn from the launch design handoff. Its words for
