@@ -1,5 +1,5 @@
 Repocket press kit
-Updated 18 December 2026
+Updated 23 December 2026
 
 What is in the ZIP
 
@@ -7,7 +7,7 @@ README.txt
   This file.
 
 facts/
-  fact-sheet.txt   The facts: platform, price, next release, maker and launch date.
+  fact-sheet.txt   The facts: platform, price, latest release, maker and launch date.
   copy.txt         The tagline, a short and a long description, ready to quote.
 
 brand/

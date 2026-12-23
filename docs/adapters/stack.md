@@ -1,7 +1,7 @@
 ---
 title: Stack adapter
 summary: Every command an agent runs against Repocket-site's code — build, test, lint, the CI-mirror quality gate, running the site, and the UI render check.
-updated: 2026-12-19
+updated: 2026-12-23
 status: living
 ---
 
@@ -51,11 +51,11 @@ guides' old URLs:
 - `assets/site.css`: the shared stylesheet. It holds the Direction C tokens (master's
   `index.html` `:root` names and values, light and dark, plus the stage's own tokens), the
   `@font-face` rules for `assets/fonts`, the type scale, the stage with its curved edge, the
-  header, the nav, prose, tiles, category tiles, the category glyph, the coming-soon note and
-  close, and the footer. Its last part is the main page's own: the hero with the open ring
+  header, the nav, prose, tiles, category tiles, the category glyph, the What's new note, the App Store
+  badge, the store close, and the footer. Its last part is the main page's own: the hero with the open ring
   (`assets/ring-open.svg`) framing the month's total and the category split, the field of category
-  tiles, one card per idea (what's left, Stats, the widget, a cover, the bank login, the price),
-  the questions and the Coming soon section, whose five cards each open on a drawing (the plan
+  tiles, one card per idea (what's left, Insights, the widget, a cover, the bank login, the price),
+  the questions and the What's new section, whose five cards each open on a drawing (the plan
   ring, Insights, a tag, the iPad split view, a bill with Set aside) in the dark token values. After it come the How to
   pages' own classes: the guide's step dots on the stage, one tile per step with its screen drawn
   in the tokens (the starter names, the amount and the category tapped, a budget, what's left),
@@ -70,7 +70,7 @@ guides' old URLs:
 - `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
   comments say what to fill in and what stays. It is linted like every page, and it renders at
   `http://localhost:8000/docs/templates/page.html` (`robots.txt` keeps `/docs/` out of search).
-  A change to its header, nav, footer or coming-soon close is made in every page on the template
+  A change to its header, nav, footer or store close is made in every page on the template
   in the same change.
 
 - `index.html`, `privacy.html`, `support.html`, `press.html`, `impressum.html`: the main page,
@@ -79,8 +79,9 @@ guides' old URLs:
   nav links How to, Blog, Price and Privacy, then the language switch (German Anleitungen, Blog,
   Preis, Datenschutz), and the footer
   links Privacy, Support, Impressum, How to and Press kit, in that order (German Datenschutz,
-  Support, Impressum, Anleitungen, Pressematerial). Each German twin's brand, Price and
-  coming-soon links point at the German main page (`/de/`, `/de/#price`, `/de/#soon`).
+  Support, Impressum, Anleitungen, Pressematerial). Each German twin's brand and Price
+  links point at the German main page (`/de/`, `/de/#price`), and the German main page's What's
+  new links at `/de/#new`. Every store close links the App Store badge's listing.
 - `how-to/index.html` (served at `/how-to/`) and `how-to/set-up-budget-categories.html`: the How
   to hub and its first guide, "Set up your budget categories in a minute.", on the page template
   with German twins under `de/how-to/`, as Direction C's guide artboard
@@ -95,7 +96,7 @@ guides' old URLs:
   Haushaltsbuch-App fürs iPhone: Ausgaben eintragen, Budgets im Blick"), as Direction C's post
   artboards (`docs/design/site-1-3/board/PostEN.dc.html` and `PostDE.dc.html`). A post carries
   `BlogPosting` JSON-LD and `og:type` `article`, draws its screens in HTML with the tokens, links
-  the main page and its guide, and ends with the coming-soon close; under the post and its aside,
+  the main page and its guide, and ends with the store close; under the post and its aside,
   Keep reading (German "Weiterlesen") links the other posts, and each post is linked back from
   them. The second post is `blog/easy-budget-planner-app.html`, "An easy budget planner: give
   each category a budget", with its German twin on a German slug,
@@ -127,7 +128,7 @@ guides' old URLs:
   rendition exported from the app repo's `Template/App/AppIcon.icon` with Icon Composer's `ictool`
   (masked, transparent corners; bead repocket-site-tlt.3 says how):
   `assets/app-icon.webp` (216 px, `cwebp -q 90 -alpha_q 100`) for every header, footer and
-  coming-soon close image; `assets/favicon-32.png` and `assets/favicon-16.png` for the favicon
+  store close image; `assets/favicon-32.png` and `assets/favicon-16.png` for the favicon
   links; `favicon.ico` at the root (16, 32 and 48 px PNG frames, Pillow's ICO writer) for
   browsers that ask for `/favicon.ico` without reading the links, and no page links it; and
   `assets/apple-touch-icon.png` (180 px), flattened onto `icon.json`'s navy background
@@ -151,7 +152,7 @@ guides' old URLs:
   copy them into a scratch folder in that layout and run `zip -X -r repocket-press-kit.zip
   repocket-press-kit` there, then replace `assets/press/repocket-press-kit.zip` and check it with
   `unzip -l`. Without the videos it is small enough to commit (about 1.4 MB). Screens are left
-  out of the kit until Repocket 1.3 captures exist (light and dark, English and German); the
+  out of the kit until Repocket 1.3 captures are made (light and dark, English and German); the
   1.0 screens, the payday wheel video, the illustrations and the pocket icon files were retired
   from the kit (bead repocket-site-tlt.6). The GitHub releases `press-kit-2026-10-12` and
   `press-kit-2026-10-14`, which carried the 1.0 kit, were deleted with their tags on 2026-12-19.
@@ -198,7 +199,7 @@ cheapest first.
   design-locked markup that cannot change.
 - render: serve the site locally (see **Run the app** below) and load the changed page(s) in a
   browser. For a static site whose only motion is CSS (the main page's hero ring, category split
-  and Coming soon plan ring) and the press kit's Copy button, the running page IS the test. There is no headless test
+  and What's new plan ring) and the press kit's Copy button, the running page IS the test. There is no headless test
   runner yet.
 
 ## Quality gate (the CI mirror)
@@ -233,7 +234,7 @@ locally before trusting the check, per the kit's usual practice:
   posts), render the English page and its twin, light and dark, and follow the language switch
   both ways. Take a screenshot of each changed page at each width, as evidence.
 - The main page has no JavaScript (only its JSON-LD). Its hero ring turns in and the category
-  split grows on load, in CSS, and the Coming soon section's plan ring turns in as it scrolls into view (a scroll-driven
+  split grows on load, in CSS, and the What's new section's plan ring turns in as it scrolls into view (a scroll-driven
   CSS animation, where the browser supports one). All three stay still under
   `prefers-reduced-motion`: emulate reduced motion in DevTools and confirm the page is fully
   rendered with no animation. Its questions are `<details>`: open each.

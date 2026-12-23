@@ -75,7 +75,7 @@ p{margin:0;text-wrap:pretty}
 a{color:inherit}
 button{font:inherit;color:inherit}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:10px}
-.stage a:focus-visible,.stage button:focus-visible,.soon-close a:focus-visible{outline-color:var(--stage-accent)}
+.stage a:focus-visible,.stage button:focus-visible,.store-close a:focus-visible{outline-color:var(--stage-accent)}
 .w{max-width:1440px;margin:0 auto;padding-left:max(clamp(16px,5.56vw,80px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5.56vw,80px),env(safe-area-inset-right,0px))}
 .fig{font-family:var(--figures);font-variation-settings:"CASL" 1,"MONO" 0,"CRSV" .5,"slnt" 0}
 
@@ -97,8 +97,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .brand-lockup{display:flex;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 clamp(1.25rem,1.1rem + .4vw,1.5rem)/1 var(--wordmark);letter-spacing:-.02em;color:var(--on-stage)}
 .brand img{width:clamp(32px,2.8vw,40px);height:clamp(32px,2.8vw,40px);border-radius:22%;flex:none}
-/* The app icon is a navy tile; on the navy stage and the coming-soon close a hairline keeps its edge (board, "Header, navy"). */
-.stage .brand img,.soon-close img{box-shadow:0 0 0 1px rgba(234,242,255,.18)}
+/* The app icon is a navy tile; on the navy stage and the store close a hairline keeps its edge (board, "Header, navy"). */
+.stage .brand img,.store-close img{box-shadow:0 0 0 1px rgba(234,242,255,.18)}
 .mugo,.mugo-credit{display:inline-flex;align-items:center;font-family:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--ink2)}
 .mugo{gap:6px;font-size:10px}.mugo img{width:13px;height:13px;flex:none}
 .mugo-credit{gap:10px;font-size:12px}.mugo-credit img{width:20px;height:20px;flex:none}
@@ -113,9 +113,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .site-nav a:hover{color:var(--stage-accent)}
 .site-nav a[aria-current="page"]{color:var(--on-stage-strong);font-weight:700}
 .site-nav a.lang-switch{padding:10px 16px;border:1.5px solid var(--stage-line);border-radius:999px;font-weight:600}
-.site-nav a.soonlink{padding:12px 20px;border-radius:999px;background:var(--coral);color:var(--on-coral);font-weight:600}
-.stage .site-nav a.soonlink{background:#FF5C39;color:#FFFFFF}
-.site-nav a.soonlink:hover{color:#FFFFFF;filter:brightness(1.06)}
+.site-nav a.newlink{padding:12px 20px;border-radius:999px;background:var(--coral);color:var(--on-coral);font-weight:600}
+.stage .site-nav a.newlink{background:#FF5C39;color:#FFFFFF}
+.site-nav a.newlink:hover{color:#FFFFFF;filter:brightness(1.06)}
 @media (max-width:900px){
   .site-nav{margin-left:0;width:100%}
 }
@@ -158,19 +158,21 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .glyph.small::after{left:4px;right:4px;top:7px;bottom:3px}
 .category-tile .glyph{color:color-mix(in oklab,var(--p,var(--sky)) 15%,var(--on-paint));background:color-mix(in srgb,var(--on-paint) 12%,transparent)}
 
-/* The coming-soon note (the pill) and the coming-soon close (the card at a page's end). */
-.soonnote{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--tile);color:var(--ink);font:600 1rem/1.3 var(--text);text-decoration:none}
-.soonnote .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold);flex:none}
-.stage .soonnote{background:var(--stage-chip);color:var(--on-stage)}
-.soon-close{display:flex;align-items:center;gap:22px;margin-top:clamp(28px,4vw,48px);padding:30px;border-radius:var(--radius-tile);background:var(--stage);color:var(--on-stage)}
-.soon-close img{width:72px;height:72px;border-radius:17px;flex:none}
-.soon-close p{margin:0}
-.soon-close .soon-copy{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
-.soon-close .soon-title{font:700 1.375rem/1.25 var(--display);color:var(--on-stage-strong)}
-.soon-close .soon-line{font-size:1.0625rem;line-height:1.45;color:var(--on-stage2)}
-.soon-close a.soon-action{flex:none;padding:12px 20px;border-radius:999px;background:#FF5C39;color:#FFFFFF;font:600 1rem/1 var(--text);text-decoration:none}
-.soon-close a.soon-action:hover{filter:brightness(1.06)}
-@media (max-width:640px){.soon-close{flex-direction:column;align-items:flex-start;padding:24px;gap:16px}.soon-close img{width:56px;height:56px;border-radius:13px}}
+/* The What's new note (the pill), the App Store badge, and the store close (the card at a page's
+   end, carrying the badge). The badge keeps the stage's coral and white in light and dark: it only
+   sits on the navy (the hero and the store close). */
+.newnote{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--tile);color:var(--ink);font:600 1rem/1.3 var(--text);text-decoration:none}
+.newnote .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold);flex:none}
+.stage .newnote{background:var(--stage-chip);color:var(--on-stage)}
+.store-close{display:flex;align-items:center;gap:22px;margin-top:clamp(28px,4vw,48px);padding:30px;border-radius:var(--radius-tile);background:var(--stage);color:var(--on-stage)}
+.store-close img{width:72px;height:72px;border-radius:17px;flex:none}
+.store-close p{margin:0}
+.store-close .store-copy{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.store-close .store-title{font:700 1.375rem/1.25 var(--display);color:var(--on-stage-strong)}
+.store-close .store-line{font-size:1.0625rem;line-height:1.45;color:var(--on-stage2)}
+.stage a.store,.store-close a.store{display:inline-flex;align-items:center;flex:none;padding:12px 20px;border-radius:999px;background:#FF5C39;color:#FFFFFF;font:600 1rem/1 var(--text);text-decoration:none;white-space:nowrap}
+.stage a.store:hover,.store-close a.store:hover{color:#FFFFFF;filter:brightness(1.06)}
+@media (max-width:640px){.store-close{flex-direction:column;align-items:flex-start;padding:24px;gap:16px}.store-close img{width:56px;height:56px;border-radius:13px}}
 
 /* Footer */
 .site-footer{background:var(--tile);color:var(--ink2);font-size:.9375rem;border-top:1px solid var(--hair)}
@@ -182,17 +184,18 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .mugo-credit-row{width:100%;display:flex;padding-top:18px;margin-top:6px;border-top:1px solid var(--hair)}
 
 /* The main page (index.html and de/index.html): Direction C's hero on the stage, the field of
-   category tiles, one card per idea, the questions and the Coming soon section. Every class here
+   category tiles, one card per idea, the questions and the What's new section. Every class here
    is the main page's own, so the pages on the template above do not move. */
 
-/* The hero: the h1 (its first line is the eyebrow), the lede, the coming-soon note, and the open
-   ring framing the month's total. On a phone the note drops below the ring (DirectionCPhone). */
-.stage-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(560px,40vw);grid-template-areas:"copy ring" "soon ring";column-gap:40px;row-gap:24px;align-items:center;padding-top:clamp(20px,2.8vw,40px);padding-bottom:clamp(64px,7.6vw,110px)}
+/* The hero: the h1 (its first line is the eyebrow), the lede, the App Store badge beside the
+   What's new note, and the open ring framing the month's total. On a phone the badge and the
+   note drop below the ring (DirectionCPhone). */
+.stage-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(560px,40vw);grid-template-areas:"copy ring" "actions ring";column-gap:40px;row-gap:24px;align-items:center;padding-top:clamp(20px,2.8vw,40px);padding-bottom:clamp(64px,7.6vw,110px)}
 .hero-copy{grid-area:copy;align-self:end;display:flex;flex-direction:column;gap:24px}
 .stage-hero h1{font-size:clamp(2.875rem,7.5vw - 10px,6rem);line-height:.96;letter-spacing:-.035em;color:var(--on-stage-strong);text-wrap:wrap;hyphens:manual;-webkit-hyphens:manual}
 .stage-hero h1 .hero-kicker{display:block;margin-bottom:24px;font:600 clamp(.875rem,.8rem + .3vw,1rem)/1.3 var(--text);letter-spacing:0;color:var(--on-stage2)}
 .stage-hero .lede{font-size:clamp(1.0625rem,.95rem + .45vw,1.3125rem);line-height:1.5;color:var(--on-stage2);max-width:24em}
-.stage-hero .soonnote{grid-area:soon;align-self:start;justify-self:start}
+.hero-actions{grid-area:actions;align-self:start;justify-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 /* The German lines run longer than the English ones, so the German h1 is sized to keep
    "Den Monat planen." on one line in the copy column. */
 .stage-hero h1:lang(de){font-size:clamp(2.5rem,6.1vw - 9px,5rem)}
@@ -220,17 +223,17 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
    them sideways so the page never scrolls sideways. */
 .stage-hero{overflow-x:clip}
 @keyframes split-in{from{transform:scaleX(0)}to{transform:none}}
-/* The main page's nav carries "What's coming"; on a phone the hero's note takes its place. */
-@media (max-width:560px){.site-nav a.soonlink{display:none}}
+/* The main page's nav carries "What's new"; on a phone the hero's note takes its place. */
+@media (max-width:560px){.site-nav a.newlink{display:none}}
 @media (max-width:860px){
-  .stage-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "ring" "soon";row-gap:0}
+  .stage-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "ring" "actions";row-gap:0}
   .hero-copy{gap:14px}
   .stage-hero h1 .hero-kicker{margin-bottom:14px}
   .stage-hero h1{font-size:clamp(2.875rem,1.6rem + 5.4vw,4.5rem)}
   .stage-hero h1:lang(de){font-size:clamp(2.5rem,1.2rem + 5vw,4rem)}
   .stage-hero h1 br.br-wide{display:none}
   .hero-ring{width:clamp(280px,77vw,440px);justify-self:center;margin-top:22px}
-  .stage-hero .soonnote{justify-self:center;margin-top:20px}
+  .hero-actions{justify-self:center;justify-content:center;margin-top:20px}
 }
 
 /* Sections on the ground */
@@ -248,16 +251,12 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .cat-amount{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.5rem);font-weight:800;line-height:1.1}
 .cat-note{font:600 clamp(.8125rem,.78rem + .2vw,.9375rem)/1.3 var(--text);opacity:.85}
 .cat-note b{font-weight:700}
-/* A tile line for a feature that is not in the store yet carries the coming-soon dot and word
-   (Saving up, 1.3: Michel, 2026-12-18). */
-.soon-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--on-paint) 16%,transparent);font:600 .75rem/1.2 var(--text)}
-.soon-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--marigold);flex:none}
 .next-tile{background:var(--tile);color:var(--ink);border:2px dashed var(--ink3)}
 .next-tile .plus{font:500 34px/27px var(--text)}
 .next-tile .cat-note{color:var(--ink2);opacity:1;font-weight:500}
 @media (max-width:700px){.field{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
-/* One card per idea: what's left, Stats, the widget, a cover, the bank login and the price. */
+/* One card per idea: what's left, Insights, the widget, a cover, the bank login and the price. */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:clamp(14px,3.9vw,56px)}
 .idea{display:flex;flex-direction:column;gap:12px}
 .idea h3{margin-top:6px;font-size:clamp(1.3125rem,1.2rem + .4vw,1.5rem);letter-spacing:-.02em;line-height:1.15}
@@ -286,6 +285,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .idea.price .art{align-items:baseline}
 .idea.price .fig{font-size:2.75rem;font-weight:800;line-height:1;color:var(--on-stage-strong)}
 .idea.price .once{font:600 1.0625rem/1 var(--text)}
+/* The launch price line names the later price as a plain statement, never a crossed-out price
+   (Michel, 2026-12-23). */
+.idea.price p.launch{font-size:.875rem;line-height:1.45}
 @media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .cards{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -316,130 +318,128 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
 
-/* Coming soon: what Repocket 1.3 brings, on the stage's navy, where the page closes. The
-   coming-soon note in the hero and the nav's "What's coming" link here. */
-.soon-band{position:relative;margin-top:clamp(64px,8vw,120px);background:var(--stage);color:var(--on-stage);overflow:hidden}
-.soon-band .w{position:relative;padding-top:clamp(72px,8.5vw,128px);padding-bottom:clamp(56px,7vw,104px)}
-.soon-edge{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(30px,4.2vw,60px);display:block;pointer-events:none}
-.soon-edge path{fill:var(--ground)}
-.soon-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px}
-.soon-ring{width:clamp(200px,22vw,320px);height:auto;margin-right:clamp(0px,3vw,48px)}
-.soon-band .kicker{display:inline-flex;align-items:center;gap:10px;font:600 clamp(.875rem,.8rem + .3vw,1rem)/1.3 var(--text);color:var(--on-stage2)}
-.soon-band .kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold)}
-.soon-band h2{margin-top:18px;max-width:12em;font-size:clamp(2rem,1.2rem + 3.3vw,3.75rem);letter-spacing:-.03em;line-height:1.02;color:var(--on-stage-strong)}
-.soon-band .lede{margin-top:18px;max-width:30em;font-size:clamp(1.0625rem,.98rem + .3vw,1.1875rem);line-height:1.5;color:var(--on-stage2)}
-.soon-list{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(32px,4vw,56px) 0 0;padding:0;list-style:none}
-.soon-list li{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:24px;background:var(--stage-chip)}
-.soon-list h3{font-size:1.25rem;color:var(--on-stage-strong)}
-.soon-list p{font-size:1rem;line-height:1.5;color:var(--on-stage2)}
-/* Each Coming soon card opens on a drawing of what it brings, in a darker inset panel: the plan
+/* What's new: what Repocket 1.3 brought, on the stage's navy, where the page closes. The
+   What's new note in the hero and the nav's "What's new" link here. */
+.new-band{position:relative;margin-top:clamp(64px,8vw,120px);background:var(--stage);color:var(--on-stage);overflow:hidden}
+.new-band .w{position:relative;padding-top:clamp(72px,8.5vw,128px);padding-bottom:clamp(56px,7vw,104px)}
+.new-edge{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(30px,4.2vw,60px);display:block;pointer-events:none}
+.new-edge path{fill:var(--ground)}
+.new-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px}
+.new-ring{width:clamp(200px,22vw,320px);height:auto;margin-right:clamp(0px,3vw,48px)}
+.new-band h2{margin-top:18px;max-width:12em;font-size:clamp(2rem,1.2rem + 3.3vw,3.75rem);letter-spacing:-.03em;line-height:1.02;color:var(--on-stage-strong)}
+.new-band .lede{margin-top:18px;max-width:30em;font-size:clamp(1.0625rem,.98rem + .3vw,1.1875rem);line-height:1.5;color:var(--on-stage2)}
+.new-list{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(32px,4vw,56px) 0 0;padding:0;list-style:none}
+.new-list li{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:24px;background:var(--stage-chip)}
+.new-list h3{font-size:1.25rem;color:var(--on-stage-strong)}
+.new-list p{font-size:1rem;line-height:1.5;color:var(--on-stage2)}
+/* Each What's new card opens on a drawing of what it brings, in a darker inset panel: the plan
    ring, Insights, a tag being added, the iPad split view (Michel, 2026-12-18; the drawings of
    the pre-Direction-C page), and a bill with Set aside (bead repocket-site-tlt.17). The panel
    carries the dark token values, as the hero's split carries the dark paints, so the drawings
    read on the navy in light and dark alike. Leave --ground on the panel, not the band: the
    band's curved edge fills with the page's --ground. */
-.soon-art{
+.new-art{
   --ground:#0A1B35; --tile:#162A4B; --raised:#21385F; --ink:#EAF2FF; --ink2:#A9C0E0; --ink3:#7F95B6; --rest:#365280;
   --track:rgba(234,242,255,.14); --hair:rgba(234,242,255,.12);
   --olive:#7B8935; --lagoon:#32A0C5; --plum:#8D60C2; --sky:#86C0F8; --berry:#BF5297; --blueberry:#5B81E0;
   --gmix:42%; --gbase:#0A2853; --gsmix:45%; --on-paint:#0A1B35;
   position:relative;height:200px;margin-bottom:10px;border-radius:18px;background:var(--ground);color:var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--text);letter-spacing:0;white-space:nowrap
 }
-.soon-art .fig{font-variant-numeric:tabular-nums lining-nums}
+.new-art .fig{font-variant-numeric:tabular-nums lining-nums}
 /* Plan your month: the ring of the month's plan, bills first, then each category's budget. */
-.soon-plan{display:flex;flex-direction:column;align-items:center;gap:12px}
-.soon-plan-ring{position:relative;width:112px;height:112px}
-.soon-plan-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
-.soon-plan-ring circle{fill:none;stroke-width:17;stroke:var(--p)}
-.soon-plan-ring circle.bills{stroke:var(--ink)}
-.soon-plan-ring circle.marigold{stroke:var(--marigold)}
-.soon-plan-total{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.soon-plan-total .fig{font-size:1rem;font-weight:700;line-height:1.1}
-.soon-plan-total small{font:500 .6875rem/1.2 var(--text);color:var(--ink2)}
-.soon-plan-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 10px}
-.soon-plan-chips>span{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;background:var(--tile);font:600 .6875rem/1 var(--text)}
-.soon-plan-chips i{width:8px;height:8px;border-radius:2px;background:var(--ink)}
-.soon-plan-chips i.more{border-radius:50%;background:var(--olive)}
-.soon-plan-chips i.free{background:none;border:1.4px dashed var(--ink3)}
+.new-plan{display:flex;flex-direction:column;align-items:center;gap:12px}
+.new-plan-ring{position:relative;width:112px;height:112px}
+.new-plan-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.new-plan-ring circle{fill:none;stroke-width:17;stroke:var(--p)}
+.new-plan-ring circle.bills{stroke:var(--ink)}
+.new-plan-ring circle.marigold{stroke:var(--marigold)}
+.new-plan-total{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.new-plan-total .fig{font-size:1rem;font-weight:700;line-height:1.1}
+.new-plan-total small{font:500 .6875rem/1.2 var(--text);color:var(--ink2)}
+.new-plan-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 10px}
+.new-plan-chips>span{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;background:var(--tile);font:600 .6875rem/1 var(--text)}
+.new-plan-chips i{width:8px;height:8px;border-radius:2px;background:var(--ink)}
+.new-plan-chips i.more{border-radius:50%;background:var(--olive)}
+.new-plan-chips i.free{background:none;border:1.4px dashed var(--ink3)}
 /* Insights: what the month spent, split by category, and the days of this week. */
-.soon-insights{width:calc(100% - 20px);max-width:320px;display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;border-radius:16px;background:var(--tile)}
-.soon-insights-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:500 .75rem/1 var(--text);color:var(--ink2)}
-.soon-insights-line .fig{font-size:.75rem;font-weight:600;line-height:1;color:var(--ink)}
-.soon-insights-line b.fig{font-size:1.375rem;font-weight:700;letter-spacing:-.02em}
-.soon-insights-split{display:flex;gap:3px;height:10px}
-.soon-insights-split i{flex:var(--f);border-radius:5px;background:var(--p)}
-.soon-insights-week{display:flex;align-items:flex-end;gap:5px;height:44px;padding-top:4px;box-shadow:inset 0 1px 0 var(--hair)}
-.soon-insights-week i{flex:1;height:var(--h);border-radius:4px 4px 2px 2px;background:var(--rest)}
-.soon-insights-week i.now{background:var(--ink)}
+.new-insights{width:calc(100% - 20px);max-width:320px;display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;border-radius:16px;background:var(--tile)}
+.new-insights-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:500 .75rem/1 var(--text);color:var(--ink2)}
+.new-insights-line .fig{font-size:.75rem;font-weight:600;line-height:1;color:var(--ink)}
+.new-insights-line b.fig{font-size:1.375rem;font-weight:700;letter-spacing:-.02em}
+.new-insights-split{display:flex;gap:3px;height:10px}
+.new-insights-split i{flex:var(--f);border-radius:5px;background:var(--p)}
+.new-insights-week{display:flex;align-items:flex-end;gap:5px;height:44px;padding-top:4px;box-shadow:inset 0 1px 0 var(--hair)}
+.new-insights-week i{flex:1;height:var(--h);border-radius:4px 4px 2px 2px;background:var(--rest)}
+.new-insights-week i.now{background:var(--ink)}
 /* Tags: expenses ticked to join the Lisbon tag. */
-.soon-tags{width:calc(100% - 20px);max-width:320px;display:flex;flex-direction:column;gap:8px}
-.soon-tags-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 .8125rem/1 var(--text)}
-.soon-tags-head em{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:var(--ink);color:var(--ground);font:600 .6875rem/1 var(--text);font-style:normal}
-.soon-tags-list{display:flex;flex-direction:column;padding:2px 12px;border-radius:16px;background:var(--tile)}
-.soon-tags-row{display:grid;grid-template-columns:18px 26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0}
-.soon-tags-row+.soon-tags-row{box-shadow:inset 0 1px 0 var(--hair)}
-.soon-tags-row .tick{width:18px;height:18px;border-radius:50%;border:1.6px solid var(--ink3);display:flex;align-items:center;justify-content:center}
-.soon-tags-row .tick.on{background:var(--ink);border-color:var(--ink)}
-.soon-tags-row .tick.on::after{content:"";width:6px;height:3.5px;border:solid var(--ground);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
-.soon-tags-row .glyph{width:26px;height:20px}
-.soon-tags-row .name{min-width:0;overflow:hidden;text-overflow:ellipsis;font:600 .75rem/1.15 var(--text)}
-.soon-tags-row .name small{display:block;font-weight:500;color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
-.soon-tags-row b.fig{font-size:.75rem;font-weight:600;line-height:1}
+.new-tags{width:calc(100% - 20px);max-width:320px;display:flex;flex-direction:column;gap:8px}
+.new-tags-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 .8125rem/1 var(--text)}
+.new-tags-head em{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:var(--ink);color:var(--ground);font:600 .6875rem/1 var(--text);font-style:normal}
+.new-tags-list{display:flex;flex-direction:column;padding:2px 12px;border-radius:16px;background:var(--tile)}
+.new-tags-row{display:grid;grid-template-columns:18px 26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0}
+.new-tags-row+.new-tags-row{box-shadow:inset 0 1px 0 var(--hair)}
+.new-tags-row .tick{width:18px;height:18px;border-radius:50%;border:1.6px solid var(--ink3);display:flex;align-items:center;justify-content:center}
+.new-tags-row .tick.on{background:var(--ink);border-color:var(--ink)}
+.new-tags-row .tick.on::after{content:"";width:6px;height:3.5px;border:solid var(--ground);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.new-tags-row .glyph{width:26px;height:20px}
+.new-tags-row .name{min-width:0;overflow:hidden;text-overflow:ellipsis;font:600 .75rem/1.15 var(--text)}
+.new-tags-row .name small{display:block;font-weight:500;color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
+.new-tags-row b.fig{font-size:.75rem;font-weight:600;line-height:1}
 /* Repocket for iPad: the month's list of categories, and the open category beside it. */
-.soon-ipad{width:min(94%,262px);aspect-ratio:1.44;padding:6px;border-radius:16px;background:var(--ink)}
-.soon-ipad-screen{height:100%;display:grid;grid-template-columns:1.65fr 1fr;gap:6px;padding:8px 7px 7px;border-radius:11px;background:var(--ground);overflow:hidden}
-.soon-ipad-list{display:flex;flex-direction:column;gap:5px;min-width:0}
-.soon-ipad-month{font:700 .625rem/1 var(--text)}
-.soon-ipad-rows{display:flex;flex-direction:column;padding:1px 5px;border-radius:9px;background:var(--tile)}
-.soon-ipad-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:4px;align-items:center;padding:5px 0;font:600 .5rem/1 var(--text)}
-.soon-ipad-row+.soon-ipad-row{box-shadow:inset 0 1px 0 var(--hair)}
-.soon-ipad-row.open{margin:0 -5px;padding:5px 5px;border-radius:6px;background:var(--raised)}
-.soon-ipad-row>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
-.soon-art .soon-ipad .glyph{width:16px;height:13px;border-radius:4px}
-.soon-art .soon-ipad .glyph::before{height:4px;border-radius:4px 4px 1px 1px}
-.soon-art .soon-ipad .glyph::after{left:3px;right:3px;top:6px;bottom:2px;border-width:1px;border-radius:2px}
-.soon-ipad-detail{display:flex;flex-direction:column;gap:4px;min-width:0;padding:7px;border-radius:9px;background:var(--tile)}
-.soon-ipad-title{display:flex;align-items:center;gap:5px;font:700 .5625rem/1 var(--text)}
-.soon-ipad-label{font:500 .4375rem/1 var(--text);color:var(--ink2)}
-.soon-ipad-detail b.fig{font-size:.9375rem;font-weight:700;line-height:1;letter-spacing:-.02em}
-.soon-ipad-bar{display:block;height:4px;margin:2px 0;border-radius:2px;background:var(--track);overflow:hidden}
-.soon-ipad-bar i{display:block;width:var(--w);height:100%;border-radius:2px;background:var(--p)}
-.soon-ipad-detail .line{display:block;height:6px;border-radius:3px;background:var(--ground)}
-.soon-ipad-detail .line.short{width:70%}
+.new-ipad{width:min(94%,262px);aspect-ratio:1.44;padding:6px;border-radius:16px;background:var(--ink)}
+.new-ipad-screen{height:100%;display:grid;grid-template-columns:1.65fr 1fr;gap:6px;padding:8px 7px 7px;border-radius:11px;background:var(--ground);overflow:hidden}
+.new-ipad-list{display:flex;flex-direction:column;gap:5px;min-width:0}
+.new-ipad-month{font:700 .625rem/1 var(--text)}
+.new-ipad-rows{display:flex;flex-direction:column;padding:1px 5px;border-radius:9px;background:var(--tile)}
+.new-ipad-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:4px;align-items:center;padding:5px 0;font:600 .5rem/1 var(--text)}
+.new-ipad-row+.new-ipad-row{box-shadow:inset 0 1px 0 var(--hair)}
+.new-ipad-row.open{margin:0 -5px;padding:5px 5px;border-radius:6px;background:var(--raised)}
+.new-ipad-row>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+.new-art .new-ipad .glyph{width:16px;height:13px;border-radius:4px}
+.new-art .new-ipad .glyph::before{height:4px;border-radius:4px 4px 1px 1px}
+.new-art .new-ipad .glyph::after{left:3px;right:3px;top:6px;bottom:2px;border-width:1px;border-radius:2px}
+.new-ipad-detail{display:flex;flex-direction:column;gap:4px;min-width:0;padding:7px;border-radius:9px;background:var(--tile)}
+.new-ipad-title{display:flex;align-items:center;gap:5px;font:700 .5625rem/1 var(--text)}
+.new-ipad-label{font:500 .4375rem/1 var(--text);color:var(--ink2)}
+.new-ipad-detail b.fig{font-size:.9375rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.new-ipad-bar{display:block;height:4px;margin:2px 0;border-radius:2px;background:var(--track);overflow:hidden}
+.new-ipad-bar i{display:block;width:var(--w);height:100%;border-radius:2px;background:var(--p)}
+.new-ipad-detail .line{display:block;height:6px;border-radius:3px;background:var(--ground)}
+.new-ipad-detail .line.short{width:70%}
 /* Set aside: a bill that comes every 3 months, its strip with one piece a month (the first
    ticked, the second due, the third still to come), what is set aside of the bill so far, and the
    row with the circle that ticks this month's amount. */
-.soon-setaside{width:calc(100% - 20px);max-width:320px;display:flex;flex-direction:column;gap:10px;padding:14px 14px 12px;border-radius:16px;background:var(--tile)}
-.soon-setaside-head{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center}
-.soon-setaside-head .name{min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 .8125rem/1.15 var(--text)}
-.soon-setaside-head .name small{display:block;font-weight:500;font-size:.6875rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
-.soon-setaside-head b.fig{font-size:.9375rem;font-weight:700;line-height:1;letter-spacing:-.01em}
-.soon-setaside-strip{display:flex;gap:3px;height:10px}
-.soon-setaside-strip i{flex:1;border-radius:5px;background:color-mix(in srgb,var(--ink2) 10%,transparent);box-shadow:inset 0 0 0 1.4px color-mix(in srgb,var(--ink2) 55%,transparent)}
-.soon-setaside-strip i.on{background:var(--p);box-shadow:none}
-.soon-setaside-strip i.due{background:color-mix(in srgb,var(--p) 32%,transparent);box-shadow:inset 0 0 0 1.6px var(--ink)}
-.soon-setaside-line{display:flex;align-items:baseline;gap:6px;font:500 .75rem/1 var(--text);color:var(--ink2)}
-.soon-setaside-line b.fig{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.soon-setaside-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0 0;box-shadow:inset 0 1px 0 var(--hair);font:600 .75rem/1.15 var(--text)}
-.soon-setaside-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.soon-setaside-row .tick{width:18px;height:18px;border-radius:50%;border:1.6px solid var(--ink)}
-.soon-setaside-row b.fig{font-size:.75rem;font-weight:600;line-height:1}
+.new-setaside{width:calc(100% - 20px);max-width:320px;display:flex;flex-direction:column;gap:10px;padding:14px 14px 12px;border-radius:16px;background:var(--tile)}
+.new-setaside-head{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center}
+.new-setaside-head .name{min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 .8125rem/1.15 var(--text)}
+.new-setaside-head .name small{display:block;font-weight:500;font-size:.6875rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
+.new-setaside-head b.fig{font-size:.9375rem;font-weight:700;line-height:1;letter-spacing:-.01em}
+.new-setaside-strip{display:flex;gap:3px;height:10px}
+.new-setaside-strip i{flex:1;border-radius:5px;background:color-mix(in srgb,var(--ink2) 10%,transparent);box-shadow:inset 0 0 0 1.4px color-mix(in srgb,var(--ink2) 55%,transparent)}
+.new-setaside-strip i.on{background:var(--p);box-shadow:none}
+.new-setaside-strip i.due{background:color-mix(in srgb,var(--p) 32%,transparent);box-shadow:inset 0 0 0 1.6px var(--ink)}
+.new-setaside-line{display:flex;align-items:baseline;gap:6px;font:500 .75rem/1 var(--text);color:var(--ink2)}
+.new-setaside-line b.fig{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.new-setaside-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0 0;box-shadow:inset 0 1px 0 var(--hair);font:600 .75rem/1.15 var(--text)}
+.new-setaside-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.new-setaside-row .tick{width:18px;height:18px;border-radius:50%;border:1.6px solid var(--ink)}
+.new-setaside-row b.fig{font-size:.75rem;font-weight:600;line-height:1}
 /* The plan ring turns in as the band scrolls into view, where the browser ties animation to
    scrolling; it stays still under reduced motion. The band and the panel clip rather than hide
    their overflow there, so the page, not either of them, is the scroller the ring's view follows. */
 @supports (animation-timeline:view()){
-  .soon-band,.soon-art{overflow:clip}
+  .new-band,.new-art{overflow:clip}
   @media (prefers-reduced-motion:no-preference){
-    .soon-plan-ring svg{animation:soon-ring-in linear both;animation-timeline:view();animation-range:entry 0% contain 20%}
+    .new-plan-ring svg{animation:new-ring-in linear both;animation-timeline:view();animation-range:entry 0% contain 20%}
   }
 }
-@keyframes soon-ring-in{from{opacity:0;transform:rotate(-240deg)}to{opacity:1;transform:rotate(-90deg)}}
+@keyframes new-ring-in{from{opacity:0;transform:rotate(-240deg)}to{opacity:1;transform:rotate(-90deg)}}
 /* Five cards: six columns from 1321px, the first two cards three wide and the last three two
    wide; two columns from 681px, the fifth card across both; one column below. */
-@media not all and (max-width:1320px){.soon-list{grid-template-columns:repeat(6,minmax(0,1fr))}.soon-list li{grid-column:span 2}.soon-list li:nth-child(-n+2){grid-column:span 3}}
-@media (max-width:1320px){.soon-list{grid-template-columns:repeat(2,minmax(0,1fr))}.soon-list li:nth-child(5){grid-column:1/-1}}
-@media (max-width:700px){.soon-head{grid-template-columns:minmax(0,1fr)}.soon-ring{display:none}}
-@media (max-width:680px){.soon-list{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media not all and (max-width:1320px){.new-list{grid-template-columns:repeat(6,minmax(0,1fr))}.new-list li{grid-column:span 2}.new-list li:nth-child(-n+2){grid-column:span 3}}
+@media (max-width:1320px){.new-list{grid-template-columns:repeat(2,minmax(0,1fr))}.new-list li:nth-child(5){grid-column:1/-1}}
+@media (max-width:700px){.new-head{grid-template-columns:minmax(0,1fr)}.new-ring{display:none}}
+@media (max-width:680px){.new-list{grid-template-columns:minmax(0,1fr);gap:10px}}
 
 /* How to: the hub (how-to/index.html) and the guides (how-to/<guide>.html), English and German.
    Direction C's guide artboard (docs/design/site-1-3/board/Guide.dc.html): the step dots on the
@@ -591,8 +591,8 @@ a.press-zip:hover{filter:brightness(1.06)}
 .post-body a{color:var(--coral);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .post-body a:hover{color:var(--ink)}
 .post-body h2{margin-top:clamp(14px,1.6vw,22px);font-size:clamp(1.625rem,1.2rem + 1.2vw,2.375rem);letter-spacing:-.02em;line-height:1.1;scroll-margin-top:24px}
-.post-body .soon-close{margin-top:clamp(18px,2vw,28px)}
-.post-body .soon-close a.soon-action{text-decoration:none;color:#FFFFFF}
+.post-body .store-close{margin-top:clamp(18px,2vw,28px)}
+.post-body .store-close a.store{text-decoration:none;color:#FFFFFF}
 
 /* A drawing in a post: a white tile (navy in dark) with the app's look drawn in the tokens. */
 .post-art{margin:4px 0;padding:clamp(18px,2vw,26px);border-radius:clamp(24px,2.4vw,30px);background:var(--tile)}
