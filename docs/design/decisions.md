@@ -1,7 +1,7 @@
 ---
 title: Design decisions
 summary: The site's design decisions log, one entry per ruling, appended as each decision is made.
-updated: 2026-12-19
+updated: 2026-12-23
 status: living
 related: [docs/design/site-1-3/board/README.md, docs/guide/terminology.md]
 ---
@@ -260,3 +260,64 @@ still open.
 - **Values:** German name "Pressematerial". The ZIP is committed as
   `assets/press/repocket-press-kit.zip`.
 - **Canvas:** artboard Press; the board's press note.
+
+## Main page: a fifth Coming soon card, Set aside (2026-12-19)
+
+- **Chosen:** a fifth card in the Coming soon section, after Repocket for iPad: Set aside for
+  bills that come every few months (German "Zurücklegen"). Its drawing is the bill ARD, €55.08
+  every 3 months, with its strip of one piece a month (the first ticked, the second due, the third
+  still to come), €18.36 of €55.08 set aside, and the row with the circle that ticks today's
+  €18.36. Its text closes on "Never be caught by surprise again." From 1321px the list is six
+  columns, the first two cards three wide and the last three two wide; from 681px two columns
+  with the fifth card across both; one column below.
+- **Why:** Michel asked for the card (bead repocket-site-tlt.17), ruled that Set aside ships
+  with 1.3, so the card sits under the section's "Repocket 1.3" heading, and approved the never
+  line as an exception to the rule that copy never states what is missing. The words follow the
+  app (R-RECURRING-69 to 76, D-165): Set aside names an amount and a bill, never where the money
+  goes.
+- **Rejected:** placing Set aside as a 1.2 feature apart from 1.3 (1.2 does not reach the store
+  on its own).
+- **Values:** the site's German lines (Zurücklegen, "Alle 3 Monate", "Heute zurücklegen", the
+  text and its never line "Nie wieder böse überrascht.") were approved by Michel on 2026-12-19;
+  the words stay drafts in the app's `TRANSLATION.md`.
+- **Canvas:** none; bead repocket-site-tlt.17.
+
+## 1.3 shipped: Coming soon becomes What's new, pages close with the App Store badge (2026-12-23)
+
+- **Chosen:** supersedes ruling 6 ("Copy: posts and guides end with the coming-soon close") and
+  the entries that follow from it: the Coming-soon cards becoming the pill, the Saving up tile's
+  coming-soon marker, and the five Coming soon cards. Repocket 1.3 reached the App Store on
+  2026-12-23, with Repocket for iPad. The hero's pill reads "What's new in Repocket 1.3" (German
+  "Neu in Repocket 1.3") beside the App Store badge, and the nav's link reads "What's new"
+  (German "Neu in 1.3"). The Coming soon section becomes the What's new section, "What's new in
+  Repocket 1.3." (German "Neu in Repocket 1.3."), with its five cards and their drawings, no
+  kicker, and a lede that says what Repocket does now. The Holiday tile loses its marker. Every
+  page on the page template, the main page, posts and guides included, ends with the store close:
+  "Repocket 1.3 is on the App Store, for iPhone and iPad." and the App Store badge. On the main
+  page it follows the What's new section, at the page's full width on the ground, outside the
+  navy band. The meta, og, twitter and JSON-LD descriptions of the main page end on "New in
+  Repocket 1.3: Plan your month, Insights, Tags and Repocket for iPad." The main page's Stats
+  card says Insights, the app's name for the tab since 1.3. The section keeps its classes under the new names `.new-*` and the anchor
+  `#new`; the close is `.store-close`.
+- **Why:** Michel, 2026-12-23: "move from coming soon, to what's new". Ruling 6 held only until
+  1.3 shipped. The App Store badge goes where the board put the main call to action, the hero's
+  pill, and where master's pages put it before, at the close.
+- **Rejected:** keeping the coming-soon wording with a store link; the badge in the nav (the
+  nav has carried no store button since 1.0).
+- **Values:** badge `#FF5C39` on navy with white text, as the close's former action.
+- **Canvas:** none; bead repocket-site-tlt.20.
+
+## Price: Repocket Unlocked has a launch price (2026-12-23)
+
+- **Chosen:** Repocket Unlocked is €8.99 in the store from 1.3, and €14.99 from 1 February 2027,
+  which Michel schedules in App Store Connect. The main page's price card's art reads "€8.99
+  once" (German "8,99 € einmal") with the line "€8.99 at launch, €14.99 from 1 February 2027."
+  (German "8,99 € zum Start, ab 1. Februar 2027 14,99 €."), and the press kit's price tile and
+  fact sheet name both prices the same way.
+- **Why:** Michel, 2026-12-23: go with a launch offer, rising on 1 February.
+- **Rejected:** €14.99 struck through beside €8.99, and any "was" price: €14.99 was never
+  charged, and a crossed-out reference price is a risk under German price law.
+- **Values:** none.
+- **Follow-up:** after 1 February 2027 the launch lines come off the main page, the press kit
+  and the fact sheet (and the ZIP is rebuilt), and the price reads €14.99 once.
+- **Canvas:** none; bead repocket-site-tlt.20.

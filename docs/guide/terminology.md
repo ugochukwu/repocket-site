@@ -1,7 +1,7 @@
 ---
 title: Terminology
 summary: Repocket's binding domain language for code, docs, ADRs, bead titles, and PR text.
-updated: 2026-12-19
+updated: 2026-12-23
 status: living
 ---
 
@@ -21,6 +21,9 @@ this one is corrected. Three things come from elsewhere:
 - German words come from the app's `TRANSLATION.md` or the `data-l="de"` copy master's
   `index.html` carried until the main page moved to `/de/` (bead repocket-site-tlt.4), and are
   never written fresh. Many of the app's German words are still marked provisional there.
+    - German pages quote the app's menu and button names exactly as the app shows them, in
+      English ("Settings › Import a statement"), for as long as the app has no German. The
+      iPhone's own settings stay "iOS-Einstellungen".
 - Site-only terms (the site payload, How to, the press kit, the page names) are this repo's own.
 
 The first pass of this doc (2026-10-13) was drawn from the launch design handoff. Its words for
@@ -33,14 +36,22 @@ the app (pocket, debt, the settle day, a ledger for what's left to settle) are r
   Track every expense." (German "Den Monat planen. Jede Ausgabe festhalten."). Not "Re-pocket",
   not "RePocket", not "repocket.app" as a name (that is the domain; the app is Repocket).
 - **Price**: Repocket is free with 10 categories. **Repocket Unlocked** is the one-time
-  purchase that adds the rest, at €14.99 once (German "14,99 € einmal"). English and German
+  purchase that adds the rest. It has a launch price (Michel, 2026-12-23): €8.99 in the store
+  from 1.3, and €14.99 from 1 February 2027 (German "8,99 € zum Start, ab 1. Februar 2027
+  14,99 €"). Copy shows the launch price with the later price named as a plain statement, never
+  a crossed-out or "was" price: €14.99 was never charged. The price card's art reads "€8.99
+  once" (German "8,99 € einmal"). After 1 February 2027 the launch lines come off and the price
+  reads €14.99 once again. English and German
   copy both price it in euros. Copy says "Repocket Unlocked" for the product and "the unlock" in
   a sentence ("you buy the unlock once"); German says "Repocket Unlocked" and "die
   Freischaltung". It is one purchase: never "Pro", "Premium" or "subscription".
 - **Release names**: copy names what ships today without a version. **Repocket 1.3** names the
-  coming release, and **Repocket for iPad** (German "Repocket fürs iPad") the iPad app. Plan your
-  month, Insights, tags and iPad are 1.3: they appear only in the coming-soon close and the
-  Coming soon section, never as shipping features.
+  release that reached the App Store on 2026-12-23, and **Repocket for iPad** (German "Repocket
+  fürs iPad") the iPad app, which came with it. Plan your month, Insights, tags, Set aside and
+  iPad shipped in 1.3; the main page's What's new section names them as new in 1.3, and the
+  rest of the site describes them as shipping features. Set aside is a 1.2 feature in the app's
+  docs, but 1.2 never reached the store on its own, so the site names it with 1.3 (Michel,
+  2026-12-19). Sharing a category is not in the store build: copy never names it as available.
 
 ## App words
 
@@ -67,16 +78,31 @@ app or master's copy has it.
   spends. "Give each category a budget." The screen that lists them is **Budgets**. A category's
   amount is never "a plan".
 - **Saving up** (German "Ansparen"; the amount is "Ansparbetrag"): the other kind of a
-  category's amount, which sets money aside toward a goal. "A budget or a Saving up amount".
+  category's amount, which puts money toward a goal. "A budget or a Saving up amount". Not Set
+  aside, which belongs to a bill.
 - **Plan** (German "Plan", plural "Pläne"): the month's plan, everything a person sets out for
   one month: income, bills, each category's budget or Saving up amount, and what is left to plan.
-  "Plan the month", **Plan your month** (German "Plane deinen Monat", 1.3). Plan always means the
+  "Plan the month", **Plan your month** (German "Plane deinen Monat", from 1.3). Plan always means the
   whole month's, never one category's amount.
 - **Income** (German "Einnahmen"): what comes in each month, part of the month's plan. Not
   "salary", "pay" or "payday".
 - **Bill** / **Bills** (German "Fixkosten"): a planned spend inside its category that comes round
   on its due days, such as rent or a phone contract. Never "subscription" for a bill, and never
-  "standing order" (a bill moves no money).
+  "standing order" (a bill moves no money). Fixkosten is plural only, so German copy names bills
+  in the plural ("Fixkosten, die alle paar Monate fällig werden") and never "Rechnung" for one.
+- **Set aside** (German "Zurücklegen", from 1.3 on the site): a bill that comes every few months (every
+  3 months, every 6 months, every year) can carry it. Its switch is **Set aside monthly** (German
+  "Monatlich zurücklegen"); Repocket then names the amount to set aside for that bill each month
+  (ARD, €55.08 every 3 months: €18.36 a month), and the person ticks it off (German "Als
+  zurückgelegt markieren"). What is set aside so far reads "Set aside, €18.36 of €55.08" (German
+  "Zurückgelegt: 18,36 € von 55,08 €"). **Already set aside** (German "Schon zurückgelegt") is
+  only the editor's label over its three answers when Set aside is switched on part way through,
+  never the running figure. Set aside names an amount and a bill only: copy never says where the
+  money goes, and Repocket never moves it. Distinct from Saving up (German "Ansparen"), a
+  category's amount toward a goal. Set aside is "zurücklegen", never "sparen" or "ansparen".
+  Never "installment", "round" or "share" for a month's part of a bill (German never "Rate" or
+  "Runde"), and never "plan" for it. The site's German was approved by Michel on 2026-12-19; the
+  words stay drafts in the app's `TRANSLATION.md`.
 - **Cover** / **covered**: when one category pays for an expense another category should have
   paid. "Holiday covered Groceries for €45.50": the category that paid comes first. A logged one
   is "a cover" ("Log a cover"). German copy says "Einspringen" for covers (master's price card)
@@ -102,9 +128,10 @@ app or master's copy has it.
   the privacy policy's stored settings. Everywhere else copy names the month ("this month",
   "November"), never the cycle. Never "settle day" or "Ausgleichstag" for it.
 - **Overview**: the app's first tab and its screen since 1.2 (the app called it Home before).
-- **Insights**: the app's tab for where the month's money went, from 1.3 (the app in the store
-  today calls it Stats). Not "analytics".
-- **Tag** (German "Tag", plural "Tags", 1.3): a word a person puts on an expense to group
+- **Insights**: the app's tab for where the month's money went, from 1.3 (the store's 1.1 called
+  it Stats; the site no longer says Stats). This week and this month are free; earlier months,
+  the year and comparing months come with Repocket Unlocked. Not "analytics".
+- **Tag** (German "Tag", plural "Tags", from 1.3): a word a person puts on an expense to group
   expenses across categories, such as a trip. An expense has one category and any number of tags.
   Not "label", "hashtag" or "subcategory".
 - **Icon** (German "Symbol", approved by Michel on 2026-12-18): the symbol inside a category's
@@ -155,7 +182,9 @@ them only when quoting the app repo, never in site copy:
       "Haushaltsbuch App ohne Bankverbindung") may carry that phrase in its title, meta
       description and URL only, and its JSON-LD headline and description may mirror them; its
       H1, kicker, body, index card and Keep reading card describe what is there (owner,
-      2026-12-18 and 2026-12-19).
+      2026-12-18 and 2026-12-19);
+    - the Set aside card in the main page's What's new section closes on "Never be caught by
+      surprise again." (owner, 2026-12-19), and its German twin.
 
   Never "no subscription" or "ohne Abo" anywhere new: sharing will be a subscription, so copy
   says Repocket Unlocked is one purchase.
@@ -191,17 +220,27 @@ them only when quoting the app repo, never in site copy:
   `press.html`, its German twin `de/press.html`, and the files under `assets/press/`. Redone in
   Direction C (bead repocket-site-tlt.6), it is linked from the footer of every page on the page
   template and is in the sitemap again.
-- **Coming-soon note**: the pill on the main page that reads "Coming soon: Repocket 1.3 and iPad"
-  (German "Bald da: Repocket 1.3 und iPad") and links the Coming soon section. The
-  **coming-soon close** is the same note at the end of a post or a guide, linking the main page
-  and the related guide. Until 1.3 ships, every page on the page template closes with it
-  instead of an App Store link (owner, 2026-12-18).
+- **What's new note**: the pill in the main page's hero, beside the App Store badge, that reads
+  "What's new in Repocket 1.3" (German "Neu in Repocket 1.3") and links the **What's new
+  section** (`#new`), the navy band that comes before the main page's store close: "What's new
+  in Repocket 1.3." (German "Neu in Repocket 1.3."), with its five cards. The nav's link to it
+  reads "What's new" (German "Neu in 1.3"). Classes `.newnote`, `.newlink` and `.new-*`. They
+  replaced the coming-soon note and the Coming soon section when 1.3 shipped (Michel,
+  2026-12-23).
+- **Store close**: the card at the end of every page on the page template, the main page, posts
+  and guides included (`.store-close`): the app icon, "Repocket 1.3 is on the App Store, for
+  iPhone and iPad." with "Free with 10 categories. Repocket Unlocked is one purchase." (German
+  "Repocket 1.3 ist im App Store, fürs iPhone und iPad." with "Repocket ist gratis mit 10
+  Kategorien, und Repocket Unlocked ist ein Kauf, der für immer dir gehört."), and the App Store
+  badge. On the main page it follows the What's new section, at the page's full width on the
+  ground, outside the navy band. It replaced the **coming-soon close** (retired 2026-12-23),
+  which the 2026-12-18 ADR still names.
 - **Shared stylesheet**: `assets/site.css`, the one stylesheet every page on the page template
   links. It holds the tokens (master's `index.html` `:root`, light and dark), the fonts, the type
   scale and every shared component. See
   [ADR-0001](../adr/2026-12-18-shared-stylesheet-and-page-template.md).
 - **Page template**: `docs/templates/page.html`, the page a new page starts as a copy of: the
-  stage, a prose column, the coming-soon close and the footer. Its comments mark each **slot**,
+  stage, a prose column, the store close and the footer. Its comments mark each **slot**,
   the parts a page fills in; everything else stays as the template has it.
 - **Stage**: the navy band that opens every page in Direction C ("Navy stage"), holding the
   header and the page's title (on the main page, the hero). It keeps its navy in light and dark
@@ -230,7 +269,7 @@ them only when quoting the app repo, never in site copy:
   tile. Its parts are the icon's **layers**, named as in the app's `icon.json`: Arc, Ahead,
   Coin and Bars. The **open ring** is the icon without the Bars layer and without its tile
   (`assets/ring-open.svg`), drawn large as decoration on the stage and the link preview. The
-  site shows the icon as `assets/app-icon.webp` (headers, footers, the coming-soon close), the
+  site shows the icon as `assets/app-icon.webp` (headers, footers, the store close), the
   favicons `assets/favicon-32.png`, `assets/favicon-16.png` and the root `favicon.ico`, and
   `assets/apple-touch-icon.png`.
   It replaced the **pocket mark** (the retired `assets/mark.svg`), which no page shows. Not
@@ -245,11 +284,12 @@ them only when quoting the app repo, never in site copy:
   grouping constraint is visible from the class name. Never "logo group", "brand block", or
   "badge" for these compositions.
 - **App Store badge**: the `.store` pill link reading "Download on the App Store" / "Im App
-  Store laden". It links the storefront-neutral listing `https://apps.apple.com/app/id6809761332`,
-  so every visitor lands on their own country's store. Until 1.3 ships, pages carry no App Store
-  badge or link: the coming-soon close takes its place (owner, 2026-12-18). On master the main
-  page already shows none and keeps the listing URL only as its JSON-LD `downloadUrl`, and the
-  press kit shows none.
+  Store laden", in the stage's coral. It links the storefront-neutral listing
+  `https://apps.apple.com/app/id6809761332`, so every visitor lands on their own country's store.
+  Since 1.3 shipped (2026-12-23) it stands in the main page's hero, beside the What's new note,
+  and in the store close at the end of every page on the page template. The nav carries no
+  badge. The main page's JSON-LD keeps the same URL as its `downloadUrl`, and `join/` keeps its
+  own install buttons.
 - **Placeholder**: a value in the shipped copy that resolves to something real later; one is
   known today:
     - `hello@getrepocket.com`: the contact address on privacy, support, and press. Ensure the
