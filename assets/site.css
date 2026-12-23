@@ -670,10 +670,13 @@ a.press-zip:hover{filter:brightness(1.06)}
    bank's sub-accounts in the left column, drawn plain in the ground and ink tokens and never in a
    bank's own colours, each beside the category a person made for it in the right column, a small
    category tile in its paint with what's left. The two are paired by name and row, with no arrow
-   between them: the person moves the money at the bank and logs each expense in Repocket. */
+   between them: the person moves the money at the bank and logs each expense in Repocket. The
+   blog index's post card draws it too, on the ground, so there its sub-accounts are in the tile
+   token, as the card's log keys are. */
 .post-banks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px clamp(10px,2vw,18px)}
 .bank-head{align-self:end;font:700 .8125rem/1.2 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .bank-tile{display:flex;align-items:center;min-width:0;padding:12px 16px;border-radius:16px;background:var(--ground);box-shadow:inset 0 0 0 1.5px var(--hair);font:600 clamp(.9375rem,.9rem + .2vw,1.0625rem)/1.25 var(--text);color:var(--ink);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.post-card .post-art .bank-tile{background:var(--tile)}
 .post-banks .bank-cat{min-height:0;justify-content:center;gap:6px;min-width:0;padding:12px 16px;border-radius:16px}
 .bank-cat-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:600 clamp(.9375rem,.9rem + .2vw,1.0625rem)/1.25 var(--text);overflow-wrap:break-word}
 .bank-cat .fig{font-size:clamp(1rem,.95rem + .25vw,1.125rem);font-weight:700;line-height:1.2;white-space:nowrap}
