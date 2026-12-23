@@ -214,8 +214,14 @@ them only when quoting the app repo, never in site copy:
   `blog/easy-budget-planner-app.html`, its twin `de/blog/einfache-budget-app.html`. The third
   is `blog/track-expenses-without-bank.html`, its twin
   `de/blog/haushaltsbuch-app-ohne-bankverbindung.html`. The fourth is
-  `blog/budget-multiple-bank-accounts.html`, its twin `de/blog/umschlagmethode-digital.html`. **Keep
-  reading** (German "Weiterlesen") is the section under a post that links the other posts.
+  `blog/budget-multiple-bank-accounts.html`, its twin `de/blog/umschlagmethode-digital.html`. The
+  fifth is `blog/n26-spaces-budget.html`, its twin `de/blog/n26-spaces-haushaltsbuch.html`. **Keep
+  reading** (German "Weiterlesen") is the section under a post that links the three posts that
+  follow it in publish order (first, second and so on, as this list numbers them), wrapping
+  round to the first post after the newest, so every post is linked from exactly three others:
+  the first links the second, third and fourth, and the fifth links the first, second and third
+  (owner, 2026-12-24). Each card is the linked post's H1 on that post's paint, one paint per
+  post, the same in English and German.
 - **Press kit** (German "Pressematerial", the name master's former `data-l="de"` copy gave it):
   `press.html`, its German twin `de/press.html`, and the files under `assets/press/`. Redone in
   Direction C (bead repocket-site-tlt.6), it is linked from the footer of every page on the page

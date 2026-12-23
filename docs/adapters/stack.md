@@ -29,12 +29,13 @@ guides' old URLs:
   `impressum.html`, the press kit `press.html`, the How to hub `how-to/index.html` and its guide
   `how-to/set-up-budget-categories.html`, the blog `blog/index.html` and its posts
   `blog/simple-expense-tracker-iphone.html`, `blog/easy-budget-planner-app.html`,
-  `blog/track-expenses-without-bank.html` and `blog/budget-multiple-bank-accounts.html`, and their
-  German twins `de/index.html` (served at
+  `blog/track-expenses-without-bank.html`, `blog/budget-multiple-bank-accounts.html` and
+  `blog/n26-spaces-budget.html`, and their German twins `de/index.html` (served at
   `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/press.html`,
   `de/how-to/index.html`, `de/how-to/set-up-budget-categories.html`, `de/blog/index.html`,
   `de/blog/haushaltsbuch-app-iphone.html`, `de/blog/einfache-budget-app.html`,
-  `de/blog/haushaltsbuch-app-ohne-bankverbindung.html` and `de/blog/umschlagmethode-digital.html`.
+  `de/blog/haushaltsbuch-app-ohne-bankverbindung.html`, `de/blog/umschlagmethode-digital.html` and
+  `de/blog/n26-spaces-haushaltsbuch.html`.
   They link `/assets/site.css` and carry no
   `<style>` and no JavaScript except the press kit's few lines for its Copy button (shown only
   where the clipboard can be written); the main page and the posts carry JSON-LD in a
@@ -65,8 +66,10 @@ guides' old URLs:
   come the blog's classes: the post's stage title with the open ring, the post's body beside "In
   this post" and its guide card, the drawings on tiles (the amount and the category tapped, the
   category list, what's left), the ways to log, and the index's post card; then a post's budgets
-  drawing (each category's row with what's left or over and its bar in the category's paint) and
-  Keep reading, the cards linking the other posts. Changing it changes every page on the
+  drawing (each category's row with what's left or over and its bar in the category's paint),
+  Keep reading, the cards linking other posts, and a post's bank drawing (a bank's sub-accounts,
+  drawn plain in the tokens, each beside the category a person made for it) and cover drawing
+  (the main page's cover card art on a post's tile). Changing it changes every page on the
   template, so render all of them.
 - `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
   comments say what to fill in and what stays. It is linted like every page, and it renders at
@@ -98,9 +101,16 @@ guides' old URLs:
   artboards (`docs/design/site-1-3/board/PostEN.dc.html` and `PostDE.dc.html`). A post carries
   `BlogPosting` JSON-LD and `og:type` `article`, draws its screens in HTML with the tokens, links
   the main page and its guide, and ends with the store close; under the post and its aside,
-  Keep reading (German "Weiterlesen") links the other posts, and each post is linked back from
-  them. The second post is `blog/easy-budget-planner-app.html`, "An easy budget planner: give
-  each category a budget", with its German twin on a German slug,
+  Keep reading (German "Weiterlesen") links the three posts that follow it in publish order,
+  the order this list numbers them, wrapping round to the first post after the newest, so every
+  post is linked from exactly three others (owner, 2026-12-24). With five posts, the first links
+  the second, third and fourth, the fourth links the fifth, first and second, and the fifth
+  links the first, second and third, in that order. Each card is the linked post's H1 on that
+  post's paint, one paint per post (first sky, second olive, third lagoon, fourth plum, fifth
+  berry), the same on every post and in both languages. A new post takes the next place in the
+  order, and the three posts before it change their Keep reading to match.
+  The second post is `blog/easy-budget-planner-app.html`, "An easy budget planner: give each
+  category a budget", with its German twin on a German slug,
   `de/blog/einfache-budget-app.html` ("Einfache Budget-App: Gib jeder Kategorie ein Budget").
   The third is `blog/track-expenses-without-bank.html`, "Track every expense by hand, in a few
   seconds", its twin `de/blog/haushaltsbuch-app-ohne-bankverbindung.html` ("Jede Ausgabe von
@@ -112,6 +122,11 @@ guides' old URLs:
   ("Umschlagmethode digital: eine Kategorie für jedes Konto"): a category for each bank account
   a person budgets with; bank product names such as Monzo Pots or N26 Spaces name the bank's
   product, never a category (see [Terminology](../guide/terminology.md)).
+  The fifth is `blog/n26-spaces-budget.html`, "Budgeting with N26 Spaces: a category for each
+  Space", its twin `de/blog/n26-spaces-haushaltsbuch.html` ("Haushaltsbuch mit N26 Spaces: eine
+  Kategorie für jeden Space"): a category for each N26 Space; its target searches are N26 Spaces
+  phrases ("N26 Spaces budget", "N26 Spaces Haushaltsbuch"), apart from the fourth's, and N26
+  Spaces names the bank's product, never a category (see [Terminology](../guide/terminology.md)).
   Every page on the template links the blog from its nav (German "Blog"). The index lists only
   posts that exist, newest first.
 - `how-to/everyday.html` and `how-to/people.html`: the 1.0 guides' old URLs, kept so links to
