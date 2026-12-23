@@ -97,7 +97,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .brand-lockup{display:flex;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 clamp(1.25rem,1.1rem + .4vw,1.5rem)/1 var(--wordmark);letter-spacing:-.02em;color:var(--on-stage)}
 .brand img{width:clamp(32px,2.8vw,40px);height:clamp(32px,2.8vw,40px);border-radius:22%;flex:none}
-/* The app icon is a navy tile; on the navy stage and the coming-soon close a hairline keeps its edge (board, "Header, navy"). */
+/* The app icon is a navy tile; on the navy stage and the store close a hairline keeps its edge (board, "Header, navy"). */
 .stage .brand img,.store-close img{box-shadow:0 0 0 1px rgba(234,242,255,.18)}
 .mugo,.mugo-credit{display:inline-flex;align-items:center;font-family:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--ink2)}
 .mugo{gap:6px;font-size:10px}.mugo img{width:13px;height:13px;flex:none}
@@ -158,7 +158,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .glyph.small::after{left:4px;right:4px;top:7px;bottom:3px}
 .category-tile .glyph{color:color-mix(in oklab,var(--p,var(--sky)) 15%,var(--on-paint));background:color-mix(in srgb,var(--on-paint) 12%,transparent)}
 
-/* The coming-soon note (the pill) and the coming-soon close (the card at a page's end). */
+/* The What's new note (the pill), the App Store badge, and the store close (the card at a page's
+   end, carrying the badge). The badge keeps the stage's coral and white in light and dark: it only
+   sits on the navy (the hero and the store close). */
 .newnote{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--tile);color:var(--ink);font:600 1rem/1.3 var(--text);text-decoration:none}
 .newnote .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold);flex:none}
 .stage .newnote{background:var(--stage-chip);color:var(--on-stage)}
@@ -168,8 +170,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .store-close .store-copy{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
 .store-close .store-title{font:700 1.375rem/1.25 var(--display);color:var(--on-stage-strong)}
 .store-close .store-line{font-size:1.0625rem;line-height:1.45;color:var(--on-stage2)}
-.store-close a.store{flex:none;padding:12px 20px;border-radius:999px;background:#FF5C39;color:#FFFFFF;font:600 1rem/1 var(--text);text-decoration:none}
-.store-close a.store:hover{filter:brightness(1.06)}
+.stage a.store,.store-close a.store{display:inline-flex;align-items:center;flex:none;padding:12px 20px;border-radius:999px;background:#FF5C39;color:#FFFFFF;font:600 1rem/1 var(--text);text-decoration:none;white-space:nowrap}
+.stage a.store:hover,.store-close a.store:hover{color:#FFFFFF;filter:brightness(1.06)}
 @media (max-width:640px){.store-close{flex-direction:column;align-items:flex-start;padding:24px;gap:16px}.store-close img{width:56px;height:56px;border-radius:13px}}
 
 /* Footer */
@@ -182,17 +184,18 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .mugo-credit-row{width:100%;display:flex;padding-top:18px;margin-top:6px;border-top:1px solid var(--hair)}
 
 /* The main page (index.html and de/index.html): Direction C's hero on the stage, the field of
-   category tiles, one card per idea, the questions and the Coming soon section. Every class here
+   category tiles, one card per idea, the questions and the What's new section. Every class here
    is the main page's own, so the pages on the template above do not move. */
 
-/* The hero: the h1 (its first line is the eyebrow), the lede, the coming-soon note, and the open
-   ring framing the month's total. On a phone the note drops below the ring (DirectionCPhone). */
+/* The hero: the h1 (its first line is the eyebrow), the lede, the App Store badge beside the
+   What's new note, and the open ring framing the month's total. On a phone the badge and the
+   note drop below the ring (DirectionCPhone). */
 .stage-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(560px,40vw);grid-template-areas:"copy ring" "actions ring";column-gap:40px;row-gap:24px;align-items:center;padding-top:clamp(20px,2.8vw,40px);padding-bottom:clamp(64px,7.6vw,110px)}
 .hero-copy{grid-area:copy;align-self:end;display:flex;flex-direction:column;gap:24px}
 .stage-hero h1{font-size:clamp(2.875rem,7.5vw - 10px,6rem);line-height:.96;letter-spacing:-.035em;color:var(--on-stage-strong);text-wrap:wrap;hyphens:manual;-webkit-hyphens:manual}
 .stage-hero h1 .hero-kicker{display:block;margin-bottom:24px;font:600 clamp(.875rem,.8rem + .3vw,1rem)/1.3 var(--text);letter-spacing:0;color:var(--on-stage2)}
 .stage-hero .lede{font-size:clamp(1.0625rem,.95rem + .45vw,1.3125rem);line-height:1.5;color:var(--on-stage2);max-width:24em}
-.stage-hero .newnote{grid-area:actions;align-self:start;justify-self:start}
+.hero-actions{grid-area:actions;align-self:start;justify-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 /* The German lines run longer than the English ones, so the German h1 is sized to keep
    "Den Monat planen." on one line in the copy column. */
 .stage-hero h1:lang(de){font-size:clamp(2.5rem,6.1vw - 9px,5rem)}
@@ -220,7 +223,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
    them sideways so the page never scrolls sideways. */
 .stage-hero{overflow-x:clip}
 @keyframes split-in{from{transform:scaleX(0)}to{transform:none}}
-/* The main page's nav carries "What's coming"; on a phone the hero's note takes its place. */
+/* The main page's nav carries "What's new"; on a phone the hero's note takes its place. */
 @media (max-width:560px){.site-nav a.newlink{display:none}}
 @media (max-width:860px){
   .stage-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "ring" "actions";row-gap:0}
@@ -230,7 +233,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .stage-hero h1:lang(de){font-size:clamp(2.5rem,1.2rem + 5vw,4rem)}
   .stage-hero h1 br.br-wide{display:none}
   .hero-ring{width:clamp(280px,77vw,440px);justify-self:center;margin-top:22px}
-  .stage-hero .newnote{justify-self:center;margin-top:20px}
+  .hero-actions{justify-self:center;justify-content:center;margin-top:20px}
 }
 
 /* Sections on the ground */
@@ -248,16 +251,12 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .cat-amount{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.5rem);font-weight:800;line-height:1.1}
 .cat-note{font:600 clamp(.8125rem,.78rem + .2vw,.9375rem)/1.3 var(--text);opacity:.85}
 .cat-note b{font-weight:700}
-/* A tile line for a feature that is not in the store yet carries the coming-soon dot and word
-   (Saving up, 1.3: Michel, 2026-12-18). */
-.new-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--on-paint) 16%,transparent);font:600 .75rem/1.2 var(--text)}
-.new-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--marigold);flex:none}
 .next-tile{background:var(--tile);color:var(--ink);border:2px dashed var(--ink3)}
 .next-tile .plus{font:500 34px/27px var(--text)}
 .next-tile .cat-note{color:var(--ink2);opacity:1;font-weight:500}
 @media (max-width:700px){.field{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
-/* One card per idea: what's left, Stats, the widget, a cover, the bank login and the price. */
+/* One card per idea: what's left, Insights, the widget, a cover, the bank login and the price. */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:clamp(14px,3.9vw,56px)}
 .idea{display:flex;flex-direction:column;gap:12px}
 .idea h3{margin-top:6px;font-size:clamp(1.3125rem,1.2rem + .4vw,1.5rem);letter-spacing:-.02em;line-height:1.15}
@@ -286,6 +285,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .idea.price .art{align-items:baseline}
 .idea.price .fig{font-size:2.75rem;font-weight:800;line-height:1;color:var(--on-stage-strong)}
 .idea.price .once{font:600 1.0625rem/1 var(--text)}
+/* The launch price line names the later price as a plain statement, never a crossed-out price
+   (Michel, 2026-12-23). */
+.idea.price p.launch{font-size:.875rem;line-height:1.45}
 @media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .cards{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -316,23 +318,21 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
 
-/* Coming soon: what Repocket 1.3 brings, on the stage's navy, where the page closes. The
-   coming-soon note in the hero and the nav's "What's coming" link here. */
+/* What's new: what Repocket 1.3 brought, on the stage's navy, where the page closes. The
+   What's new note in the hero and the nav's "What's new" link here. */
 .new-band{position:relative;margin-top:clamp(64px,8vw,120px);background:var(--stage);color:var(--on-stage);overflow:hidden}
 .new-band .w{position:relative;padding-top:clamp(72px,8.5vw,128px);padding-bottom:clamp(56px,7vw,104px)}
 .new-edge{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(30px,4.2vw,60px);display:block;pointer-events:none}
 .new-edge path{fill:var(--ground)}
 .new-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px}
 .new-ring{width:clamp(200px,22vw,320px);height:auto;margin-right:clamp(0px,3vw,48px)}
-.new-band .kicker{display:inline-flex;align-items:center;gap:10px;font:600 clamp(.875rem,.8rem + .3vw,1rem)/1.3 var(--text);color:var(--on-stage2)}
-.new-band .kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold)}
 .new-band h2{margin-top:18px;max-width:12em;font-size:clamp(2rem,1.2rem + 3.3vw,3.75rem);letter-spacing:-.03em;line-height:1.02;color:var(--on-stage-strong)}
 .new-band .lede{margin-top:18px;max-width:30em;font-size:clamp(1.0625rem,.98rem + .3vw,1.1875rem);line-height:1.5;color:var(--on-stage2)}
 .new-list{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(32px,4vw,56px) 0 0;padding:0;list-style:none}
 .new-list li{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:24px;background:var(--stage-chip)}
 .new-list h3{font-size:1.25rem;color:var(--on-stage-strong)}
 .new-list p{font-size:1rem;line-height:1.5;color:var(--on-stage2)}
-/* Each Coming soon card opens on a drawing of what it brings, in a darker inset panel: the plan
+/* Each What's new card opens on a drawing of what it brings, in a darker inset panel: the plan
    ring, Insights, a tag being added, the iPad split view (Michel, 2026-12-18; the drawings of
    the pre-Direction-C page), and a bill with Set aside (bead repocket-site-tlt.17). The panel
    carries the dark token values, as the hero's split carries the dark paints, so the drawings

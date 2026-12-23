@@ -1,13 +1,13 @@
 Repocket fact sheet
-Updated 18 December 2026
+Updated 23 December 2026
 
 Plan the month. Track every expense.
 
 Repocket is a simple, easy budget planner and expense tracker for iPhone: give each category a budget, then log each expense in a few seconds.
 
-Platform: iPhone. Repocket for iPad is coming soon.
-Price: Free with 10 categories. Repocket Unlocked is one purchase, €14.99 once.
-Next release: Repocket 1.3, with Plan your month, Insights and Tags.
+Platform: iPhone and iPad. Repocket for iPad is new in 1.3.
+Price: Free with 10 categories. Repocket Unlocked is one purchase, €8.99 at launch, €14.99 from 1 February 2027.
+Latest release: Repocket 1.3, 23 December 2026, with Plan your month, Insights, Tags and Repocket for iPad.
 Made by: mugo works, Michel Onwordi, independent developer in Germany.
 Launched: 10 October 2026
 
