@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://getrepocket.com/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -85,8 +85,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://getrepocket.com/blog/budget-multiple-bank-accounts.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://getrepocket.com/de/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -105,6 +111,12 @@
   <url>
     <loc>https://getrepocket.com/de/blog/haushaltsbuch-app-ohne-bankverbindung.html</loc>
     <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://getrepocket.com/de/blog/umschlagmethode-digital.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
