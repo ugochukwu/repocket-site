@@ -101,7 +101,14 @@ guides' old URLs:
   artboards (`docs/design/site-1-3/board/PostEN.dc.html` and `PostDE.dc.html`). A post carries
   `BlogPosting` JSON-LD and `og:type` `article`, draws its screens in HTML with the tokens, links
   the main page and its guide, and ends with the store close; under the post and its aside,
-  Keep reading (German "Weiterlesen") links the three newest of the other posts, newest first.
+  Keep reading (German "Weiterlesen") links the three posts that follow it in publish order,
+  the order this list numbers them, wrapping round to the first post after the newest, so every
+  post is linked from exactly three others (owner, 2026-12-24). With five posts, the first links
+  the second, third and fourth, the fourth links the fifth, first and second, and the fifth
+  links the first, second and third, in that order. Each card is the linked post's H1 on that
+  post's paint, one paint per post (first sky, second olive, third lagoon, fourth plum, fifth
+  berry), the same on every post and in both languages. A new post takes the next place in the
+  order, and the three posts before it change their Keep reading to match.
   The second post is `blog/easy-budget-planner-app.html`, "An easy budget planner: give each
   category a budget", with its German twin on a German slug,
   `de/blog/einfache-budget-app.html` ("Einfache Budget-App: Gib jeder Kategorie ein Budget").
