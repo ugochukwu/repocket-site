@@ -292,11 +292,12 @@ still open.
   (German "Neu in 1.3"). The Coming soon section becomes the What's new section, "What's new in
   Repocket 1.3." (German "Neu in Repocket 1.3."), with its five cards and their drawings, no
   kicker, and a lede that says what Repocket does now. The Holiday tile loses its marker. Every
-  page on the page template, posts and guides included, ends with the store close: "Repocket 1.3
-  is on the App Store, for iPhone and iPad." and the App Store badge. The meta, og, twitter and
-  JSON-LD descriptions of the main page end on "New in Repocket 1.3: Plan your month, Insights,
-  Tags and Repocket for iPad." The main page's Stats card says Insights, the app's name for the
-  tab since 1.3. The section keeps its classes under the new names `.new-*` and the anchor
+  page on the page template, the main page, posts and guides included, ends with the store close:
+  "Repocket 1.3 is on the App Store, for iPhone and iPad." and the App Store badge. On the main
+  page it follows the What's new section, at the page's full width on the ground, outside the
+  navy band. The meta, og, twitter and JSON-LD descriptions of the main page end on "New in
+  Repocket 1.3: Plan your month, Insights, Tags and Repocket for iPad." The main page's Stats
+  card says Insights, the app's name for the tab since 1.3. The section keeps its classes under the new names `.new-*` and the anchor
   `#new`; the close is `.store-close`.
 - **Why:** Michel, 2026-12-23: "move from coming soon, to what's new". Ruling 6 held only until
   1.3 shipped. The App Store badge goes where the board put the main call to action, the hero's

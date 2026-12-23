@@ -221,16 +221,19 @@ them only when quoting the app repo, never in site copy:
   template and is in the sitemap again.
 - **What's new note**: the pill in the main page's hero, beside the App Store badge, that reads
   "What's new in Repocket 1.3" (German "Neu in Repocket 1.3") and links the **What's new
-  section** (`#new`), the navy band where the main page closes: "What's new in Repocket 1.3."
-  (German "Neu in Repocket 1.3."), with its five cards. The nav's link to it reads "What's new"
-  (German "Neu in 1.3"). Classes `.newnote`, `.newlink` and `.new-*`. They replaced the
-  coming-soon note and the Coming soon section when 1.3 shipped (Michel, 2026-12-23).
-- **Store close**: the card at the end of every page on the page template, posts and guides
-  included (`.store-close`): the app icon, "Repocket 1.3 is on the App Store, for iPhone and
-  iPad." with "Free with 10 categories. Repocket Unlocked is one purchase." (German "Repocket 1.3
-  ist im App Store, fürs iPhone und iPad." with "Repocket ist gratis mit 10 Kategorien, und
-  Repocket Unlocked ist ein Kauf, der für immer dir gehört."), and the App Store badge. It
-  replaced the **coming-soon close** (retired 2026-12-23), which the 2026-12-18 ADR still names.
+  section** (`#new`), the navy band that comes before the main page's store close: "What's new
+  in Repocket 1.3." (German "Neu in Repocket 1.3."), with its five cards. The nav's link to it
+  reads "What's new" (German "Neu in 1.3"). Classes `.newnote`, `.newlink` and `.new-*`. They
+  replaced the coming-soon note and the Coming soon section when 1.3 shipped (Michel,
+  2026-12-23).
+- **Store close**: the card at the end of every page on the page template, the main page, posts
+  and guides included (`.store-close`): the app icon, "Repocket 1.3 is on the App Store, for
+  iPhone and iPad." with "Free with 10 categories. Repocket Unlocked is one purchase." (German
+  "Repocket 1.3 ist im App Store, fürs iPhone und iPad." with "Repocket ist gratis mit 10
+  Kategorien, und Repocket Unlocked ist ein Kauf, der für immer dir gehört."), and the App Store
+  badge. On the main page it follows the What's new section, at the page's full width on the
+  ground, outside the navy band. It replaced the **coming-soon close** (retired 2026-12-23),
+  which the 2026-12-18 ADR still names.
 - **Shared stylesheet**: `assets/site.css`, the one stylesheet every page on the page template
   links. It holds the tokens (master's `index.html` `:root`, light and dark), the fonts, the type
   scale and every shared component. See
