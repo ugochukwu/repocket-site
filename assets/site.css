@@ -200,7 +200,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
    "Den Monat planen." on one line in the copy column. */
 .stage-hero h1:lang(de){font-size:clamp(2.5rem,6.1vw - 9px,5rem)}
 /* The ring and the readout inside it. The readout scales with the ring (container units), so it
-   stays inside the arc from the phone's 300px ring to the desktop's 560px. */
+   stays inside the arc from the English phone hero's 240px ring to the desktop's 560px. */
 .hero-ring{grid-area:ring;position:relative;width:100%;aspect-ratio:844/804;container-type:inline-size}
 .hero-ring>img{position:absolute;inset:0;width:100%;height:100%}
 .ring-readout{position:absolute;left:52.4%;top:48%;transform:translate(-50%,-50%);width:48%;display:flex;flex-direction:column;align-items:center;gap:calc(.6cqw + 1px);text-align:center}
@@ -234,6 +234,21 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .stage-hero h1 br.br-wide{display:none}
   .hero-ring{width:clamp(280px,77vw,440px);justify-self:center;margin-top:22px}
   .hero-actions{justify-self:center;justify-content:center;margin-top:20px}
+}
+/* The English hero on an iPhone (bead repocket-site-tlt.29, set 4): Safari's floating address
+   bar covers the foot of the first screen, about 16px below the small viewport (100svh), so on a
+   phone in portrait the App Store badge and the look-ahead note under it are lifted clear of it.
+   The gaps between the copy, the ring, the badge and the note are tighter, and the ring takes the
+   height the first screen leaves it after the header, the copy, the badge and the note (240px
+   wide where 100svh is 699px, as in Safari on a 390 by 844 iPhone), never under 240px and never
+   over the size above. A browser without svh keeps the ring above. The German hero, without the
+   class, and every other width keep the layout above. */
+@media (max-width:560px) and (orientation:portrait){
+  .stage-hero.badge-on-first-screen{padding-top:8px}
+  .badge-on-first-screen .hero-copy{gap:8px}
+  .badge-on-first-screen h1 .hero-kicker{margin-bottom:8px}
+  .badge-on-first-screen .hero-ring{margin-top:6px;width:min(clamp(280px,77vw,440px),max(240px,(100svh - 470px) * 1.05))}
+  .badge-on-first-screen .hero-actions{margin-top:6px;row-gap:8px}
 }
 
 /* Sections on the ground */
@@ -500,9 +515,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media (max-width:700px){.new-head{grid-template-columns:minmax(0,1fr)}.new-ring{display:none}}
 @media (max-width:680px){.new-list{grid-template-columns:minmax(0,1fr);gap:10px}}
 
-/* The English main page's draft in three parts, then the maker tile and the look-ahead (bead
-   repocket-site-tlt.29, set 1, the parts from version C): logging an expense, the plan, and your
-   expenses as yours (export and the bank login). Each part is a home-section with its own cards;
+/* The English main page's draft in parts (bead repocket-site-tlt.29, set 4, the parts from
+   version C): logging an expense and your expenses as yours (export and the bank login), then the
+   maker tile and the look-ahead, then the plan. Each part is a home-section with its own cards;
    the German page keeps the one grid of cards above. The look-ahead's styles are version B's,
    below. */
 .home-section.part{padding-top:clamp(56px,6.7vw,96px)}
@@ -513,9 +528,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media (max-width:1200px){.part .section-head{flex-direction:column;align-items:flex-start}.part .section-head p{flex:none}}
 .cards.part-cards{padding-top:0}
 .cards.plan-cards{padding-top:14px}
-/* Logging: the widget card, then To sort, the wider of the two; one column on a phone. */
-@media not all and (max-width:1000px){.cards.log-cards{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
-@media (min-width:641px) and (max-width:1000px){.cards.log-cards{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+/* Logging: To sort, the wider of the two, then the widget card; one column on a phone. */
+@media not all and (max-width:1000px){.cards.log-cards{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+@media (min-width:641px) and (max-width:1000px){.cards.log-cards{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
 /* The plan: what's left, Insights and a cover; at two columns the cover takes the row. */
 @media (min-width:641px) and (max-width:1000px){.plan-cards>:last-child{grid-column:1/-1}}
 /* Your expenses as yours: export and the bank login, two columns down to a phone. */
@@ -546,24 +561,23 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .price-row .idea.price .fig{font-size:clamp(2.75rem,2rem + 2.4vw,4.25rem)}
 }
 
-/* The look-ahead: Michel, in his own voice, on where he wants to take Repocket, after the main
-   page's three parts and the maker tile (bead repocket-site-tlt.29, version B's look-ahead in set
-   1). What Repocket does today is drawn as the app draws it, on a tile (To sort, from the To sort
-   card's drawing). What Michel wants is sketched in line art on a sheet of paper: the paper
-   tokens, which stay light in dark mode, a dot grid, hand-drawn outlines and a slanted casual
-   hand, so the two read apart with the words covered. Every class here is the look-ahead's own. */
-.look-ahead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,3vw,40px) clamp(28px,4vw,64px);align-items:end;padding-top:clamp(40px,5.6vw,80px);padding-bottom:clamp(28px,4.4vw,64px)}
+/* The look-ahead: Michel, in his own voice, on where he wants to take Repocket, after logging,
+   your expenses and the maker tile (bead repocket-site-tlt.29, version B's look-ahead in set 4).
+   Its opening links the To sort card for what Repocket does today. What Michel wants is sketched
+   in line art on a sheet of paper: the paper tokens, which stay light in dark mode, a dot grid,
+   hand-drawn outlines and a slanted casual hand, so it reads apart from the cards the app draws.
+   Every class here is the look-ahead's own. */
+.look-ahead{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,3vw,40px);padding-top:clamp(40px,5.6vw,80px);padding-bottom:clamp(28px,4.4vw,64px)}
+/* The head: the heading, then the opening, which links the To sort card; from 861px the heading
+   at the left and the opening beside it, so the head fills the width over the paper. */
 .look-ahead-head{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px)}
 .look-ahead h2{font-size:clamp(2.25rem,1.2rem + 4vw,4.5rem);letter-spacing:-.035em;line-height:.98}
 .look-ahead-opening{max-width:30em;font-size:clamp(1.125rem,1rem + .5vw,1.4375rem);line-height:1.5;color:var(--ink)}
-
-/* What is built: a tile with To sort, one payment waiting and the category a tap sorts it into. */
-.look-ahead-built{display:flex;flex-direction:column;gap:12px}
-.look-ahead-built h3{margin-top:6px;font-size:clamp(1.3125rem,1.2rem + .4vw,1.5rem)}
-.look-ahead-built p{font-size:1rem;line-height:1.5;color:var(--ink2)}
-.look-ahead-built p a{color:var(--coral);font-weight:600;text-decoration:none;white-space:nowrap}
-.look-ahead-built p a:hover{text-decoration:underline}
-.look-ahead-built-art{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:22px;background:var(--ground)}
+.look-ahead-opening a{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+.look-ahead-opening a:hover{color:var(--coral)}
+@media not all and (max-width:860px){
+  .look-ahead-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:start}
+}
 
 /* What Michel wants: the sheet of paper, the two sketches on it side by side, each over its words. */
 .look-ahead-paper{
@@ -658,7 +672,6 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .look-ahead-sketch{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:12px}
 }
 @media (max-width:860px){
-  .look-ahead{grid-template-columns:minmax(0,1fr)}
   .look-ahead-paper{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:480px){.look-ahead-paper{padding-left:16px;padding-right:16px}}
