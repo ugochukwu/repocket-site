@@ -198,15 +198,17 @@ them only when quoting the app repo, never in site copy:
 
 Proposed, pending Michel (bead repocket-site-tlt.27, a draft). These name Michel's intention for
 Repocket, which no shipped page describes. Copy uses them only in a post signed by Michel and in
-the main page's look-ahead, as his intention ("I want to offer"), never as something that exists,
-under the exception to "Describe only what Repocket is and does" below that he granted on
-2026-12-24. The German words are written fresh for the draft, not taken from the app.
+the main page's look-ahead, in the first person as his direction ("I'm putting together"), never
+as something that exists, under the exception to "Describe only what Repocket is and does" below
+that he granted on 2026-12-24. The German words are written fresh for the draft, not taken from
+the app.
 
 - **Recipe** (German "Rezept", plural "Rezepte"): a short, ready-made way to use Repocket for one
   job, such as "Sunday, what's left" (German „Sonntag, was übrig ist“), a weekly look at what's
-  left, which Repocket cannot answer to a shortcut in 1.3, so copy names it only as what Michel
-  wants. Michel's word (the app repo's `docs/product/ideas.md`, 24 Dec 2026, "ready-made
-  templates and recipes"). Not "template" in copy, which this repo uses for the page template.
+  left, which Repocket cannot answer to a shortcut in 1.3, so copy names it only as something
+  Michel is putting together, never as something that exists. Michel's word (the app repo's
+  `docs/product/ideas.md`, 24 Dec 2026, "ready-made templates and recipes"). Not "template" in
+  copy, which this repo uses for the page template.
 - **Community** (German "Community"): the people who use Repocket their own way and share the
   recipes they make. Never social-network framing (feed, follow, discover).
 
@@ -242,9 +244,10 @@ under the exception to "Describe only what Repocket is and does" below that he g
       surprise again." (owner, 2026-12-19), and its German twin;
     - the main page and the post on where Repocket is heading may also paint the future (owner,
       2026-12-24: "The website may make an exception to the rule of only stating what it does.
-      Painting a picture of the future is part of what this landing page should do."). The
-      working rule for it, which is not the owner's wording: the future is written as what Michel
-      wants to build, in his voice ("I want"), never with dates, releases or "coming soon"; it is
+      Painting a picture of the future is part of what this landing page should do."). The working
+      rule for it, which is not the owner's wording: the future is written in Michel's voice, in
+      the first person as a direction ("I'm taking", "I'm building Repocket to", "I want"), never
+      with dates, releases or "coming soon", and never as something that already exists; it is
       easy to tell apart from what the app does today, and a drawing of something not built looks
       like a sketch of an idea, not a screenshot; it stays away from the price card and every
       purchase line;
@@ -299,11 +302,11 @@ under the exception to "Describe only what Repocket is and does" below that he g
   reads "What's new" (German "Neu in 1.3"). Classes `.newnote`, `.newlink` and `.new-*`. They
   replaced the coming-soon note and the Coming soon section when 1.3 shipped (Michel,
   2026-12-23).
-- **Look-ahead**: the main page's part in Michel's voice on where he wants to take Repocket, under
+- **Look-ahead**: the main page's part in Michel's voice on where he is taking Repocket, under
   the exception to "Describe only what Repocket is and does" above; what he wants is drawn as a
   **sketch**, line art on paper, never as the app draws what is built (`.look-ahead`, `.sketch-*`).
   The **look-ahead note** is the pill in the main page's hero, before the What's new note and in
-  its style, that reads "Where I want to take Repocket" and links the look-ahead
+  its style, that reads "Where I'm taking Repocket" and links the look-ahead
   (`.look-ahead-note`, `#look-ahead`).
 - **Maker tile**: the tile "Hi, I'm Michel." with Michel's photo (`.maker`); on the English main
   page it stands right before the look-ahead, in a section of its own (`.maker-row`), on the

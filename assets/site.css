@@ -561,9 +561,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .price-row .idea.price .fig{font-size:clamp(2.75rem,2rem + 2.4vw,4.25rem)}
 }
 
-/* The look-ahead: Michel, in his own voice, on where he wants to take Repocket, after logging,
+/* The look-ahead: Michel, in his own voice, on where he is taking Repocket, after logging,
    your expenses and the maker tile (bead repocket-site-tlt.29, version B's look-ahead in set 4).
-   Its opening links the To sort card for what Repocket does today. What Michel wants is sketched
+   Its opening links the To sort card for what Repocket does today. Where he is taking it is sketched
    in line art on a sheet of paper: the paper tokens, which stay light in dark mode, a dot grid,
    hand-drawn outlines and a slanted casual hand, so it reads apart from the cards the app draws.
    Every class here is the look-ahead's own. */
@@ -608,7 +608,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 
 .sketch-defs{position:absolute;width:0;height:0;overflow:hidden}
 
-/* "I want Repocket to answer back": a shortcut you made (the dashed frame and its steps) asks
+/* "I'm building Repocket to answer your questions": a shortcut you made (the dashed frame and its steps) asks
    Repocket, drawn as the open ring, and the answer comes back. Wide: the ring to the right, an
    arrow out from the question and one back to the answer. Narrow: the ring below, between an
    arrow down and an arrow up. */
@@ -642,7 +642,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .sketch-repocket{grid-row:5;grid-column:2;width:112px;margin-top:22px}
 }
 
-/* "I want recipes you can start from": the recipe card, another behind it, and people passing
+/* "I'm putting together recipes you can start from": the recipe card, another behind it, and people passing
    cards on from one to the next. */
 .sketch-recipes{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,5cqw,30px);padding:clamp(6px,2cqw,12px) 0}
 .sketch-cards{position:relative;display:block;width:min(92%,500px)}
