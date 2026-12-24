@@ -334,6 +334,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--raised);display:flex;align-items:center;justify-content:center;font:500 1.25rem/1 var(--text);transition:transform .2s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 20px;font-size:1.0625rem;line-height:1.55;color:var(--ink2)}
+/* An answer with an id (#statements) is a link's target: a browser that opens the answer for it
+   scrolls the question into view above it, not off the top. */
+.faq details p[id]{scroll-margin-top:112px}
 .maker{display:flex;flex-direction:column;gap:14px}
 .maker .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover}
 .maker h3{font-size:1.5rem}
