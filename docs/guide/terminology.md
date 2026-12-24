@@ -190,6 +190,22 @@ them only when quoting the app repo, never in site copy:
 | unlock | Repocket Unlocked, the unlock |
 | Settle day (`SettleDay*`) | Settle up |
 
+## Proposed words: where Repocket is heading
+
+Proposed, pending Michel (bead repocket-site-tlt.27, a draft). These name Michel's intention for
+Repocket, which no shipped page describes. Copy uses them only in a post signed by Michel, as his
+intention ("I want to offer"), never as something that exists, and only once he grants the
+exception to "Describe only what Repocket is and does" below. The German words are written fresh
+for the draft, not taken from the app.
+
+- **Recipe** (German "Rezept", plural "Rezepte"): a short, ready-made way to use Repocket for one
+  job, such as "Sunday, what's left" (German „Sonntag, was übrig ist“), a weekly look at what's
+  left, which Repocket cannot answer to a shortcut in 1.3, so copy names it only as what Michel
+  wants. Michel's word (the app repo's `docs/product/ideas.md`, 24 Dec 2026, "ready-made
+  templates and recipes"). Not "template" in copy, which this repo uses for the page template.
+- **Community** (German "Community"): the people who use Repocket their own way and share the
+  recipes they make. Never social-network framing (feed, follow, discover).
+
 ## Voice constraints (binding on all site copy)
 
 - Every page ships in English and German at its own URL: English at `/<page>`, German at
