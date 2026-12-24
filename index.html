@@ -67,9 +67,9 @@
 </header>
 
 <main>
-  <!-- The main page in three parts, then the look-ahead (bead repocket-site-tlt.29, set 1):
-       logging an expense, the plan, and your expenses as yours (export and the bank login). Each
-       part is a home-section with its own cards. -->
+  <!-- The main page in three parts, then the maker tile and the look-ahead (bead
+       repocket-site-tlt.29, set 1): logging an expense, the plan, and your expenses as yours
+       (export and the bank login). Each part is a home-section with its own cards. -->
   <section class="home-section part w" aria-labelledby="log">
     <div class="section-head">
       <h2 id="log">Log it as it happens.</h2>
@@ -144,14 +144,28 @@
     </div>
   </section>
 
+  <!-- The maker tile: Michel says who he is, in a section of its own right before the look-ahead,
+       which it introduces (bead repocket-site-tlt.29). On the German page it stands beside
+       Fragen. -->
+  <section class="maker-row w" aria-labelledby="maker-title">
+    <article class="tile maker">
+      <img class="avatar" src="/assets/michel.jpg" alt="Michel Onwordi" width="96" height="96" loading="lazy" decoding="async">
+      <h2 id="maker-title">Hi, I’m Michel.</h2>
+      <p>I built Repocket because I wanted one simple answer: how much is left?</p>
+      <p>Money in real life is messy. The grocery money runs out, so you pay with the holiday card, or the shop only takes one card. You log it as it happened, and Repocket works out what to move back later.</p>
+      <p>Nothing here judges you. Go over a budget and the tile shows by how much, and that’s all. No expense is marked good or bad. I hope it helps.</p>
+      <p>I’m still working to make Repocket the best I can. If you have an idea, a suggestion or something I could do better, write to me. I’d like to hear it.</p>
+      <p class="by">Michel Onwordi, mugo works · <a href="mailto:hello@getrepocket.com">hello@getrepocket.com</a></p>
+    </article>
+  </section>
+
   <!-- The look-ahead: Michel, in his own voice, on where he wants to take Repocket (bead
-       repocket-site-tlt.29, version B's look-ahead in set 1). It follows the three parts, and the
-       hero's look-ahead note links it. Questions and the maker tile stand between it and the price
-       card, well away from every purchase line. What is built is drawn as the app draws it, on a
-       tile; what Michel wants is sketched on paper, in line art. -->
+       repocket-site-tlt.29, version B's look-ahead in set 1). It follows the three parts and the
+       maker tile, and the hero's look-ahead note links it. Questions stands between it and the
+       price card, well away from every purchase line. What is built is drawn as the app draws it,
+       on a tile; what Michel wants is sketched on paper, in line art. -->
   <section class="look-ahead w" id="look-ahead" aria-labelledby="look-ahead-title">
     <div class="look-ahead-head">
-      <p class="look-ahead-from">From Michel, who makes Repocket</p>
       <h2 id="look-ahead-title">Where I want to take Repocket.</h2>
       <p class="look-ahead-opening">Your bank can tell you what happened. Only you can say what the money was for. That’s why Repocket keeps your plan and your spending in one place, and I want to open it up further, so you can build more on it.</p>
     </div>
@@ -200,7 +214,6 @@
       </div>
     </div>
     <div class="look-ahead-close">
-      <img class="avatar" src="/assets/michel.jpg" alt="Michel Onwordi" width="96" height="96" loading="lazy" decoding="async">
       <div class="look-ahead-sign">
         <p>If there’s something you’d build on Repocket, write to me at <a href="mailto:hello@getrepocket.com">hello@getrepocket.com</a>. I’d like to hear it.</p>
         <p class="by">Michel Onwordi, mugo works</p>
@@ -209,7 +222,7 @@
     </div>
   </section>
 
-  <section class="faq w" aria-labelledby="questions">
+  <section class="faq faq-one-column w" aria-labelledby="questions">
     <h2 id="questions">Questions</h2>
     <div class="faq-list">
       <details><summary>Does it connect to my bank?</summary><p>No, and it won’t. You log each expense in a few seconds. With a Shortcuts automation of your own, the Apple Pay payments you make in shops wait in To&nbsp;sort until a tap says what each one was for. Your bank login never enters the app.</p></details>
@@ -218,20 +231,11 @@
       <details><summary>What happens if I never pay?</summary><p>Nothing changes. You keep logging, budgets, covers, Settle up, search, import and export, and nothing you’ve entered is taken away.</p></details>
       <details><summary>iPad, Android, or shared with a partner?</summary><p>Repocket runs on iPhone and iPad. There’s no Android version, and each Repocket belongs to one person.</p></details>
     </div>
-    <article class="tile maker">
-      <img class="avatar" src="/assets/michel.jpg" alt="Michel Onwordi" width="96" height="96" loading="lazy" decoding="async">
-      <h3>Hi, I’m Michel.</h3>
-      <p>I built Repocket because I wanted one simple answer: how much is left?</p>
-      <p>Money in real life is messy. The grocery money runs out, so you pay with the holiday card, or the shop only takes one card. You log it as it happened, and Repocket works out what to move back later.</p>
-      <p>Nothing here judges you. Go over a budget and the tile shows by how much, and that’s all. No expense is marked good or bad. I hope it helps.</p>
-      <p>I’m still working to make Repocket the best I can. If you have an idea, a suggestion or something I could do better, write to me. I’d like to hear it.</p>
-      <p class="by">Michel Onwordi, mugo works · <a href="mailto:hello@getrepocket.com">hello@getrepocket.com</a></p>
-    </article>
   </section>
 
-  <!-- The price: after Questions and the maker tile, before the What's new band, so a full
-       section stands between it and the look-ahead, and the store close's purchase line does not
-       follow it straight away. The nav's Price links it. -->
+  <!-- The price: after Questions, before the What's new band, so a full section stands between
+       it and the look-ahead, and the store close's purchase line does not follow it straight away.
+       The nav's Price links it. -->
   <div class="price-row w">
     <article class="tile idea price" id="price">
       <div class="art"><span class="fig">€8.99</span><span class="once">once</span></div>

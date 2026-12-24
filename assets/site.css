@@ -347,6 +347,36 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
 
+/* The maker tile on the English main page (bead repocket-site-tlt.29): a section of its own right
+   before the look-ahead, which it introduces. Its heading is the section's h2, at the size of the
+   German tile's h3. From 861px Michel's photo stands beside the words, which are set a size
+   larger and stop at about 75 characters a line; from 1101px they run in two columns with the
+   signature below them, so the tile has no empty side. On a phone it stacks as the German tile
+   does. The German page keeps the tile beside Fragen, above. */
+.maker-row{padding-top:clamp(40px,5.6vw,80px)}
+.maker-row+.look-ahead{padding-top:clamp(28px,2.8vw,40px)}
+.maker-row .maker h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.15}
+@media not all and (max-width:860px){
+  .maker-row .maker{position:relative;min-height:calc(96px + 2 * var(--pad-tile));padding-left:calc(var(--pad-tile) + 96px + clamp(20px,2.4vw,32px))}
+  .maker-row .maker .avatar{position:absolute;top:var(--pad-tile);left:var(--pad-tile);width:96px;height:96px}
+  .maker-row .maker p{max-width:32em}
+  .maker-row .maker p:not(.by){font-size:clamp(1.0625rem,.98rem + .3vw,1.1875rem)}
+}
+@media (min-width:1101px){
+  .maker-row .maker{display:block;columns:2;column-gap:clamp(32px,3.4vw,56px)}
+  .maker-row .maker h2{column-span:all;margin-bottom:14px}
+  .maker-row .maker p{break-inside:avoid;margin-bottom:14px}
+  .maker-row .maker p.by{column-span:all;margin:14px 0 0}
+}
+/* Questions on the English main page, without the maker tile: the questions in one column, the
+   heading beside them from 861px, and an answer's lines stop at about 75 characters. */
+.faq.faq-one-column{grid-template-columns:minmax(0,1fr)}
+.faq.faq-one-column details p{max-width:32em}
+@media not all and (max-width:860px){
+  .faq.faq-one-column{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(28px,4vw,64px)}
+  .faq.faq-one-column h2{grid-column:1}
+}
+
 /* What's new: what Repocket 1.3 brought, on the stage's navy, where the page closes. The
    What's new note in the hero and the nav's "What's new" link here. */
 .new-band{position:relative;margin-top:clamp(64px,8vw,120px);background:var(--stage);color:var(--on-stage);overflow:hidden}
@@ -470,10 +500,11 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media (max-width:700px){.new-head{grid-template-columns:minmax(0,1fr)}.new-ring{display:none}}
 @media (max-width:680px){.new-list{grid-template-columns:minmax(0,1fr);gap:10px}}
 
-/* The English main page's draft in three parts, then the look-ahead (bead repocket-site-tlt.29,
-   set 1, the parts from version C): logging an expense, the plan, and your expenses as yours
-   (export and the bank login). Each part is a home-section with its own cards; the German page
-   keeps the one grid of cards above. The look-ahead's styles are version B's, below. */
+/* The English main page's draft in three parts, then the maker tile and the look-ahead (bead
+   repocket-site-tlt.29, set 1, the parts from version C): logging an expense, the plan, and your
+   expenses as yours (export and the bank login). Each part is a home-section with its own cards;
+   the German page keeps the one grid of cards above. The look-ahead's styles are version B's,
+   below. */
 .home-section.part{padding-top:clamp(56px,6.7vw,96px)}
 .home-section.part:first-child{padding-top:clamp(20px,4.4vw,64px)}
 /* A part's heading keeps its words whole and takes the room the lede leaves it. */
@@ -516,14 +547,13 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 }
 
 /* The look-ahead: Michel, in his own voice, on where he wants to take Repocket, after the main
-   page's three parts (bead repocket-site-tlt.29, version B's look-ahead in set 1). What Repocket
-   does today is drawn as the app draws it, on a tile (To sort, from the To sort card's drawing).
-   What Michel wants is sketched in line art on a sheet of paper: the paper tokens, which stay
-   light in dark mode, a dot grid, hand-drawn outlines and a slanted casual hand, so the two read
-   apart with the words covered. Every class here is the look-ahead's own. */
+   page's three parts and the maker tile (bead repocket-site-tlt.29, version B's look-ahead in set
+   1). What Repocket does today is drawn as the app draws it, on a tile (To sort, from the To sort
+   card's drawing). What Michel wants is sketched in line art on a sheet of paper: the paper
+   tokens, which stay light in dark mode, a dot grid, hand-drawn outlines and a slanted casual
+   hand, so the two read apart with the words covered. Every class here is the look-ahead's own. */
 .look-ahead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,3vw,40px) clamp(28px,4vw,64px);align-items:end;padding-top:clamp(40px,5.6vw,80px);padding-bottom:clamp(28px,4.4vw,64px)}
 .look-ahead-head{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px)}
-.look-ahead-from{font:600 clamp(.9375rem,.88rem + .2vw,1.0625rem)/1.3 var(--text);color:var(--ink2)}
 .look-ahead h2{font-size:clamp(2.25rem,1.2rem + 4vw,4.5rem);letter-spacing:-.035em;line-height:.98}
 .look-ahead-opening{max-width:30em;font-size:clamp(1.125rem,1rem + .5vw,1.4375rem);line-height:1.5;color:var(--ink)}
 
@@ -612,9 +642,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .sketch-people .pass{stroke-dasharray:6 7}
 .sketch-people .mini-card{stroke-width:2;fill:var(--paper)}
 
-/* The close: the invitation to write, signed with Michel's photo, and the longer version. */
+/* The close: the invitation to write, signed with Michel's name, and the longer version. */
 .look-ahead-close{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding-top:clamp(4px,1vw,12px)}
-.look-ahead-close .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
 .look-ahead-sign{flex:1 1 22rem;display:flex;flex-direction:column;gap:4px}
 .look-ahead-sign p{font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.5;color:var(--ink)}
 .look-ahead-sign a{color:var(--coral);font-weight:600;text-decoration:none}
