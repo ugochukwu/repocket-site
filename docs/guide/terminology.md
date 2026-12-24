@@ -1,7 +1,7 @@
 ---
 title: Terminology
 summary: Repocket's binding domain language for code, docs, ADRs, bead titles, and PR text.
-updated: 2026-12-23
+updated: 2026-12-24
 status: living
 ---
 
@@ -141,6 +141,38 @@ app or master's copy has it.
   "logo". Not the app icon, which names the Repocket icon itself.
 - **Widget**: a Home Screen widget, in the app's words. Copy today: "A widget shows this month's
   total and your biggest categories, with a button to log the next expense."
+- **To sort**: the app's list of payments waiting for a person to say what each one was for. The
+  app shows it in English only, so German copy quotes it, „To sort“, and both twins keep "To" and
+  "sort" on one line. A payment waits there when the person's own Shortcuts automation runs "Log a
+  Spend" without a Category, when they log with Siri, and when they leave a statement row to sort
+  on import. A tap on a payment, then on a category, sorts it: a plain expense, or a cover when
+  another category paid. Copy says "waits in To sort", "a tap on a category says what each one
+  was for" and "leave to sort"; it never names the screen To sort opens from (the app's code says
+  Home, this doc says Overview).
+- **Payment** (German "Zahlung", a draft in the app's `TRANSLATION.md`): the app's word for what
+  waits in To sort, such as an Apple Pay payment. Copy says payment for what a Shortcuts
+  automation logs, and expense for what the person logs with Siri or leaves to sort on import; a
+  tap on a category makes either an expense in that category, or a cover.
+- **Shortcuts automation** (German "eine eigene Automation in der App „Kurzbefehle“"): a
+  personal automation the person sets up in Apple's Shortcuts app (German „Kurzbefehle“). With
+  Apple's Transaction trigger (German "Transaktion") and Repocket's "Log a Spend" action, it logs
+  the Apple Pay payments the person makes in shops. It is the person's own: copy says "with a
+  Shortcuts automation of your own" (German "mit deiner eigenen Automation"). Never "automatic" or
+  "automatisch" for it, even though Apple's help says an automation runs automatically; never
+  "sync", "link" or "connection" for a bank.
+- **Apple Pay**: Apple's name, the same in both languages. Copy says "the Apple Pay payments you
+  make in shops" (German "die Zahlungen, die du im Laden mit Apple Pay machst"), because Apple's
+  Transaction trigger runs when a card is tapped.
+- **Shortcuts actions and Siri**: the app's Shortcuts actions have English names only, quoted in
+  English on both twins: "Log a Spend", "Log a Spend from a Category", "Log", "Hide amounts" and
+  "Show amounts". The Siri phrase is "Log a spend in Repocket"; Siri asks for the amount and the
+  category that paid, and the expense waits in To sort. Copy never says it goes straight into a
+  category. The app's German Siri phrase is an unreviewed draft: never quote it.
+- **Action button** (German "Aktionstaste", Apple's German): runs Repocket's Log control, which
+  opens the Log sheet. **Control Centre** is German "Kontrollzentrum", Apple's German.
+- **Statement import**: Settings › Import a statement reads a Revolut CSV statement (German
+  "CSV-Kontoauszug von Revolut"), the only bank file the app reads. Copy names Revolut's file and
+  no other bank's.
 
 The app's code and docs keep their own domain terms (pocket, entry, borrow, return, debt). Use
 them only when quoting the app repo, never in site copy:
@@ -304,7 +336,7 @@ The site's bans follow the app's "Banned in app copy" list where it applies to t
 | pocket (for a category, outside listing and search copy) | category |
 | envelope, bucket, account, wallet (for a category) | category |
 | pot, vault, Space, Unterkonto (for a category, outside listing and search copy) | category |
-| transaction (for an expense) | expense; in the app's code, entry |
+| transaction (for an expense) | expense; in the app's code, entry. Apple's own names, the Shortcuts trigger "Transaction" (German "Transaktion") and the Wallet app, appear only where a step quotes Apple's screens |
 | loan, IOU (for a cover) | cover, covered |
 | borrow, borrowed, owe, owes, owed, owing, debt, lent (in copy, alt text and meta) | cover, covered, to settle, move back |
 | balance (for anything Repocket shows) | to settle, budget, or what's left |

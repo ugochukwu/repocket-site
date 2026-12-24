@@ -1,7 +1,7 @@
 ---
 title: Stack adapter
 summary: Every command an agent runs against Repocket-site's code — build, test, lint, the CI-mirror quality gate, running the site, and the UI render check.
-updated: 2026-12-23
+updated: 2026-12-24
 status: living
 ---
 
@@ -55,7 +55,8 @@ guides' old URLs:
   header, the nav, prose, tiles, category tiles, the category glyph, the What's new note, the App Store
   badge, the store close, and the footer. Its last part is the main page's own: the hero with the open ring
   (`assets/ring-open.svg`) framing the month's total and the category split, the field of category
-  tiles, one card per idea (what's left, Insights, the widget, a cover, the bank login, the price),
+  tiles, one card per idea (To sort, first and across the whole row, then what's left, Insights,
+  the widget, a cover, the bank login, the price),
   the questions and the What's new section, whose five cards each open on a drawing (the plan
   ring, Insights, a tag, the iPad split view, a bill with Set aside) in the dark token values. After it come the How to
   pages' own classes: the guide's step dots on the stage, one tile per step with its screen drawn
