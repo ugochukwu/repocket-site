@@ -509,7 +509,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 /* A sketch: line art only, never a fill in a paint, and words in a slanted casual hand. The
    hand-drawn outlines are uneven corner radii; the lines are drawn in SVG with round ends. Each
    sketch is a container, so its drawing rearranges to the room it has, not to the viewport. */
-.sketch{container-type:inline-size;align-self:center;width:100%;font:500 clamp(1rem,.9rem + .45vw,1.375rem)/1.25 var(--figures);font-variation-settings:"CASL" 1,"MONO" 0,"CRSV" 1,"slnt" -9;letter-spacing:0;color:var(--sketch-ink)}
+.sketch{container-type:inline-size;align-self:center;width:100%;font:500 clamp(1rem,.88rem + .5vw,1.5rem)/1.25 var(--figures);font-variation-settings:"CASL" 1,"MONO" 0,"CRSV" 1,"slnt" -9;letter-spacing:0;color:var(--sketch-ink)}
 .sketch svg{display:block;overflow:visible;fill:none;stroke:var(--sketch-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sketch-label{font-size:.8em;color:var(--sketch-ink2)}
 /* The outlines are drawn, not bordered: four strokes that cross at the corners, in the paper's
@@ -523,7 +523,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
    Repocket, drawn as the open ring, and the answer comes back. Wide: the ring to the right, an
    arrow out from the question and one back to the answer. Narrow: the ring below, between an
    arrow down and an arrow up. */
-.sketch-answer{display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,16cqw,112px) clamp(84px,28cqw,170px);grid-template-rows:auto auto auto auto;column-gap:clamp(6px,2cqw,16px);row-gap:clamp(8px,2.2cqw,14px);align-items:center}
+.sketch-answer{display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,16cqw,128px) clamp(84px,30cqw,210px);grid-template-rows:auto auto auto auto;column-gap:clamp(6px,2cqw,16px);row-gap:clamp(8px,2.2cqw,14px);align-items:center}
 .sketch-frame{grid-row:1/5;grid-column:1;align-self:stretch;margin:calc(-1 * clamp(16px,4.4cqw,26px));background:var(--sketch-box-dashed) no-repeat 0 0/100% 100%}
 .sketch-answer>.sketch-label{grid-row:1;grid-column:1}
 .sketch-ask{grid-row:2;grid-column:1}
@@ -556,13 +556,13 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 /* "I want recipes you can start from": the recipe card, another behind it, and people passing
    cards on from one to the next. */
 .sketch-recipes{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,5cqw,30px);padding:clamp(6px,2cqw,12px) 0}
-.sketch-cards{position:relative;display:block;width:min(92%,440px)}
+.sketch-cards{position:relative;display:block;width:min(92%,500px)}
 .sketch-card{position:relative;display:flex;flex-direction:column;gap:clamp(6px,1.8cqw,10px);padding:clamp(16px,4.6cqw,26px);background-color:var(--paper);transform:rotate(-2deg)}
 .sketch-card-back{position:absolute;inset:0;--sketch-box:var(--sketch-box-dashed);transform:rotate(4deg) translate(10px,6px)}
 .sketch-card-title{align-self:flex-start;font-size:1.2em;font-weight:700;background:linear-gradient(transparent 45%,color-mix(in srgb,var(--marigold) 70%,transparent) 45%,color-mix(in srgb,var(--marigold) 70%,transparent) 88%,transparent 88%)}
-.sketch-step{position:relative;padding-left:1.4em;color:var(--sketch-ink)}
+.sketch-step{position:relative;padding-left:1.4em;color:var(--sketch-ink);text-wrap:balance}
 .sketch-step::before{content:"";position:absolute;left:0;top:.28em;width:.8em;height:.8em;border:1.8px solid var(--sketch-ink2);border-radius:45% 55% 50% 40%}
-.sketch-people{width:min(100%,460px);height:auto}
+.sketch-people{width:min(100%,520px);height:auto}
 .sketch-people .pass,.sketch-people .pass-head{stroke:var(--sketch-accent)}
 .sketch-people .pass{stroke-dasharray:6 7}
 .sketch-people .mini-card{stroke-width:2;fill:var(--paper)}
