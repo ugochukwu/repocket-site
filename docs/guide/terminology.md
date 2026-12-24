@@ -151,8 +151,8 @@ app or master's copy has it.
   Home, this doc says Overview).
 - **Payment** (German "Zahlung", a draft in the app's `TRANSLATION.md`): the app's word for what
   waits in To sort, such as an Apple Pay payment. Copy says payment for what a Shortcuts
-  automation logs, and expense for what the person logs with Siri or leaves to sort on import; a
-  tap on a category makes either an expense in that category, or a cover.
+  automation logs, and expense for what the person leaves to sort on import; a tap on a category
+  makes either an expense in that category, or a cover.
 - **Shortcuts automation** (German "eine eigene Automation in der App „Kurzbefehle“"): a
   personal automation the person sets up in Apple's Shortcuts app (German „Kurzbefehle“). With
   Apple's Transaction trigger (German "Transaktion") and Repocket's "Log a Spend" action, it logs
@@ -167,7 +167,9 @@ app or master's copy has it.
   English on both twins: "Log a Spend", "Log a Spend from a Category", "Log", "Hide amounts" and
   "Show amounts". The Siri phrase is "Log a spend in Repocket"; Siri asks for the amount and the
   category that paid, and the expense waits in To sort. Copy never says it goes straight into a
-  category. The app's German Siri phrase is an unreviewed draft: never quote it.
+  category. The app's German Siri phrase is an unreviewed draft: never quote it. The main page
+  leaves Siri out (bead repocket-site-tlt.26): the build ships English phrases only, nobody has
+  checked that Siri set to German understands them, and a line goes on both twins or on neither.
 - **Action button** (German "Aktionstaste", Apple's German): runs Repocket's Log control, which
   opens the Log sheet. **Control Centre** is German "Kontrollzentrum", Apple's German.
 - **Statement import**: Settings › Import a statement reads a Revolut CSV statement (German

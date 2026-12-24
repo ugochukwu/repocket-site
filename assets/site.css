@@ -256,9 +256,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .next-tile .cat-note{color:var(--ink2);opacity:1;font-weight:500}
 @media (max-width:700px){.field{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
-/* One card per idea: To sort, what's left, Insights, the widget, a cover, the bank login and the
-   price. */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:clamp(14px,3.9vw,56px)}
+/* One card per idea: what's left, Insights, the widget, To sort across a whole row under the first
+   row, a cover, the bank login and the price. */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:14px;padding-top:clamp(14px,3.9vw,56px)}
 .idea{display:flex;flex-direction:column;gap:12px}
 .idea h3{margin-top:6px;font-size:clamp(1.3125rem,1.2rem + .4vw,1.5rem);letter-spacing:-.02em;line-height:1.15}
 .idea p{font-size:1rem;line-height:1.5;color:var(--ink2)}
@@ -298,9 +298,12 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .art-cover svg{width:26px}
   .art-cover .fig{font-size:1.0625rem}
 }
-/* The To sort card comes first and spans the whole row, so the cards stay even at three, two and
-   one columns (bead repocket-site-tlt.26). Its drawing is To sort with two payments waiting, the
-   first one open, and the category a tap sorts it into; from 861px it sits beside the copy. */
+/* The To sort card spans the whole row under the first row of cards (bead repocket-site-tlt.26).
+   It is the third card in the page, and .cards packs dense, so at three columns the widget card
+   fills the first row ahead of it and at two it follows the first two cards: the cards stay even
+   at three, two and one columns. Its drawing is To sort with two payments waiting, the first one
+   open, and the category a tap sorts it into; from 861px it sits beside the copy. A row's card and
+   date wrap rather than cut, and the date stays whole. */
 .idea-wide{grid-column:1/-1}
 .idea-copy{display:flex;flex-direction:column;gap:12px}
 .idea .art-tosort{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:10px;padding:12px;border-radius:22px;background:var(--ground)}
@@ -309,8 +312,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .tosort-head em{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;background:var(--raised);font-size:.75rem;font-weight:700;font-style:normal;line-height:1}
 .tosort-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;box-shadow:inset 0 1px 0 var(--hair)}
 .tosort-row.open{margin:0 -8px;padding:9px 8px;border-radius:10px;background:var(--raised);box-shadow:none}
-.tosort-row .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 .875rem/1.2 var(--text)}
-.tosort-row .name small{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;font-size:.75rem;font-weight:500;color:var(--ink2)}
+.tosort-row .name{min-width:0;overflow-wrap:break-word;font:600 .875rem/1.2 var(--text)}
+.tosort-row .name small{display:block;margin-top:3px;font-size:.75rem;font-weight:500;line-height:1.3;color:var(--ink2)}
+.tosort-row .name small span{white-space:nowrap}
 .tosort-row b.fig{font-size:.875rem;font-weight:700;line-height:1}
 .tosort-pick{display:flex;flex-wrap:wrap;gap:8px;padding:2px}
 .tosort-pick .cat-pill{padding:7px 12px;font-size:.8125rem}
