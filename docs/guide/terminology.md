@@ -302,6 +302,9 @@ under the exception to "Describe only what Repocket is and does" below that he g
 - **Look-ahead**: the main page's part in Michel's voice on where he wants to take Repocket, under
   the exception to "Describe only what Repocket is and does" above; what he wants is drawn as a
   **sketch**, line art on paper, never as the app draws what is built (`.look-ahead`, `.sketch-*`).
+  The **look-ahead note** is the pill in the main page's hero, before the What's new note and in
+  its style, that reads "Where I want to take Repocket" and links the look-ahead
+  (`.look-ahead-note`, `#look-ahead`).
 - **Store close**: the card at the end of every page on the page template, the main page, posts
   and guides included (`.store-close`): the app icon, "Repocket 1.3 is on the App Store, for
   iPhone and iPad." with "Free with 10 categories. Repocket Unlocked is one purchase." (German
