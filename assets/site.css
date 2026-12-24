@@ -470,6 +470,125 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media (max-width:700px){.new-head{grid-template-columns:minmax(0,1fr)}.new-ring{display:none}}
 @media (max-width:680px){.new-list{grid-template-columns:minmax(0,1fr);gap:10px}}
 
+/* The look-ahead: Michel, in his own voice, on where he wants to take Repocket, straight under the
+   main page's hero (bead repocket-site-tlt.29, version B). What Repocket does today is drawn as
+   the app draws it, on a tile (To sort, from the To sort card's drawing). What Michel wants is
+   sketched in line art on a sheet of paper: the paper tokens, which stay light in dark mode, a
+   dot grid, hand-drawn outlines and a slanted casual hand, so the two read apart with the words
+   covered. Every class here is the look-ahead's own. */
+.look-ahead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,3vw,40px) clamp(28px,4vw,64px);align-items:end;padding-top:clamp(40px,5.6vw,80px);padding-bottom:clamp(28px,4.4vw,64px)}
+.look-ahead-head{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px)}
+.look-ahead-from{font:600 clamp(.9375rem,.88rem + .2vw,1.0625rem)/1.3 var(--text);color:var(--ink2)}
+.look-ahead h2{font-size:clamp(2.25rem,1.2rem + 4vw,4.5rem);letter-spacing:-.035em;line-height:.98}
+.look-ahead-opening{max-width:30em;font-size:clamp(1.125rem,1rem + .5vw,1.4375rem);line-height:1.5;color:var(--ink)}
+
+/* What is built: a tile with To sort, one payment waiting and the category a tap sorts it into. */
+.look-ahead-built{display:flex;flex-direction:column;gap:12px}
+.look-ahead-built h3{margin-top:6px;font-size:clamp(1.3125rem,1.2rem + .4vw,1.5rem)}
+.look-ahead-built p{font-size:1rem;line-height:1.5;color:var(--ink2)}
+.look-ahead-built p a{color:var(--coral);font-weight:600;text-decoration:none;white-space:nowrap}
+.look-ahead-built p a:hover{text-decoration:underline}
+.look-ahead-built-art{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:22px;background:var(--ground)}
+
+/* What Michel wants: the sheet of paper, the two sketches on it side by side, each over its words. */
+.look-ahead-paper{
+  --sketch-ink:var(--paper-ink); --sketch-ink2:var(--paper-ink2); --sketch-accent:var(--paper-accent); --sketch-rule:var(--paper-rule);
+  position:relative;grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.4vw,72px);
+  padding:clamp(30px,4.2vw,64px) clamp(22px,4.2vw,64px) clamp(30px,3.6vw,56px);border-radius:6px;color:var(--sketch-ink);
+  background-color:var(--paper);background-image:radial-gradient(circle,var(--sketch-rule) 1.1px,transparent 1.5px);background-size:24px 24px;background-position:12px 12px;
+  box-shadow:0 1px 2px rgba(10,40,83,.08),0 24px 48px -24px rgba(10,40,83,.35)
+}
+/* Two strips of tape hold the sheet down. */
+.look-ahead-paper::before,.look-ahead-paper::after{content:"";position:absolute;top:-12px;width:clamp(76px,9vw,120px);height:26px;background:color-mix(in srgb,var(--marigold) 55%,transparent);pointer-events:none}
+.look-ahead-paper::before{left:clamp(24px,6vw,96px);transform:rotate(-4deg)}
+.look-ahead-paper::after{right:clamp(24px,6vw,96px);transform:rotate(3deg)}
+.look-ahead-sketch{display:flex;flex-direction:column;gap:12px;min-width:0}
+.look-ahead-sketch h3{margin-top:clamp(10px,1.4vw,20px);font-size:clamp(1.375rem,1.2rem + .6vw,1.75rem);color:var(--sketch-ink)}
+.look-ahead-sketch p{font-size:clamp(1rem,.96rem + .15vw,1.0625rem);line-height:1.55;color:var(--sketch-ink2)}
+
+/* A sketch: line art only, never a fill in a paint, and words in a slanted casual hand. The
+   hand-drawn outlines are uneven corner radii; the lines are drawn in SVG with round ends. Each
+   sketch is a container, so its drawing rearranges to the room it has, not to the viewport. */
+.sketch{container-type:inline-size;align-self:center;width:100%;font:500 clamp(1rem,.9rem + .45vw,1.375rem)/1.25 var(--figures);font-variation-settings:"CASL" 1,"MONO" 0,"CRSV" 1,"slnt" -9;letter-spacing:0;color:var(--sketch-ink)}
+.sketch svg{display:block;overflow:visible;fill:none;stroke:var(--sketch-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sketch-label{font-size:.8em;color:var(--sketch-ink2)}
+/* The outlines are drawn, not bordered: four strokes that cross at the corners, in the paper's
+   ink (#0A2853, ink2 #4D6686), which stays the same in light and dark. */
+.sketch-block,.sketch-card{background:var(--sketch-box) no-repeat 0 0/100% 100%}
+.sketch{--sketch-box:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2.4 3.2C30 2 68 3.6 97.8 2.2M97.2 1.6C98.2 34 96.8 66 97.6 97.4M98.2 96.8C68 98 32 96.4 2.2 97.6M3 98.2C2 64 3.6 32 2.6 1.8' fill='none' stroke='%230A2853' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");--sketch-box-dashed:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2.4 3.2C30 2 68 3.6 97.8 2.2M97.2 1.6C98.2 34 96.8 66 97.6 97.4M98.2 96.8C68 98 32 96.4 2.2 97.6M3 98.2C2 64 3.6 32 2.6 1.8' fill='none' stroke='%234D6686' stroke-width='2' stroke-linecap='round' stroke-dasharray='7 6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+
+.sketch-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* "I want Repocket to answer back": a shortcut you made (the dashed frame and its steps) asks
+   Repocket, drawn as the open ring, and the answer comes back. Wide: the ring to the right, an
+   arrow out from the question and one back to the answer. Narrow: the ring below, between an
+   arrow down and an arrow up. */
+.sketch-answer{display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,16cqw,112px) clamp(84px,28cqw,170px);grid-template-rows:auto auto auto auto;column-gap:clamp(6px,2cqw,16px);row-gap:clamp(8px,2.2cqw,14px);align-items:center}
+.sketch-frame{grid-row:1/5;grid-column:1;align-self:stretch;margin:calc(-1 * clamp(16px,4.4cqw,26px));background:var(--sketch-box-dashed) no-repeat 0 0/100% 100%}
+.sketch-answer>.sketch-label{grid-row:1;grid-column:1}
+.sketch-ask{grid-row:2;grid-column:1}
+.sketch-reply{grid-row:3;grid-column:1}
+.sketch-more{grid-row:4;grid-column:1;--sketch-box:var(--sketch-box-dashed);color:var(--sketch-ink2)}
+.sketch-block{padding:clamp(9px,2.4cqw,13px) clamp(14px,3.6cqw,20px);text-wrap:balance}
+.sketch-reply b{font-weight:700;color:var(--sketch-accent)}
+.sketch-reply span{white-space:nowrap}
+.sketch .sketch-arrow{width:100%;height:auto;stroke:var(--sketch-accent)}
+.sketch-arrow-out{grid-row:2;grid-column:2;align-self:end}
+.sketch-arrow-in{grid-row:3;grid-column:2;align-self:start}
+.sketch svg.sketch-arrow-down,.sketch svg.sketch-arrow-up{display:none}
+.sketch-repocket{grid-row:2/4;grid-column:3;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sketch-ring{width:100%;height:auto}
+.sketch-ring .arc{stroke:var(--sketch-accent);stroke-width:7}
+.sketch-ring .coin{stroke-width:2.6}
+.sketch-ring .ahead{stroke-width:4}
+.sketch-answer{padding:clamp(16px,4.4cqw,26px)}
+@container (max-width:419px){
+  .sketch-answer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto auto auto auto;row-gap:10px}
+  .sketch-answer>.sketch-label,.sketch-ask,.sketch-reply,.sketch-more{grid-column:1/-1}
+  .sketch-frame{grid-column:1/-1}
+  .sketch svg.sketch-arrow-out,.sketch svg.sketch-arrow-in{display:none}
+  .sketch svg.sketch-arrow-down,.sketch svg.sketch-arrow-up{display:block;grid-row:5;width:34px;margin-top:18px}
+  .sketch-arrow-down{grid-column:1;justify-self:end;align-self:start}
+  .sketch-arrow-up{grid-column:3;justify-self:start;align-self:start}
+  .sketch-repocket{grid-row:5;grid-column:2;width:112px;margin-top:22px}
+}
+
+/* "I want recipes you can start from": the recipe card, another behind it, and people passing
+   cards on from one to the next. */
+.sketch-recipes{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,5cqw,30px);padding:clamp(6px,2cqw,12px) 0}
+.sketch-cards{position:relative;display:block;width:min(92%,440px)}
+.sketch-card{position:relative;display:flex;flex-direction:column;gap:clamp(6px,1.8cqw,10px);padding:clamp(16px,4.6cqw,26px);background-color:var(--paper);transform:rotate(-2deg)}
+.sketch-card-back{position:absolute;inset:0;--sketch-box:var(--sketch-box-dashed);transform:rotate(4deg) translate(10px,6px)}
+.sketch-card-title{align-self:flex-start;font-size:1.2em;font-weight:700;background:linear-gradient(transparent 45%,color-mix(in srgb,var(--marigold) 70%,transparent) 45%,color-mix(in srgb,var(--marigold) 70%,transparent) 88%,transparent 88%)}
+.sketch-step{position:relative;padding-left:1.4em;color:var(--sketch-ink)}
+.sketch-step::before{content:"";position:absolute;left:0;top:.28em;width:.8em;height:.8em;border:1.8px solid var(--sketch-ink2);border-radius:45% 55% 50% 40%}
+.sketch-people{width:min(100%,460px);height:auto}
+.sketch-people .pass,.sketch-people .pass-head{stroke:var(--sketch-accent)}
+.sketch-people .pass{stroke-dasharray:6 7}
+.sketch-people .mini-card{stroke-width:2;fill:var(--paper)}
+
+/* The close: the invitation to write, signed with Michel's photo, and the longer version. */
+.look-ahead-close{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding-top:clamp(4px,1vw,12px)}
+.look-ahead-close .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.look-ahead-sign{flex:1 1 22rem;display:flex;flex-direction:column;gap:4px}
+.look-ahead-sign p{font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.5;color:var(--ink)}
+.look-ahead-sign a{color:var(--coral);font-weight:600;text-decoration:none}
+.look-ahead-sign a:hover{text-decoration:underline}
+.look-ahead-sign .by{font-size:1rem;font-weight:600;color:var(--ink2)}
+.look-ahead-more{flex:none;padding:12px 20px;border:1.5px solid var(--ink3);border-radius:999px;font:600 1rem/1 var(--text);color:var(--ink);text-decoration:none}
+.look-ahead-more:hover{border-color:var(--coral);color:var(--coral)}
+
+/* Side by side, each sketch, its heading and its words share three rows, so the two line up. */
+@media not all and (max-width:860px){
+  .look-ahead-paper{grid-template-rows:auto auto auto;row-gap:0}
+  .look-ahead-sketch{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:12px}
+}
+@media (max-width:860px){
+  .look-ahead{grid-template-columns:minmax(0,1fr)}
+  .look-ahead-paper{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.look-ahead-paper{padding-left:16px;padding-right:16px}}
+
 /* How to: the hub (how-to/index.html) and the guides (how-to/<guide>.html), English and German.
    Direction C's guide artboard (docs/design/site-1-3/board/Guide.dc.html): the step dots on the
    stage, one tile per step with its screen drawn below the words, and the hub's guide card. */

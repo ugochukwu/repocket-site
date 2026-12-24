@@ -197,10 +197,10 @@ them only when quoting the app repo, never in site copy:
 ## Proposed words: where Repocket is heading
 
 Proposed, pending Michel (bead repocket-site-tlt.27, a draft). These name Michel's intention for
-Repocket, which no shipped page describes. Copy uses them only in a post signed by Michel, as his
-intention ("I want to offer"), never as something that exists, and only once he grants the
-exception to "Describe only what Repocket is and does" below. The German words are written fresh
-for the draft, not taken from the app.
+Repocket, which no shipped page describes. Copy uses them only in a post signed by Michel and in
+the main page's look-ahead, as his intention ("I want to offer"), never as something that exists,
+under the exception to "Describe only what Repocket is and does" below that he granted on
+2026-12-24. The German words are written fresh for the draft, not taken from the app.
 
 - **Recipe** (German "Rezept", plural "Rezepte"): a short, ready-made way to use Repocket for one
   job, such as "Sunday, what's left" (German „Sonntag, was übrig ist“), a weekly look at what's
@@ -299,6 +299,9 @@ for the draft, not taken from the app.
   reads "What's new" (German "Neu in 1.3"). Classes `.newnote`, `.newlink` and `.new-*`. They
   replaced the coming-soon note and the Coming soon section when 1.3 shipped (Michel,
   2026-12-23).
+- **Look-ahead**: the main page's part in Michel's voice on where he wants to take Repocket, under
+  the exception to "Describe only what Repocket is and does" above; what he wants is drawn as a
+  **sketch**, line art on paper, never as the app draws what is built (`.look-ahead`, `.sketch-*`).
 - **Store close**: the card at the end of every page on the page template, the main page, posts
   and guides included (`.store-close`): the app icon, "Repocket 1.3 is on the App Store, for
   iPhone and iPad." with "Free with 10 categories. Repocket Unlocked is one purchase." (German
