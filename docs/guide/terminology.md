@@ -167,14 +167,18 @@ app or master's copy has it.
   English on both twins: "Log a Spend", "Log a Spend from a Category", "Log", "Hide amounts" and
   "Show amounts". The Siri phrase is "Log a spend in Repocket"; Siri asks for the amount and the
   category that paid, and the expense waits in To sort. Copy never says it goes straight into a
-  category. The app's German Siri phrase is an unreviewed draft: never quote it. The main page
-  leaves Siri out (bead repocket-site-tlt.26): the build ships English phrases only, nobody has
-  checked that Siri set to German understands them, and a line goes on both twins or on neither.
+  category. The app's German Siri phrase is an unreviewed draft: never quote it. The build ships
+  English phrases only, and nobody has checked that Siri set to German understands them, so
+  English pages may name logging with Siri and their German twins leave it out (the Siri
+  exception under "Describe only what Repocket is and does", owner, 2026-12-24).
 - **Action button** (German "Aktionstaste", Apple's German): runs Repocket's Log control, which
   opens the Log sheet. **Control Centre** is German "Kontrollzentrum", Apple's German.
 - **Statement import**: Settings › Import a statement reads a Revolut CSV statement (German
-  "CSV-Kontoauszug von Revolut"), the only bank file the app reads. Copy names Revolut's file and
-  no other bank's.
+  "CSV-Kontoauszug von Revolut"), the only bank file the app reads. Copy says "a bank statement"
+  (German "ein Kontoauszug") and names Revolut's statement only in the main page's Questions
+  answer on bank statements (`#statements`) and the support page's statement answer, which also
+  say other banks are being worked on (the statements exception under "Describe only what
+  Repocket is and does", owner, 2026-12-24). Copy names no other bank's file.
 
 The app's code and docs keep their own domain terms (pocket, entry, borrow, return, debt). Use
 them only when quoting the app repo, never in site copy:
@@ -210,7 +214,8 @@ for the draft, not taken from the app.
 
 - Every page ships in English and German at its own URL: English at `/<page>`, German at
   `/de/<page>`, with hreflang on both (since 2026-12-18, see the
-  [decisions log](../design/decisions.md)). Never add a string to one twin only; a German twin
+  [decisions log](../design/decisions.md)). Never add a string to one twin only (one exception:
+  logging with Siri, under "Describe only what Repocket is and does" below); a German twin
   missing a line its English page has is a bounce. Every page on the page template has moved:
   the main page, privacy, support, impressum, the How to pages, the press kit and the blog.
 - German amounts use a comma (`14,99 €`), never a dot. German dates follow the design file's
@@ -234,7 +239,24 @@ for the draft, not taken from the app.
       H1, kicker, body, index card and Keep reading card describe what is there (owner,
       2026-12-18 and 2026-12-19);
     - the Set aside card in the main page's What's new section closes on "Never be caught by
-      surprise again." (owner, 2026-12-19), and its German twin.
+      surprise again." (owner, 2026-12-19), and its German twin;
+    - the main page and the post on where Repocket is heading may also paint the future (owner,
+      2026-12-24: "The website may make an exception to the rule of only stating what it does.
+      Painting a picture of the future is part of what this landing page should do."). The
+      working rule for it, which is not the owner's wording: the future is written as what Michel
+      wants to build, in his voice ("I want"), never with dates, releases or "coming soon"; it is
+      easy to tell apart from what the app does today, and a drawing of something not built looks
+      like a sketch of an idea, not a screenshot; it stays away from the price card and every
+      purchase line;
+    - the main page's Questions answer on bank statements (`#statements`) and the support page's
+      statement answer, and their German twins, may say "currently" and "being worked on" (owner,
+      2026-12-24: "Don't specifically mention Revolut statements everywhere. Rather say a bank
+      statement and then find a spot to say we currently only support Revolut statements, other
+      bank statements are being worked on.");
+    - English pages may name logging with Siri ("Log a spend in Repocket"), and their German twins
+      leave it out until the German phrase is tested (owner, 2026-12-24: "For Siri make an
+      exception. Keep it in the copy of the language we've tested and leave it out of the one we
+      haven't."). This is also the one exception to "Never add a string to one twin only" above.
 
   Never "no subscription" or "ohne Abo" anywhere new: sharing will be a subscription, so copy
   says Repocket Unlocked is one purchase.

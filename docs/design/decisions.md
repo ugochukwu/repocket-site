@@ -1,7 +1,7 @@
 ---
 title: Design decisions
 summary: The site's design decisions log, one entry per ruling, appended as each decision is made.
-updated: 2026-12-23
+updated: 2026-12-24
 status: living
 related: [docs/design/site-1-3/board/README.md, docs/guide/terminology.md]
 ---
@@ -321,3 +321,25 @@ still open.
 - **Follow-up:** after 1 February 2027 the launch lines come off the main page, the press kit
   and the fact sheet (and the ZIP is rebuilt), and the price reads €14.99 once.
 - **Canvas:** none; bead repocket-site-tlt.20.
+
+## Copy: the main page may paint the future, one place names Revolut, Siri on English pages (2026-12-24)
+
+- **Chosen:** three exceptions to "Describe only what Repocket is and does", written into
+  [Terminology](../guide/terminology.md). The main page and the post on where Repocket is heading
+  may paint the future, as what Michel wants to build. Copy says "a bank statement" (German "ein
+  Kontoauszug"), and Revolut is named only in the main page's Questions answer on bank statements
+  (`#statements`, which the To sort card links) and the support page's statement answer, which
+  may say "currently" and "being worked on". English pages may name logging with Siri ("Log a
+  spend in Repocket"); their German twins leave it out until the German phrase is tested.
+- **Why:** Michel, 2026-12-24, relayed from the app repo's session: "The website may make an
+  exception to the rule of only stating what it does. Painting a picture of the future is part of
+  what this landing page should do." "Don't specifically mention Revolut statements everywhere.
+  Rather say a bank statement and then find a spot to say we currently only support Revolut
+  statements, other bank statements are being worked on." "For Siri make an exception. Keep it in
+  the copy of the language we've tested and leave it out of the one we haven't."
+- **Rejected:** a main page that describes only what 1.3 does (bead repocket-site-tlt.26's first
+  screen); naming Revolut's statement wherever import comes up; Siri on both twins or on neither
+  (bead repocket-site-tlt.26).
+- **Values:** the To sort drawing's sample card reads "Debit Mastercard". The German Questions
+  answer and the sentence "Weitere Banken sind in Arbeit." are written fresh, pending Michel.
+- **Canvas:** none; bead repocket-site-tlt.29.
