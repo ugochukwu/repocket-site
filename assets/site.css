@@ -200,7 +200,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
    "Den Monat planen." on one line in the copy column. */
 .stage-hero h1:lang(de){font-size:clamp(2.5rem,6.1vw - 9px,5rem)}
 /* The ring and the readout inside it. The readout scales with the ring (container units), so it
-   stays inside the arc from the English phone hero's 240px ring to the desktop's 560px. */
+   stays inside the arc from the English phone hero's 218px ring to the desktop's 560px. */
 .hero-ring{grid-area:ring;position:relative;width:100%;aspect-ratio:844/804;container-type:inline-size}
 .hero-ring>img{position:absolute;inset:0;width:100%;height:100%}
 .ring-readout{position:absolute;left:52.4%;top:48%;transform:translate(-50%,-50%);width:48%;display:flex;flex-direction:column;align-items:center;gap:calc(.6cqw + 1px);text-align:center}
@@ -236,18 +236,21 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .hero-actions{justify-self:center;justify-content:center;margin-top:20px}
 }
 /* The English hero on an iPhone (bead repocket-site-tlt.29, set 4): Safari's floating address
-   bar covers the foot of the first screen, about 16px below the small viewport (100svh), so on a
-   phone in portrait the App Store badge and the look-ahead note under it are lifted clear of it.
+   bar covers the foot of the first screen from 16px below the small viewport (100svh), so on a
+   phone in portrait the App Store badge and the look-ahead note under it end above 100svh.
    The gaps between the copy, the ring, the badge and the note are tighter, and the ring takes the
-   height the first screen leaves it after the header, the copy, the badge and the note (240px
-   wide where 100svh is 699px, as in Safari on a 390 by 844 iPhone), never under 240px and never
-   over the size above. A browser without svh keeps the ring above. The German hero, without the
-   class, and every other width keep the layout above. */
+   height the first screen leaves it: the header, the copy, the gaps, the badge and the note take
+   about 481px on a 390 to 393px wide phone, and 488px leaves the note about 7px above 100svh.
+   In Safari, 100svh is 695px on a 393 by 852 iPhone and 699px on a 390 by 844 one, so the ring is
+   218px and 222px wide and the note ends about 7px above 100svh, over 22px clear of the bar. The
+   ring is never under 218px, where its readout still fits inside the arc, and never over the size
+   above. A browser without svh keeps the ring above. The German hero, without the class, and
+   every other width keep the layout above. */
 @media (max-width:560px) and (orientation:portrait){
   .stage-hero.badge-on-first-screen{padding-top:8px}
   .badge-on-first-screen .hero-copy{gap:8px}
   .badge-on-first-screen h1 .hero-kicker{margin-bottom:8px}
-  .badge-on-first-screen .hero-ring{margin-top:6px;width:min(clamp(280px,77vw,440px),max(240px,(100svh - 470px) * 1.05))}
+  .badge-on-first-screen .hero-ring{margin-top:6px;width:min(clamp(280px,77vw,440px),max(218px,(100svh - 488px) * 1.05))}
   .badge-on-first-screen .hero-actions{margin-top:6px;row-gap:8px}
 }
 
