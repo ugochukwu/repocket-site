@@ -341,7 +341,27 @@ still open.
   screen); naming Revolut's statement wherever import comes up; Siri on both twins or on neither
   (bead repocket-site-tlt.26).
 - **Values:** the To sort drawing's sample card reads "Debit Mastercard". The German Questions
-  answer and the sentence "Weitere Banken sind in Arbeit." are written fresh, pending Michel.
+  answer and the sentence "Weitere Banken sind in Arbeit." are written fresh, pending Michel, and
+  come with bead repocket-site-tlt.30.
+- **Canvas:** none; bead repocket-site-tlt.29.
+
+## Blog: Keep reading links the three posts that follow (2026-12-24)
+
+- **Chosen:** each post's Keep reading links the three posts that follow it in publish order,
+  wrapping round to the first post after the newest, in that order, so every post is linked from
+  exactly three others. Each card is the linked post's H1 on that post's paint, one paint per
+  post. A new post takes the next place in the order, and the three posts before it change their
+  Keep reading to match.
+- **Why:** Michel's rule (owner, 2026-12-24), written into the stack adapter first by bead
+  repocket-site-tlt.23.
+- **Rejected:** Keep reading linking every other post, newest first, as it did with four posts.
+- **Values:** publish order and paints: `simple-expense-tracker-iphone.html` sky,
+  `easy-budget-planner-app.html` olive, `track-expenses-without-bank.html` lagoon,
+  `budget-multiple-bank-accounts.html` plum, `where-repocket-is-heading.html` berry. The first
+  links the second, third and fourth; the second the third, fourth and fifth; the third the
+  fourth, fifth and first; the fourth the fifth, first and second; the fifth the first, second and
+  third. This holds for the English posts; the German posts keep linking each other as before
+  until the German post exists (bead repocket-site-tlt.30).
 - **Canvas:** none; bead repocket-site-tlt.29.
 
 ## Languages: a page may change in one language alone (2026-12-26)
@@ -359,3 +379,23 @@ still open.
   twin switches to the other language's index for that part of the site
   (`blog/where-repocket-is-heading.html` switches to `/de/blog/`).
 - **Canvas:** none.
+
+## Main page: set 4 (2026-12-26)
+
+- **Chosen:** set 4 for the English main page: logging and Your expenses first (To sort, the
+  wider card, and the widget; then export and the bank login), the maker tile and the look-ahead
+  before the plan, then the plan, Questions in one column and the price; in the hero, the App
+  Store badge and the look-ahead note under it clear Safari's bar on an iPhone. The German main
+  page follows in bead repocket-site-tlt.30.
+- **Why:** Michel, 2026-12-24: "What's the middle ground between set 1 and 3 that brings the
+  vision a bit earlier?"; 2026-12-26, relayed from the app repo's session: "Deploy".
+- **Rejected:** sets 1, 2 and 3 (bead repocket-site-tlt.29's other sets on the landing page
+  canvas); set 2b, paused before any edit.
+- **Values:** the hero rule, on a phone in portrait up to 560px (`.badge-on-first-screen`): the
+  ring is `min(clamp(280px,77vw,440px), max(218px,(100svh - 488px) * 1.05))` wide; the hero's top
+  padding, the copy's gap, the gap under the kicker and the gap between the badge and the note are
+  8px, and the gaps above the ring and above the badge 6px. Safari's bar starts 16pt below 100svh (iOS 27.3: 100svh is 695 on a 393 by 852
+  iPhone 14 Pro and 699 on a 390 by 844 iPhone 17e). In Chrome at 393x695 the ring is 218px and
+  the look-ahead note ends at 688.5 (it was 709.5 with a 240px floor and 470px); at 390x699, 222px
+  and 691.4 (was 709.4). Both end above 100svh, over 22pt clear of the bar.
+- **Canvas:** the landing page canvas, set 4's page; bead repocket-site-tlt.29.

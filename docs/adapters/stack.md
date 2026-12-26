@@ -29,8 +29,8 @@ guides' old URLs:
   `impressum.html`, the press kit `press.html`, the How to hub `how-to/index.html` and its guide
   `how-to/set-up-budget-categories.html`, the blog `blog/index.html` and its posts
   `blog/simple-expense-tracker-iphone.html`, `blog/easy-budget-planner-app.html`,
-  `blog/track-expenses-without-bank.html` and `blog/budget-multiple-bank-accounts.html`, and their
-  German twins `de/index.html` (served at
+  `blog/track-expenses-without-bank.html`, `blog/budget-multiple-bank-accounts.html` and
+  `blog/where-repocket-is-heading.html`, and the German twins that exist, `de/index.html` (served at
   `/de/`), `de/privacy.html`, `de/support.html`, `de/impressum.html`, `de/press.html`,
   `de/how-to/index.html`, `de/how-to/set-up-budget-categories.html`, `de/blog/index.html`,
   `de/blog/haushaltsbuch-app-iphone.html`, `de/blog/einfache-budget-app.html`,
@@ -58,20 +58,28 @@ guides' old URLs:
   `@font-face` rules for `assets/fonts`, the type scale, the stage with its curved edge, the
   header, the nav, prose, tiles, category tiles, the category glyph, the What's new note, the App Store
   badge, the store close, and the footer. Its last part is the main page's own: the hero with the open ring
-  (`assets/ring-open.svg`) framing the month's total and the category split, the field of category
-  tiles, one card per idea (what's left, Insights, the widget, To sort across a whole row under the
-  first row, a cover, the bank login, the price),
-  the questions and the What's new section, whose five cards each open on a drawing (the plan
-  ring, Insights, a tag, the iPad split view, a bill with Set aside) in the dark token values. After it come the How to
+  (`assets/ring-open.svg`) framing the month's total and the category split. The English page
+  (set 4, bead repocket-site-tlt.29) adds the look-ahead note under the App Store badge, both
+  ending above Safari's bar on a phone (`.badge-on-first-screen`), and runs in parts, in this
+  order: logging (To sort, the wider card, and the widget), your expenses as yours (export and the
+  bank login), the maker tile in a section of its own, the look-ahead (Michel's opening and two
+  sketches on paper), the plan (the field of category tiles, what's left, Insights and a cover),
+  the questions in one column and the price on its own row. The German page keeps the field of
+  category tiles, one card per idea (what's left, Insights, the widget, a cover, the bank login,
+  the price) and the questions beside the maker tile until its set 4 comes with bead
+  repocket-site-tlt.30. Both end with the What's new section, whose five cards each open on a
+  drawing (the plan ring, Insights, a tag, the iPad split view, a bill with Set aside) in the dark
+  token values. After it come the How to
   pages' own classes: the guide's step dots on the stage, one tile per step with its screen drawn
   in the tokens (the starter names, the amount and the category tapped, a budget, what's left),
   and the hub's guide card; then the press kit's own part: its stage with the tagline, the
   one-line description and the app icon, the facts, the downloads and the press contact. Last
   come the blog's classes: the post's stage title with the open ring, the post's body beside "In
   this post" and its guide card, the drawings on tiles (the amount and the category tapped, the
-  category list, what's left), the ways to log, and the index's post card; then a post's budgets
+  category list, what's left), the ways to log, and the index's post card, whose sketch for
+  "Where I’m taking Repocket" sits on a paper of its own (`.sketch-paper`); then a post's budgets
   drawing (each category's row with what's left or over and its bar in the category's paint) and
-  Keep reading, the cards linking the other posts. Changing it changes every page on the
+  Keep reading, the cards linking the three posts that follow. Changing it changes every page on the
   template, so render all of them.
 - `docs/templates/page.html`: the page template, a full page a new page starts as a copy of. Its
   comments say what to fill in and what stays. It is linted like every page, and it renders at
@@ -103,9 +111,17 @@ guides' old URLs:
   artboards (`docs/design/site-1-3/board/PostEN.dc.html` and `PostDE.dc.html`). A post carries
   `BlogPosting` JSON-LD and `og:type` `article`, draws its screens in HTML with the tokens, links
   the main page and its guide, and ends with the store close; under the post and its aside,
-  Keep reading (German "Weiterlesen") links the other posts, and each post is linked back from
-  them. The second post is `blog/easy-budget-planner-app.html`, "An easy budget planner: give
-  each category a budget", with its German twin on a German slug,
+  Keep reading (German "Weiterlesen") links the three posts that follow it in publish order,
+  the order this list numbers them, wrapping round to the first post after the newest, so every
+  post is linked from exactly three others (owner, 2026-12-24): the first links the second,
+  third and fourth, the fourth links the fifth, first and second, and the fifth links the first,
+  second and third, in that order. Each card is the linked post's H1 on that post's paint, one
+  paint per post (first sky, second olive, third lagoon, fourth plum, fifth berry), the same on
+  every post. A new post takes the next place in the order, and the three posts before it change
+  their Keep reading to match. This holds for the English posts; the German posts keep linking
+  each other as before until the German post exists, bead repocket-site-tlt.30. The second post
+  is `blog/easy-budget-planner-app.html`, "An easy budget planner: give each category a budget",
+  with its German twin on a German slug,
   `de/blog/einfache-budget-app.html` ("Einfache Budget-App: Gib jeder Kategorie ein Budget").
   The third is `blog/track-expenses-without-bank.html`, "Track every expense by hand, in a few
   seconds", its twin `de/blog/haushaltsbuch-app-ohne-bankverbindung.html` ("Jede Ausgabe von
@@ -117,6 +133,11 @@ guides' old URLs:
   ("Umschlagmethode digital: eine Kategorie für jedes Konto"): a category for each bank account
   a person budgets with; bank product names such as Monzo Pots or N26 Spaces name the bank's
   product, never a category (see [Terminology](../guide/terminology.md)).
+  The fifth is `blog/where-repocket-is-heading.html`, "Where I’m taking Repocket", Michel's post
+  on where he is taking Repocket, under the exception that lets it paint the future (see
+  [Terminology](../guide/terminology.md)). It is in English only until its German twin comes
+  with bead repocket-site-tlt.30, so it carries no `de` alternate and its language switch links
+  `/de/blog/`; the blog index's card for it draws the main page look-ahead's first sketch.
   Every page on the template links the blog from its nav (German "Blog"). The index lists only
   posts that exist, newest first.
 - `how-to/everyday.html` and `how-to/people.html`: the 1.0 guides' old URLs, kept so links to
@@ -171,7 +192,7 @@ guides' old URLs:
   `privacy.html`, `support.html`, `impressum.html`, the How to hub (as
   `https://getrepocket.com/how-to/`) and its guide, the German hub and guide under
   `de/how-to/`, the press kit `press.html` and `de/press.html`, and the blog (as
-  `https://getrepocket.com/blog/`) and its posts with their German twins under `de/blog/`;
+  `https://getrepocket.com/blog/`) and its posts with the German twins that exist under `de/blog/`;
   `robots.txt` points crawlers at it. The other German twins under `de/` are not in it yet: bead
   repocket-site-tlt.13 adds them with every page's language alternates. A page left out of the
   links is left out of it; a page

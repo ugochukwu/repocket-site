@@ -178,7 +178,9 @@ app or master's copy has it.
   (German "ein Kontoauszug") and names Revolut's statement only in the main page's Questions
   answer on bank statements (`#statements`) and the support page's statement answer, which also
   say other banks are being worked on (the statements exception under "Describe only what
-  Repocket is and does", owner, 2026-12-24). Copy names no other bank's file.
+  Repocket is and does", owner, 2026-12-24). The English pages say so today; the German main
+  page's answer and the German support page's sentence come with bead repocket-site-tlt.30. Copy
+  names no other bank's file.
 
 The app's code and docs keep their own domain terms (pocket, entry, borrow, return, debt). Use
 them only when quoting the app repo, never in site copy:
@@ -255,7 +257,8 @@ the app.
       like a sketch of an idea, not a screenshot; it stays away from the price card and every
       purchase line;
     - the main page's Questions answer on bank statements (`#statements`) and the support page's
-      statement answer, and their German twins, may say "currently" and "being worked on" (owner,
+      statement answer, and their German twins (which come with bead repocket-site-tlt.30), may
+      say "currently" and "being worked on" (owner,
       2026-12-24: "Don't specifically mention Revolut statements everywhere. Rather say a bank
       statement and then find a spot to say we currently only support Revolut statements, other
       bank statements are being worked on.");
@@ -292,8 +295,12 @@ the app.
   `blog/easy-budget-planner-app.html`, its twin `de/blog/einfache-budget-app.html`. The third
   is `blog/track-expenses-without-bank.html`, its twin
   `de/blog/haushaltsbuch-app-ohne-bankverbindung.html`. The fourth is
-  `blog/budget-multiple-bank-accounts.html`, its twin `de/blog/umschlagmethode-digital.html`. **Keep
-  reading** (German "Weiterlesen") is the section under a post that links the other posts.
+  `blog/budget-multiple-bank-accounts.html`, its twin `de/blog/umschlagmethode-digital.html`. The
+  fifth is `blog/where-repocket-is-heading.html`, whose twin comes with bead
+  repocket-site-tlt.30. **Keep reading** (German "Weiterlesen") is the section under a post that
+  links the three posts that follow it in publish order, wrapping round to the first post after
+  the newest (owner, 2026-12-24); the German posts keep linking each other as before until the
+  German post exists.
 - **Press kit** (German "Pressematerial", the name master's former `data-l="de"` copy gave it):
   `press.html`, its German twin `de/press.html`, and the files under `assets/press/`. Redone in
   Direction C (bead repocket-site-tlt.6), it is linked from the footer of every page on the page
