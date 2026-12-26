@@ -1,7 +1,7 @@
 ---
 title: Stack adapter
 summary: Every command an agent runs against Repocket-site's code — build, test, lint, the CI-mirror quality gate, running the site, and the UI render check.
-updated: 2026-12-24
+updated: 2026-12-26
 status: living
 ---
 
@@ -41,7 +41,11 @@ guides' old URLs:
   `<script type="application/ld+json">`. Each language has its own URL (English at `/<page>`,
   German at `/de/<page>`, `<html lang="de">`), so they carry no `data-l` spans and no language
   script: the nav's language switch links the twin, and each page has a self canonical and the
-  same hreflang trio (`en`, `de`, `x-default` on the English URL). The main page's canonicals are
+  same hreflang trio (`en`, `de`, `x-default` on the English URL). A page may exist in one
+  language alone (owner, 2026-12-26, see [Terminology](../guide/terminology.md)): its hreflang
+  then names only itself (`en` and `x-default` on an English page), and its language switch links
+  the other language's index for that part of the site, as the English post
+  `blog/where-repocket-is-heading.html` links `/de/blog/`. The main page's canonicals are
   `https://getrepocket.com/` and `https://getrepocket.com/de/`, and the hub's
   `https://getrepocket.com/how-to/` and `https://getrepocket.com/de/how-to/`.
 - **Self-contained:** `404.html` and `join/index.html`, each with its own inline `<style>` (and

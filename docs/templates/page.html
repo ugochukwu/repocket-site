@@ -10,7 +10,10 @@
     /blog/<post>.html, /de/blog/<post>.html.
   - English pages live at /<path>, their German twin at /de/<path>. The twin is a copy of the
     English page with lang="de", the German words, the hreflang pair unchanged, and the language
-    switch pointing back at the English page and reading "English".
+    switch pointing back at the English page and reading "English". A page may exist in one
+    language alone (docs/guide/terminology.md): it then leaves out the other language's hreflang,
+    and its language switch links the other language's index for that part of the site
+    (/de/blog/ for an English post).
   - Words follow docs/guide/terminology.md. German words come from the sources it names (the
     app's TRANSLATION.md or string catalog, or master's former data-l="de" copy), never written
     fresh.

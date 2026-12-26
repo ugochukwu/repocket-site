@@ -1,7 +1,7 @@
 ---
 title: Terminology
 summary: Repocket's binding domain language for code, docs, ADRs, bead titles, and PR text.
-updated: 2026-12-24
+updated: 2026-12-26
 status: living
 ---
 
@@ -214,12 +214,15 @@ the app.
 
 ## Voice constraints (binding on all site copy)
 
-- Every page ships in English and German at its own URL: English at `/<page>`, German at
-  `/de/<page>`, with hreflang on both (since 2026-12-18, see the
-  [decisions log](../design/decisions.md)). Never add a string to one twin only (one exception:
-  logging with Siri, under "Describe only what Repocket is and does" below); a German twin
-  missing a line its English page has is a bounce. Every page on the page template has moved:
-  the main page, privacy, support, impressum, the How to pages, the press kit and the blog.
+- English lives at `/<page>` and German at `/de/<page>` (since 2026-12-18, see the
+  [decisions log](../design/decisions.md)). A page may exist or change in one language alone
+  (owner, 2026-12-26: "Remove this rule about every page in English and German need to be
+  together. They don't."). hreflang and the language switch point only at a twin that exists;
+  where there is none, the switch goes to the other language's index for that part of the site
+  (the post `blog/where-repocket-is-heading.html` switches to `/de/blog/`). Both languages keep
+  to this word list and the voice, and neither says anything untrue about what the app does.
+  Every page on the page template has moved: the main page, privacy, support, impressum, the How
+  to pages, the press kit and the blog.
 - German amounts use a comma (`14,99 €`), never a dot. German dates follow the design file's
   format (e.g. `Sa 5 Sep`, `Fr 28 Aug`), never a locale-mixed variant.
 - No hype, no superlatives ("best", "amazing", "revolutionary", "ultimate", "powerful"), no
@@ -259,7 +262,7 @@ the app.
     - English pages may name logging with Siri ("Log a spend in Repocket"), and their German twins
       leave it out until the German phrase is tested (owner, 2026-12-24: "For Siri make an
       exception. Keep it in the copy of the language we've tested and leave it out of the one we
-      haven't."). This is also the one exception to "Never add a string to one twin only" above.
+      haven't.").
 
   Never "no subscription" or "ohne Abo" anywhere new: sharing will be a subscription, so copy
   says Repocket Unlocked is one purchase.

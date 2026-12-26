@@ -1,7 +1,7 @@
 ---
 title: Design decisions
 summary: The site's design decisions log, one entry per ruling, appended as each decision is made.
-updated: 2026-12-24
+updated: 2026-12-26
 status: living
 related: [docs/design/site-1-3/board/README.md, docs/guide/terminology.md]
 ---
@@ -343,3 +343,19 @@ still open.
 - **Values:** the To sort drawing's sample card reads "Debit Mastercard". The German Questions
   answer and the sentence "Weitere Banken sind in Arbeit." are written fresh, pending Michel.
 - **Canvas:** none; bead repocket-site-tlt.29.
+
+## Languages: a page may change in one language alone (2026-12-26)
+
+- **Chosen:** English stays at `/<page>` and German at `/de/<page>`, and a page may exist or
+  change in one language alone, written into [Terminology](../guide/terminology.md) under "Voice
+  constraints". Both languages keep to its word list and voice, and neither says anything untrue
+  about what the app does.
+- **Why:** Michel, 2026-12-26, relayed from the app repo's session, in answer to whether set 4
+  goes live in English first: "Remove this rule about every page in English and German need to be
+  together. They don't."
+- **Rejected:** every page changing in English and German together (the rule of 2026-12-18 in
+  "Languages: English and German at separate URLs" above); an exception for set 4 only.
+- **Values:** hreflang and the language switch point only at pages that exist; a page without a
+  twin switches to the other language's index for that part of the site
+  (`blog/where-repocket-is-heading.html` switches to `/de/blog/`).
+- **Canvas:** none.
