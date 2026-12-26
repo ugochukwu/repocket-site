@@ -198,12 +198,12 @@ them only when quoting the app repo, never in site copy:
 
 ## Proposed words: where Repocket is heading
 
-Proposed, pending Michel (bead repocket-site-tlt.27, a draft). These name Michel's intention for
-Repocket, which no shipped page describes. Copy uses them only in a post signed by Michel and in
-the main page's look-ahead, in the first person as his direction ("I'm putting together"), never
-as something that exists, under the exception to "Describe only what Repocket is and does" below
-that he granted on 2026-12-24. The German words are written fresh for the draft, not taken from
-the app.
+In use on the main page's look-ahead and in the post "Where I'm taking Repocket" (beads
+repocket-site-tlt.29 and repocket-site-tlt.27). These name Michel's intention for Repocket. Copy
+uses them only in a post signed by Michel and in the main page's look-ahead, in the first person
+as his direction ("I'm putting together"), never as something that exists, under the exception
+to "Describe only what Repocket is and does" below that he granted on 2026-12-24. The German
+words are written fresh, pending Michel, with bead repocket-site-tlt.30, not taken from the app.
 
 - **Recipe** (German "Rezept", plural "Rezepte"): a short, ready-made way to use Repocket for one
   job, such as "Sunday, what's left" (German „Sonntag, was übrig ist“), a weekly look at what's
