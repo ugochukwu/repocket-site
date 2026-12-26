@@ -819,6 +819,12 @@ a.press-zip:hover{filter:brightness(1.06)}
 /* Below 1180px the ring sits at the bottom right, so the meta line keeps clear of it. */
 @media (max-width:1179px){.post-title .meta{padding-right:calc(clamp(76px,14vw,120px) + 12px)}.post-title .meta>[aria-hidden]{display:none}}
 @media (min-width:1180px){.post-title>*:not(.post-ring){max-width:min(860px,calc(100% - 440px))}.post-ring{top:0;bottom:auto;width:min(400px,28vw)}}
+/* From 1180px the ring hangs from the stage title's top, so a title on one line ("Where I’m taking
+   Repocket") would leave the stage shorter than the ring and the ring would cross the stage's
+   edge. The stage title is then at least the ring's height and 12px. A post whose title runs to
+   two lines is already taller (at least 16px under the ring, at 1429px), so this changes no
+   other post. */
+@media (min-width:1180px){.post-title{min-height:calc(min(400px,28vw) * 804 / 844 + 12px)}}
 
 /* The post: the body in a reading column, "In this post" and the guide beside it on a wide screen;
    below 1000px the aside follows the body and only the guide card stays (PostDE). */
