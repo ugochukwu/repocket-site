@@ -873,6 +873,17 @@ a.press-zip:hover{filter:brightness(1.06)}
 .post-card .post-art .log-key{background:var(--tile)}
 .post-card .post-art .log-key.picked{background:var(--ink);color:var(--tile)}
 @media (max-width:860px){.post-card{grid-template-columns:minmax(0,1fr)}}
+/* The card of "Where I'm taking Repocket" draws the main page look-ahead's first sketch on a paper
+   of its own: the look-ahead paper's tokens, dot grid and shadow (.look-ahead-paper), which stay
+   light in dark mode, so the sketch's ink reads in both and the sheet shows on the white card. The
+   page defines the rough line's filter (#sketch-rough) in a hidden svg.sketch-defs, as the main
+   page does. */
+.post-card .post-art.sketch-paper{
+  --sketch-ink:var(--paper-ink); --sketch-ink2:var(--paper-ink2); --sketch-accent:var(--paper-accent); --sketch-rule:var(--paper-rule);
+  position:relative;color:var(--sketch-ink);
+  background-color:var(--paper);background-image:radial-gradient(circle,var(--sketch-rule) 1.1px,transparent 1.5px);background-size:24px 24px;background-position:12px 12px;
+  box-shadow:0 1px 2px rgba(10,40,83,.08),0 24px 48px -24px rgba(10,40,83,.35)
+}
 
 /* A post's budgets drawing (blog/easy-budget-planner-app.html): each category's row with what's
    left or over and its budget bar under the name, in the category's paint, as the app draws it
