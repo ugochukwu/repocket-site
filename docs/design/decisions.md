@@ -1,7 +1,7 @@
 ---
 title: Design decisions
 summary: The site's design decisions log, one entry per ruling, appended as each decision is made.
-updated: 2026-12-23
+updated: 2026-12-26
 status: living
 related: [docs/design/site-1-3/board/README.md, docs/guide/terminology.md]
 ---
@@ -321,3 +321,81 @@ still open.
 - **Follow-up:** after 1 February 2027 the launch lines come off the main page, the press kit
   and the fact sheet (and the ZIP is rebuilt), and the price reads €14.99 once.
 - **Canvas:** none; bead repocket-site-tlt.20.
+
+## Copy: the main page may paint the future, one place names Revolut, Siri on English pages (2026-12-24)
+
+- **Chosen:** three exceptions to "Describe only what Repocket is and does", written into
+  [Terminology](../guide/terminology.md). The main page and the post on where Repocket is heading
+  may paint the future, as what Michel wants to build. Copy says "a bank statement" (German "ein
+  Kontoauszug"), and Revolut is named only in the main page's Questions answer on bank statements
+  (`#statements`, which the To sort card links) and the support page's statement answer, which
+  may say "currently" and "being worked on". English pages may name logging with Siri ("Log a
+  spend in Repocket"); their German twins leave it out until the German phrase is tested.
+- **Why:** Michel, 2026-12-24, relayed from the app repo's session: "The website may make an
+  exception to the rule of only stating what it does. Painting a picture of the future is part of
+  what this landing page should do." "Don't specifically mention Revolut statements everywhere.
+  Rather say a bank statement and then find a spot to say we currently only support Revolut
+  statements, other bank statements are being worked on." "For Siri make an exception. Keep it in
+  the copy of the language we've tested and leave it out of the one we haven't."
+- **Rejected:** a main page that describes only what 1.3 does (bead repocket-site-tlt.26's first
+  screen); naming Revolut's statement wherever import comes up; Siri on both twins or on neither
+  (bead repocket-site-tlt.26).
+- **Values:** the To sort drawing's sample card reads "Debit Mastercard". The German Questions
+  answer and the sentence "Weitere Banken sind in Arbeit." are written fresh, pending Michel, and
+  come with bead repocket-site-tlt.30.
+- **Canvas:** none; bead repocket-site-tlt.29.
+
+## Blog: Keep reading links the three posts that follow (2026-12-24)
+
+- **Chosen:** each post's Keep reading links the three posts that follow it in publish order,
+  wrapping round to the first post after the newest, in that order, so every post is linked from
+  exactly three others. Each card is the linked post's H1 on that post's paint, one paint per
+  post. A new post takes the next place in the order, and the three posts before it change their
+  Keep reading to match.
+- **Why:** Michel's rule (owner, 2026-12-24), written into the stack adapter first by bead
+  repocket-site-tlt.23.
+- **Rejected:** Keep reading linking every other post, newest first, as it did with four posts.
+- **Values:** publish order and paints: `simple-expense-tracker-iphone.html` sky,
+  `easy-budget-planner-app.html` olive, `track-expenses-without-bank.html` lagoon,
+  `budget-multiple-bank-accounts.html` plum, `where-repocket-is-heading.html` berry. The first
+  links the second, third and fourth; the second the third, fourth and fifth; the third the
+  fourth, fifth and first; the fourth the fifth, first and second; the fifth the first, second and
+  third. This holds for the English posts; the German posts keep linking each other as before
+  until the German post exists (bead repocket-site-tlt.30).
+- **Canvas:** none; bead repocket-site-tlt.29.
+
+## Languages: a page may change in one language alone (2026-12-26)
+
+- **Chosen:** English stays at `/<page>` and German at `/de/<page>`, and a page may exist or
+  change in one language alone, written into [Terminology](../guide/terminology.md) under "Voice
+  constraints". Both languages keep to its word list and voice, and neither says anything untrue
+  about what the app does.
+- **Why:** Michel, 2026-12-26, relayed from the app repo's session, in answer to whether set 4
+  goes live in English first: "Remove this rule about every page in English and German need to be
+  together. They don't."
+- **Rejected:** every page changing in English and German together (the rule of 2026-12-18 in
+  "Languages: English and German at separate URLs" above); an exception for set 4 only.
+- **Values:** hreflang and the language switch point only at pages that exist; a page without a
+  twin switches to the other language's index for that part of the site
+  (`blog/where-repocket-is-heading.html` switches to `/de/blog/`).
+- **Canvas:** none.
+
+## Main page: set 4 (2026-12-26)
+
+- **Chosen:** set 4 for the English main page: logging and Your expenses first (To sort, the
+  wider card, and the widget; then export and the bank login), the maker tile and the look-ahead
+  before the plan, then the plan, Questions in one column and the price; in the hero, the App
+  Store badge and the look-ahead note under it clear Safari's bar on an iPhone. The German main
+  page follows in bead repocket-site-tlt.30.
+- **Why:** Michel, 2026-12-24: "What's the middle ground between set 1 and 3 that brings the
+  vision a bit earlier?"; 2026-12-26, relayed from the app repo's session: "Deploy".
+- **Rejected:** sets 1, 2 and 3 (bead repocket-site-tlt.29's other sets on the landing page
+  canvas); set 2b, paused before any edit.
+- **Values:** the hero rule, on a phone in portrait up to 560px (`.badge-on-first-screen`): the
+  ring is `min(clamp(280px,77vw,440px), max(218px,(100svh - 488px) * 1.05))` wide; the hero's top
+  padding, the copy's gap, the gap under the kicker and the gap between the badge and the note are
+  8px, and the gaps above the ring and above the badge 6px. Safari's bar starts 16pt below 100svh (iOS 27.3: 100svh is 695 on a 393 by 852
+  iPhone 14 Pro and 699 on a 390 by 844 iPhone 17e). In Chrome at 393x695 the ring is 218px and
+  the look-ahead note ends at 688.5 (it was 709.5 with a 240px floor and 470px); at 390x699, 222px
+  and 691.4 (was 709.4). Both end above 100svh, over 22pt clear of the bar.
+- **Canvas:** the landing page canvas, set 4's page; bead repocket-site-tlt.29.

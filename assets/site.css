@@ -158,12 +158,12 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .glyph.small::after{left:4px;right:4px;top:7px;bottom:3px}
 .category-tile .glyph{color:color-mix(in oklab,var(--p,var(--sky)) 15%,var(--on-paint));background:color-mix(in srgb,var(--on-paint) 12%,transparent)}
 
-/* The What's new note (the pill), the App Store badge, and the store close (the card at a page's
-   end, carrying the badge). The badge keeps the stage's coral and white in light and dark: it only
-   sits on the navy (the hero and the store close). */
-.newnote{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--tile);color:var(--ink);font:600 1rem/1.3 var(--text);text-decoration:none}
-.newnote .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold);flex:none}
-.stage .newnote{background:var(--stage-chip);color:var(--on-stage)}
+/* The What's new note and the look-ahead note (the pills), the App Store badge, and the store
+   close (the card at a page's end, carrying the badge). The badge keeps the stage's coral and
+   white in light and dark: it only sits on the navy (the hero and the store close). */
+.newnote,.look-ahead-note{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--tile);color:var(--ink);font:600 1rem/1.3 var(--text);text-decoration:none}
+.newnote .dot,.look-ahead-note .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold);flex:none}
+.stage .newnote,.stage .look-ahead-note{background:var(--stage-chip);color:var(--on-stage)}
 .store-close{display:flex;align-items:center;gap:22px;margin-top:clamp(28px,4vw,48px);padding:30px;border-radius:var(--radius-tile);background:var(--stage);color:var(--on-stage)}
 .store-close img{width:72px;height:72px;border-radius:17px;flex:none}
 .store-close p{margin:0}
@@ -200,7 +200,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
    "Den Monat planen." on one line in the copy column. */
 .stage-hero h1:lang(de){font-size:clamp(2.5rem,6.1vw - 9px,5rem)}
 /* The ring and the readout inside it. The readout scales with the ring (container units), so it
-   stays inside the arc from the phone's 300px ring to the desktop's 560px. */
+   stays inside the arc from the English phone hero's 218px ring to the desktop's 560px. */
 .hero-ring{grid-area:ring;position:relative;width:100%;aspect-ratio:844/804;container-type:inline-size}
 .hero-ring>img{position:absolute;inset:0;width:100%;height:100%}
 .ring-readout{position:absolute;left:52.4%;top:48%;transform:translate(-50%,-50%);width:48%;display:flex;flex-direction:column;align-items:center;gap:calc(.6cqw + 1px);text-align:center}
@@ -235,6 +235,24 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .hero-ring{width:clamp(280px,77vw,440px);justify-self:center;margin-top:22px}
   .hero-actions{justify-self:center;justify-content:center;margin-top:20px}
 }
+/* The English hero on an iPhone (bead repocket-site-tlt.29, set 4): Safari's floating address
+   bar covers the foot of the first screen from 16px below the small viewport (100svh), so on a
+   phone in portrait the App Store badge and the look-ahead note under it end above 100svh.
+   The gaps between the copy, the ring, the badge and the note are tighter, and the ring takes the
+   height the first screen leaves it: the header, the copy, the gaps, the badge and the note take
+   about 481px on a 390 to 393px wide phone, and 488px leaves the note about 7px above 100svh.
+   In Safari, 100svh is 695px on a 393 by 852 iPhone and 699px on a 390 by 844 one, so the ring is
+   218px and 222px wide and the note ends about 7px above 100svh, over 22px clear of the bar. The
+   ring is never under 218px, where its readout still fits inside the arc, and never over the size
+   above. A browser without svh keeps the ring above. The German hero, without the class, and
+   every other width keep the layout above. */
+@media (max-width:560px) and (orientation:portrait){
+  .stage-hero.badge-on-first-screen{padding-top:8px}
+  .badge-on-first-screen .hero-copy{gap:8px}
+  .badge-on-first-screen h1 .hero-kicker{margin-bottom:8px}
+  .badge-on-first-screen .hero-ring{margin-top:6px;width:min(clamp(280px,77vw,440px),max(218px,(100svh - 488px) * 1.05))}
+  .badge-on-first-screen .hero-actions{margin-top:6px;row-gap:8px}
+}
 
 /* Sections on the ground */
 .home-section{padding-top:clamp(20px,4.4vw,64px)}
@@ -256,8 +274,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .next-tile .cat-note{color:var(--ink2);opacity:1;font-weight:500}
 @media (max-width:700px){.field{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
-/* One card per idea: what's left, Insights, the widget, a cover, the bank login and the price. */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:clamp(14px,3.9vw,56px)}
+/* One card per idea: on the German page what's left, Insights, the widget, a cover, the bank login
+   and the price in one grid; the English page's parts use the same cards (below). */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:14px;padding-top:clamp(14px,3.9vw,56px)}
 .idea{display:flex;flex-direction:column;gap:12px}
 .idea h3{margin-top:6px;font-size:clamp(1.3125rem,1.2rem + .4vw,1.5rem);letter-spacing:-.02em;line-height:1.15}
 .idea p{font-size:1rem;line-height:1.5;color:var(--ink2)}
@@ -297,6 +316,31 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .art-cover svg{width:26px}
   .art-cover .fig{font-size:1.0625rem}
 }
+/* The To sort card (bead repocket-site-tlt.26). Its drawing is To sort with two payments waiting,
+   the first one open, and the category a tap sorts it into. A row's card and date wrap rather than
+   cut, and the date stays whole. On the English page it is the logging part's wider card (below).
+   .idea-wide spans a card across the whole row of a .cards grid, which packs dense so the cards
+   stay even at three, two and one columns, and from 861px sets its drawing beside the copy; no
+   page uses it while the German main page waits for its set 4 (bead repocket-site-tlt.30). */
+.idea-wide{grid-column:1/-1}
+.idea-copy{display:flex;flex-direction:column;gap:12px}
+.idea .art-tosort{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:10px;padding:12px;border-radius:22px;background:var(--ground)}
+.tosort-list{display:flex;flex-direction:column;padding:2px 14px 6px;border-radius:16px;background:var(--tile)}
+.tosort-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 8px;font:700 .9375rem/1 var(--text)}
+.tosort-head em{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;background:var(--raised);font-size:.75rem;font-weight:700;font-style:normal;line-height:1}
+.tosort-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;box-shadow:inset 0 1px 0 var(--hair)}
+.tosort-row.open{margin:0 -8px;padding:9px 8px;border-radius:10px;background:var(--raised);box-shadow:none}
+.tosort-row .name{min-width:0;overflow-wrap:break-word;font:600 .875rem/1.2 var(--text)}
+.tosort-row .name small{display:block;margin-top:3px;font-size:.75rem;font-weight:500;line-height:1.3;color:var(--ink2)}
+.tosort-row .name small span{white-space:nowrap}
+.tosort-row b.fig{font-size:.875rem;font-weight:700;line-height:1}
+.tosort-pick{display:flex;flex-wrap:wrap;gap:8px;padding:2px}
+.tosort-pick .cat-pill{padding:7px 12px;font-size:.8125rem}
+.tosort-pick .cat-pill.tapped{box-shadow:0 0 0 2px var(--ground),0 0 0 4px var(--ink)}
+@media not all and (max-width:860px){
+  .idea-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:center}
+  .idea-wide .art{order:2;width:100%;max-width:520px;justify-self:end}
+}
 
 /* Questions, and the note from the maker. */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding-top:clamp(56px,6.7vw,96px)}
@@ -308,6 +352,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--raised);display:flex;align-items:center;justify-content:center;font:500 1.25rem/1 var(--text);transition:transform .2s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 20px;font-size:1.0625rem;line-height:1.55;color:var(--ink2)}
+/* An answer with an id (#statements) is a link's target: a browser that opens the answer for it
+   scrolls the question into view above it, not off the top. */
+.faq details p[id]{scroll-margin-top:112px}
 .maker{display:flex;flex-direction:column;gap:14px}
 .maker .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover}
 .maker h3{font-size:1.5rem}
@@ -317,6 +364,36 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .maker a:hover{text-decoration:underline}
 @media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+
+/* The maker tile on the English main page (bead repocket-site-tlt.29): a section of its own right
+   before the look-ahead, which it introduces. Its heading is the section's h2, at the size of the
+   German tile's h3. From 861px Michel's photo stands beside the words, which are set a size
+   larger and stop at about 75 characters a line; from 1101px they run in two columns with the
+   signature below them, so the tile has no empty side. On a phone it stacks as the German tile
+   does. The German page keeps the tile beside Fragen, above. */
+.maker-row{padding-top:clamp(40px,5.6vw,80px)}
+.maker-row+.look-ahead{padding-top:clamp(28px,2.8vw,40px)}
+.maker-row .maker h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.15}
+@media not all and (max-width:860px){
+  .maker-row .maker{position:relative;min-height:calc(96px + 2 * var(--pad-tile));padding-left:calc(var(--pad-tile) + 96px + clamp(20px,2.4vw,32px))}
+  .maker-row .maker .avatar{position:absolute;top:var(--pad-tile);left:var(--pad-tile);width:96px;height:96px}
+  .maker-row .maker p{max-width:32em}
+  .maker-row .maker p:not(.by){font-size:clamp(1.0625rem,.98rem + .3vw,1.1875rem)}
+}
+@media (min-width:1101px){
+  .maker-row .maker{display:block;columns:2;column-gap:clamp(32px,3.4vw,56px)}
+  .maker-row .maker h2{column-span:all;margin-bottom:14px}
+  .maker-row .maker p{break-inside:avoid;margin-bottom:14px}
+  .maker-row .maker p.by{column-span:all;margin:14px 0 0}
+}
+/* Questions on the English main page, without the maker tile: the questions in one column, the
+   heading beside them from 861px, and an answer's lines stop at about 75 characters. */
+.faq.faq-one-column{grid-template-columns:minmax(0,1fr)}
+.faq.faq-one-column details p{max-width:32em}
+@media not all and (max-width:860px){
+  .faq.faq-one-column{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(28px,4vw,64px)}
+  .faq.faq-one-column h2{grid-column:1}
+}
 
 /* What's new: what Repocket 1.3 brought, on the stage's navy, where the page closes. The
    What's new note in the hero and the nav's "What's new" link here. */
@@ -440,6 +517,167 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media (max-width:1320px){.new-list{grid-template-columns:repeat(2,minmax(0,1fr))}.new-list li:nth-child(5){grid-column:1/-1}}
 @media (max-width:700px){.new-head{grid-template-columns:minmax(0,1fr)}.new-ring{display:none}}
 @media (max-width:680px){.new-list{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* The English main page's draft in parts (bead repocket-site-tlt.29, set 4, the parts from
+   version C): logging an expense and your expenses as yours (export and the bank login), then the
+   maker tile and the look-ahead, then the plan. Each part is a home-section with its own cards;
+   the German page keeps the one grid of cards above. The look-ahead's styles are version B's,
+   below. */
+.home-section.part{padding-top:clamp(56px,6.7vw,96px)}
+.home-section.part:first-child{padding-top:clamp(20px,4.4vw,64px)}
+/* A part's heading keeps its words whole and takes the room the lede leaves it. */
+.part .section-head h2{flex:1 1 auto;hyphens:manual;-webkit-hyphens:manual}
+.part .section-head p{flex:0 1 22em}
+@media (max-width:1200px){.part .section-head{flex-direction:column;align-items:flex-start}.part .section-head p{flex:none}}
+.cards.part-cards{padding-top:0}
+.cards.plan-cards{padding-top:14px}
+/* Logging: To sort, the wider of the two, then the widget card; one column on a phone. */
+@media not all and (max-width:1000px){.cards.log-cards{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+@media (min-width:641px) and (max-width:1000px){.cards.log-cards{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+/* The plan: what's left, Insights and a cover; at two columns the cover takes the row. */
+@media (min-width:641px) and (max-width:1000px){.plan-cards>:last-child{grid-column:1/-1}}
+/* Your expenses as yours: export and the bank login, two columns down to a phone. */
+@media not all and (max-width:640px){.cards.take-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* A card with its drawing beside the words, where the card is wide enough for both. */
+@media (min-width:1201px){
+  .idea-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,3vw,48px);align-items:center}
+  .idea-split .art{order:2;width:100%;max-width:520px;justify-self:end}
+}
+/* Export: three expenses, each with its category's glyph and its amount, and the two formats. */
+.idea .art-export{flex-wrap:nowrap;gap:12px;padding:12px;border-radius:22px;background:var(--ground)}
+.export-list{flex:1;min-width:0;display:flex;flex-direction:column;padding:2px 12px;border-radius:16px;background:var(--tile)}
+.export-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0}
+.export-row+.export-row{box-shadow:inset 0 1px 0 var(--hair)}
+.export-row i{display:block;height:7px;border-radius:4px;background:var(--raised)}
+.export-row i.short{width:62%}
+.export-row b.fig{font-size:.8125rem;font-weight:700;line-height:1}
+.export-arrow{flex:none}
+.export-arrow path{stroke:var(--ink)}
+.export-files{flex:none;display:flex;flex-direction:column;gap:8px}
+.export-file{display:flex;align-items:flex-end;justify-content:center;width:52px;height:62px;padding-bottom:9px;border-radius:6px 16px 6px 6px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--ink3);font:700 .75rem/1 var(--text);letter-spacing:.04em}
+@media (max-width:420px){.idea .art-export{gap:8px;padding:10px}.export-list{padding:2px 10px}.export-file{width:46px;height:54px}.export-arrow{width:24px}}
+
+/* The price on its own row after Questions, the art beside the words from 641px. */
+.price-row{padding-top:clamp(56px,6.7vw,96px)}
+@media not all and (max-width:640px){
+  .price-row .idea.price{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(26px,3.4vw,44px)}
+  .price-row .idea.price .fig{font-size:clamp(2.75rem,2rem + 2.4vw,4.25rem)}
+}
+
+/* The look-ahead: Michel, in his own voice, on where he is taking Repocket, after logging,
+   your expenses and the maker tile (bead repocket-site-tlt.29, version B's look-ahead in set 4).
+   Its opening links the To sort card for what Repocket does today. Where he is taking it is sketched
+   in line art on a sheet of paper: the paper tokens, which stay light in dark mode, a dot grid,
+   hand-drawn outlines and a slanted casual hand, so it reads apart from the cards the app draws.
+   Every class here is the look-ahead's own. */
+.look-ahead{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,3vw,40px);padding-top:clamp(40px,5.6vw,80px);padding-bottom:clamp(28px,4.4vw,64px)}
+/* The head: the heading, then the opening, which links the To sort card; from 861px the heading
+   at the left and the opening beside it, so the head fills the width over the paper. */
+.look-ahead-head{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px)}
+.look-ahead h2{font-size:clamp(2.25rem,1.2rem + 4vw,4.5rem);letter-spacing:-.035em;line-height:.98}
+.look-ahead-opening{max-width:30em;font-size:clamp(1.125rem,1rem + .5vw,1.4375rem);line-height:1.5;color:var(--ink)}
+.look-ahead-opening a{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+.look-ahead-opening a:hover{color:var(--coral)}
+@media not all and (max-width:860px){
+  .look-ahead-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:start}
+}
+
+/* What Michel wants: the sheet of paper, the two sketches on it side by side, each over its words. */
+.look-ahead-paper{
+  --sketch-ink:var(--paper-ink); --sketch-ink2:var(--paper-ink2); --sketch-accent:var(--paper-accent); --sketch-rule:var(--paper-rule);
+  position:relative;grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.4vw,72px);
+  padding:clamp(30px,4.2vw,64px) clamp(22px,4.2vw,64px) clamp(30px,3.6vw,56px);border-radius:6px;color:var(--sketch-ink);
+  background-color:var(--paper);background-image:radial-gradient(circle,var(--sketch-rule) 1.1px,transparent 1.5px);background-size:24px 24px;background-position:12px 12px;
+  box-shadow:0 1px 2px rgba(10,40,83,.08),0 24px 48px -24px rgba(10,40,83,.35)
+}
+/* Two strips of tape hold the sheet down. */
+.look-ahead-paper::before,.look-ahead-paper::after{content:"";position:absolute;top:-12px;width:clamp(76px,9vw,120px);height:26px;background:color-mix(in srgb,var(--marigold) 55%,transparent);pointer-events:none}
+.look-ahead-paper::before{left:clamp(24px,6vw,96px);transform:rotate(-4deg)}
+.look-ahead-paper::after{right:clamp(24px,6vw,96px);transform:rotate(3deg)}
+.look-ahead-sketch{display:flex;flex-direction:column;gap:12px;min-width:0}
+.look-ahead-sketch h3{margin-top:clamp(10px,1.4vw,20px);font-size:clamp(1.375rem,1.2rem + .6vw,1.75rem);color:var(--sketch-ink)}
+.look-ahead-sketch p{font-size:clamp(1rem,.96rem + .15vw,1.0625rem);line-height:1.55;color:var(--sketch-ink2)}
+
+/* A sketch: line art only, never a fill in a paint, and words in a slanted casual hand. The
+   hand-drawn outlines are uneven corner radii; the lines are drawn in SVG with round ends. Each
+   sketch is a container, so its drawing rearranges to the room it has, not to the viewport. */
+.sketch{container-type:inline-size;align-self:center;width:100%;font:500 clamp(1rem,.88rem + .5vw,1.5rem)/1.25 var(--figures);font-variation-settings:"CASL" 1,"MONO" 0,"CRSV" 1,"slnt" -9;letter-spacing:0;color:var(--sketch-ink)}
+.sketch svg{display:block;overflow:visible;fill:none;stroke:var(--sketch-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sketch-label{font-size:.8em;color:var(--sketch-ink2)}
+/* The outlines are drawn, not bordered: four strokes that cross at the corners, in the paper's
+   ink (#0A2853, ink2 #4D6686), which stays the same in light and dark. */
+.sketch-block,.sketch-card{background:var(--sketch-box) no-repeat 0 0/100% 100%}
+.sketch{--sketch-box:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2.4 3.2C30 2 68 3.6 97.8 2.2M97.2 1.6C98.2 34 96.8 66 97.6 97.4M98.2 96.8C68 98 32 96.4 2.2 97.6M3 98.2C2 64 3.6 32 2.6 1.8' fill='none' stroke='%230A2853' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");--sketch-box-dashed:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2.4 3.2C30 2 68 3.6 97.8 2.2M97.2 1.6C98.2 34 96.8 66 97.6 97.4M98.2 96.8C68 98 32 96.4 2.2 97.6M3 98.2C2 64 3.6 32 2.6 1.8' fill='none' stroke='%234D6686' stroke-width='2' stroke-linecap='round' stroke-dasharray='7 6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+
+.sketch-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* "I'm building Repocket to answer your questions": a shortcut you made (the dashed frame and its steps) asks
+   Repocket, drawn as the open ring, and the answer comes back. Wide: the ring to the right, an
+   arrow out from the question and one back to the answer. Narrow: the ring below, between an
+   arrow down and an arrow up. */
+.sketch-answer{display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,16cqw,128px) clamp(84px,30cqw,210px);grid-template-rows:auto auto auto auto;column-gap:clamp(6px,2cqw,16px);row-gap:clamp(8px,2.2cqw,14px);align-items:center}
+.sketch-frame{grid-row:1/5;grid-column:1;align-self:stretch;margin:calc(-1 * clamp(16px,4.4cqw,26px));background:var(--sketch-box-dashed) no-repeat 0 0/100% 100%}
+.sketch-answer>.sketch-label{grid-row:1;grid-column:1}
+.sketch-ask{grid-row:2;grid-column:1}
+.sketch-reply{grid-row:3;grid-column:1}
+.sketch-more{grid-row:4;grid-column:1;--sketch-box:var(--sketch-box-dashed);color:var(--sketch-ink2)}
+.sketch-block{padding:clamp(9px,2.4cqw,13px) clamp(14px,3.6cqw,20px);text-wrap:balance}
+.sketch-reply b{font-weight:700;color:var(--sketch-accent)}
+.sketch-reply span{white-space:nowrap}
+.sketch .sketch-arrow{width:100%;height:auto;stroke:var(--sketch-accent)}
+.sketch-arrow-out{grid-row:2;grid-column:2;align-self:end}
+.sketch-arrow-in{grid-row:3;grid-column:2;align-self:start}
+.sketch svg.sketch-arrow-down,.sketch svg.sketch-arrow-up{display:none}
+.sketch-repocket{grid-row:2/4;grid-column:3;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sketch-ring{width:100%;height:auto}
+.sketch-ring .arc{stroke:var(--sketch-accent);stroke-width:7}
+.sketch-ring .coin{stroke-width:2.6}
+.sketch-ring .ahead{stroke-width:4}
+.sketch-answer{padding:clamp(16px,4.4cqw,26px)}
+@container (max-width:419px){
+  .sketch-answer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto auto auto auto;row-gap:10px}
+  .sketch-answer>.sketch-label,.sketch-ask,.sketch-reply,.sketch-more{grid-column:1/-1}
+  .sketch-frame{grid-column:1/-1}
+  .sketch svg.sketch-arrow-out,.sketch svg.sketch-arrow-in{display:none}
+  .sketch svg.sketch-arrow-down,.sketch svg.sketch-arrow-up{display:block;grid-row:5;width:34px;margin-top:18px}
+  .sketch-arrow-down{grid-column:1;justify-self:end;align-self:start}
+  .sketch-arrow-up{grid-column:3;justify-self:start;align-self:start}
+  .sketch-repocket{grid-row:5;grid-column:2;width:112px;margin-top:22px}
+}
+
+/* "I'm putting together recipes you can start from": the recipe card, another behind it, and people passing
+   cards on from one to the next. */
+.sketch-recipes{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,5cqw,30px);padding:clamp(6px,2cqw,12px) 0}
+.sketch-cards{position:relative;display:block;width:min(92%,500px)}
+.sketch-card{position:relative;display:flex;flex-direction:column;gap:clamp(6px,1.8cqw,10px);padding:clamp(16px,4.6cqw,26px);background-color:var(--paper);transform:rotate(-2deg)}
+.sketch-card-back{position:absolute;inset:0;--sketch-box:var(--sketch-box-dashed);transform:rotate(4deg) translate(10px,6px)}
+.sketch-card-title{align-self:flex-start;font-size:1.2em;font-weight:700;background:linear-gradient(transparent 45%,color-mix(in srgb,var(--marigold) 70%,transparent) 45%,color-mix(in srgb,var(--marigold) 70%,transparent) 88%,transparent 88%)}
+.sketch-step{position:relative;padding-left:1.4em;color:var(--sketch-ink);text-wrap:balance}
+.sketch-step::before{content:"";position:absolute;left:0;top:.28em;width:.8em;height:.8em;border:1.8px solid var(--sketch-ink2);border-radius:45% 55% 50% 40%}
+.sketch-people{width:min(100%,520px);height:auto}
+.sketch-people .pass,.sketch-people .pass-head{stroke:var(--sketch-accent)}
+.sketch-people .pass{stroke-dasharray:6 7}
+.sketch-people .mini-card{stroke-width:2;fill:var(--paper)}
+
+/* The close: the invitation to write, signed with Michel's name, and the longer version. */
+.look-ahead-close{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding-top:clamp(4px,1vw,12px)}
+.look-ahead-sign{flex:1 1 22rem;display:flex;flex-direction:column;gap:4px}
+.look-ahead-sign p{font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.5;color:var(--ink)}
+.look-ahead-sign a{color:var(--coral);font-weight:600;text-decoration:none}
+.look-ahead-sign a:hover{text-decoration:underline}
+.look-ahead-sign .by{font-size:1rem;font-weight:600;color:var(--ink2)}
+.look-ahead-more{flex:none;padding:12px 20px;border:1.5px solid var(--ink3);border-radius:999px;font:600 1rem/1 var(--text);color:var(--ink);text-decoration:none}
+.look-ahead-more:hover{border-color:var(--coral);color:var(--coral)}
+
+/* Side by side, each sketch, its heading and its words share three rows, so the two line up. */
+@media not all and (max-width:860px){
+  .look-ahead-paper{grid-template-rows:auto auto auto;row-gap:0}
+  .look-ahead-sketch{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:12px}
+}
+@media (max-width:860px){
+  .look-ahead-paper{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.look-ahead-paper{padding-left:16px;padding-right:16px}}
 
 /* How to: the hub (how-to/index.html) and the guides (how-to/<guide>.html), English and German.
    Direction C's guide artboard (docs/design/site-1-3/board/Guide.dc.html): the step dots on the
@@ -581,6 +819,12 @@ a.press-zip:hover{filter:brightness(1.06)}
 /* Below 1180px the ring sits at the bottom right, so the meta line keeps clear of it. */
 @media (max-width:1179px){.post-title .meta{padding-right:calc(clamp(76px,14vw,120px) + 12px)}.post-title .meta>[aria-hidden]{display:none}}
 @media (min-width:1180px){.post-title>*:not(.post-ring){max-width:min(860px,calc(100% - 440px))}.post-ring{top:0;bottom:auto;width:min(400px,28vw)}}
+/* From 1180px the ring hangs from the stage title's top, so a title on one line ("Where I’m taking
+   Repocket") would leave the stage shorter than the ring and the ring would cross the stage's
+   edge. The stage title is then at least the ring's height and 12px. A post whose title runs to
+   two lines is already taller (at least 16px under the ring, at 1429px), so this changes no
+   other post. */
+@media (min-width:1180px){.post-title{min-height:calc(min(400px,28vw) * 804 / 844 + 12px)}}
 
 /* The post: the body in a reading column, "In this post" and the guide beside it on a wide screen;
    below 1000px the aside follows the body and only the guide card stays (PostDE). */
@@ -638,6 +882,18 @@ a.press-zip:hover{filter:brightness(1.06)}
 .post-card .post-art .log-key{background:var(--tile)}
 .post-card .post-art .log-key.picked{background:var(--ink);color:var(--tile)}
 @media (max-width:860px){.post-card{grid-template-columns:minmax(0,1fr)}}
+/* The card of "Where I'm taking Repocket" draws the main page look-ahead's first sketch on a paper
+   of its own: the look-ahead paper's tokens, dot grid and shadow (.look-ahead-paper), which stay
+   light in dark mode, so the sketch's ink reads in both and the sheet shows on the white card. The
+   page defines the rough line's filter (#sketch-rough) in a hidden svg.sketch-defs, as the main
+   page does. The sketch is a container, which paints over the title link's cover, so the paper
+   lets a tap through to the link like the other cards' drawings. */
+.post-card .post-art.sketch-paper{
+  --sketch-ink:var(--paper-ink); --sketch-ink2:var(--paper-ink2); --sketch-accent:var(--paper-accent); --sketch-rule:var(--paper-rule);
+  position:relative;color:var(--sketch-ink);pointer-events:none;
+  background-color:var(--paper);background-image:radial-gradient(circle,var(--sketch-rule) 1.1px,transparent 1.5px);background-size:24px 24px;background-position:12px 12px;
+  box-shadow:0 1px 2px rgba(10,40,83,.08),0 24px 48px -24px rgba(10,40,83,.35)
+}
 
 /* A post's budgets drawing (blog/easy-budget-planner-app.html): each category's row with what's
    left or over and its budget bar under the name, in the category's paint, as the app draws it

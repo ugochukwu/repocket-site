@@ -1,7 +1,7 @@
 ---
 title: Terminology
 summary: Repocket's binding domain language for code, docs, ADRs, bead titles, and PR text.
-updated: 2026-12-23
+updated: 2026-12-26
 status: living
 ---
 
@@ -141,6 +141,46 @@ app or master's copy has it.
   "logo". Not the app icon, which names the Repocket icon itself.
 - **Widget**: a Home Screen widget, in the app's words. Copy today: "A widget shows this month's
   total and your biggest categories, with a button to log the next expense."
+- **To sort**: the app's list of payments waiting for a person to say what each one was for. The
+  app shows it in English only, so German copy quotes it, „To sort“, and both twins keep "To" and
+  "sort" on one line. A payment waits there when the person's own Shortcuts automation runs "Log a
+  Spend" without a Category, when they log with Siri, and when they leave a statement row to sort
+  on import. A tap on a payment, then on a category, sorts it: a plain expense, or a cover when
+  another category paid. Copy says "waits in To sort", "a tap on a category says what each one
+  was for" and "leave to sort"; it never names the screen To sort opens from (the app's code says
+  Home, this doc says Overview).
+- **Payment** (German "Zahlung", a draft in the app's `TRANSLATION.md`): the app's word for what
+  waits in To sort, such as an Apple Pay payment. Copy says payment for what a Shortcuts
+  automation logs, and expense for what the person leaves to sort on import; a tap on a category
+  makes either an expense in that category, or a cover.
+- **Shortcuts automation** (German "eine eigene Automation in der App „Kurzbefehle“"): a
+  personal automation the person sets up in Apple's Shortcuts app (German „Kurzbefehle“). With
+  Apple's Transaction trigger (German "Transaktion") and Repocket's "Log a Spend" action, it logs
+  the Apple Pay payments the person makes in shops. It is the person's own: copy says "with a
+  Shortcuts automation of your own" (German "mit deiner eigenen Automation"). Never "automatic" or
+  "automatisch" for it, even though Apple's help says an automation runs automatically; never
+  "sync", "link" or "connection" for a bank.
+- **Apple Pay**: Apple's name, the same in both languages. Copy says "the Apple Pay payments you
+  make in shops" (German "die Zahlungen, die du im Laden mit Apple Pay machst"), because Apple's
+  Transaction trigger runs when a card is tapped.
+- **Shortcuts actions and Siri**: the app's Shortcuts actions have English names only, quoted in
+  English on both twins: "Log a Spend", "Log a Spend from a Category", "Log", "Hide amounts" and
+  "Show amounts". The Siri phrase is "Log a spend in Repocket"; Siri asks for the amount and the
+  category that paid, and the expense waits in To sort. Copy never says it goes straight into a
+  category. The app's German Siri phrase is an unreviewed draft: never quote it. The build ships
+  English phrases only, and nobody has checked that Siri set to German understands them, so
+  English pages may name logging with Siri and their German twins leave it out (the Siri
+  exception under "Describe only what Repocket is and does", owner, 2026-12-24).
+- **Action button** (German "Aktionstaste", Apple's German): runs Repocket's Log control, which
+  opens the Log sheet. **Control Centre** is German "Kontrollzentrum", Apple's German.
+- **Statement import**: Settings › Import a statement reads a Revolut CSV statement (German
+  "CSV-Kontoauszug von Revolut"), the only bank file the app reads. Copy says "a bank statement"
+  (German "ein Kontoauszug") and names Revolut's statement only in the main page's Questions
+  answer on bank statements (`#statements`) and the support page's statement answer, which also
+  say other banks are being worked on (the statements exception under "Describe only what
+  Repocket is and does", owner, 2026-12-24). The English pages say so today; the German main
+  page's answer and the German support page's sentence come with bead repocket-site-tlt.30. Copy
+  names no other bank's file.
 
 The app's code and docs keep their own domain terms (pocket, entry, borrow, return, debt). Use
 them only when quoting the app repo, never in site copy:
@@ -156,13 +196,35 @@ them only when quoting the app repo, never in site copy:
 | unlock | Repocket Unlocked, the unlock |
 | Settle day (`SettleDay*`) | Settle up |
 
+## Proposed words: where Repocket is heading
+
+In use on the main page's look-ahead and in the post "Where I'm taking Repocket" (beads
+repocket-site-tlt.29 and repocket-site-tlt.27). These name Michel's intention for Repocket. Copy
+uses them only in a post signed by Michel and in the main page's look-ahead, in the first person
+as his direction ("I'm putting together"), never as something that exists, under the exception
+to "Describe only what Repocket is and does" below that he granted on 2026-12-24. The German
+words are written fresh, pending Michel, with bead repocket-site-tlt.30, not taken from the app.
+
+- **Recipe** (German "Rezept", plural "Rezepte"): a short, ready-made way to use Repocket for one
+  job, such as "Sunday, what's left" (German „Sonntag, was übrig ist“), a weekly look at what's
+  left, which Repocket cannot answer to a shortcut in 1.3, so copy names it only as something
+  Michel is putting together, never as something that exists. Michel's word (the app repo's
+  `docs/product/ideas.md`, 24 Dec 2026, "ready-made templates and recipes"). Not "template" in
+  copy, which this repo uses for the page template.
+- **Community** (German "Community"): the people who use Repocket their own way and share the
+  recipes they make. Never social-network framing (feed, follow, discover).
+
 ## Voice constraints (binding on all site copy)
 
-- Every page ships in English and German at its own URL: English at `/<page>`, German at
-  `/de/<page>`, with hreflang on both (since 2026-12-18, see the
-  [decisions log](../design/decisions.md)). Never add a string to one twin only; a German twin
-  missing a line its English page has is a bounce. Every page on the page template has moved:
-  the main page, privacy, support, impressum, the How to pages, the press kit and the blog.
+- English lives at `/<page>` and German at `/de/<page>` (since 2026-12-18, see the
+  [decisions log](../design/decisions.md)). A page may exist or change in one language alone
+  (owner, 2026-12-26: "Remove this rule about every page in English and German need to be
+  together. They don't."). hreflang and the language switch point only at a twin that exists;
+  where there is none, the switch goes to the other language's index for that part of the site
+  (the post `blog/where-repocket-is-heading.html` switches to `/de/blog/`). Both languages keep
+  to this word list and the voice, and neither says anything untrue about what the app does.
+  Every page on the page template has moved: the main page, privacy, support, impressum, the How
+  to pages, the press kit and the blog.
 - German amounts use a comma (`14,99 €`), never a dot. German dates follow the design file's
   format (e.g. `Sa 5 Sep`, `Fr 28 Aug`), never a locale-mixed variant.
 - No hype, no superlatives ("best", "amazing", "revolutionary", "ultimate", "powerful"), no
@@ -184,7 +246,26 @@ them only when quoting the app repo, never in site copy:
       H1, kicker, body, index card and Keep reading card describe what is there (owner,
       2026-12-18 and 2026-12-19);
     - the Set aside card in the main page's What's new section closes on "Never be caught by
-      surprise again." (owner, 2026-12-19), and its German twin.
+      surprise again." (owner, 2026-12-19), and its German twin;
+    - the main page and the post on where Repocket is heading may also paint the future (owner,
+      2026-12-24: "The website may make an exception to the rule of only stating what it does.
+      Painting a picture of the future is part of what this landing page should do."). The working
+      rule for it, which is not the owner's wording: the future is written in Michel's voice, in
+      the first person as a direction ("I'm taking", "I'm building Repocket to", "I want"), never
+      with dates, releases or "coming soon", and never as something that already exists; it is
+      easy to tell apart from what the app does today, and a drawing of something not built looks
+      like a sketch of an idea, not a screenshot; it stays away from the price card and every
+      purchase line;
+    - the main page's Questions answer on bank statements (`#statements`) and the support page's
+      statement answer, and their German twins (which come with bead repocket-site-tlt.30), may
+      say "currently" and "being worked on" (owner,
+      2026-12-24: "Don't specifically mention Revolut statements everywhere. Rather say a bank
+      statement and then find a spot to say we currently only support Revolut statements, other
+      bank statements are being worked on.");
+    - English pages may name logging with Siri ("Log a spend in Repocket"), and their German twins
+      leave it out until the German phrase is tested (owner, 2026-12-24: "For Siri make an
+      exception. Keep it in the copy of the language we've tested and leave it out of the one we
+      haven't.").
 
   Never "no subscription" or "ohne Abo" anywhere new: sharing will be a subscription, so copy
   says Repocket Unlocked is one purchase.
@@ -214,8 +295,12 @@ them only when quoting the app repo, never in site copy:
   `blog/easy-budget-planner-app.html`, its twin `de/blog/einfache-budget-app.html`. The third
   is `blog/track-expenses-without-bank.html`, its twin
   `de/blog/haushaltsbuch-app-ohne-bankverbindung.html`. The fourth is
-  `blog/budget-multiple-bank-accounts.html`, its twin `de/blog/umschlagmethode-digital.html`. **Keep
-  reading** (German "Weiterlesen") is the section under a post that links the other posts.
+  `blog/budget-multiple-bank-accounts.html`, its twin `de/blog/umschlagmethode-digital.html`. The
+  fifth is `blog/where-repocket-is-heading.html`, whose twin comes with bead
+  repocket-site-tlt.30. **Keep reading** (German "Weiterlesen") is the section under a post that
+  links the three posts that follow it in publish order, wrapping round to the first post after
+  the newest (owner, 2026-12-24); the German posts keep linking each other as before until the
+  German post exists.
 - **Press kit** (German "Pressematerial", the name master's former `data-l="de"` copy gave it):
   `press.html`, its German twin `de/press.html`, and the files under `assets/press/`. Redone in
   Direction C (bead repocket-site-tlt.6), it is linked from the footer of every page on the page
@@ -227,6 +312,15 @@ them only when quoting the app repo, never in site copy:
   reads "What's new" (German "Neu in 1.3"). Classes `.newnote`, `.newlink` and `.new-*`. They
   replaced the coming-soon note and the Coming soon section when 1.3 shipped (Michel,
   2026-12-23).
+- **Look-ahead**: the main page's part in Michel's voice on where he is taking Repocket, under
+  the exception to "Describe only what Repocket is and does" above; what he wants is drawn as a
+  **sketch**, line art on paper, never as the app draws what is built (`.look-ahead`, `.sketch-*`).
+  The **look-ahead note** is the pill in the main page's hero, before the What's new note and in
+  its style, that reads "Where I'm taking Repocket" and links the look-ahead
+  (`.look-ahead-note`, `#look-ahead`).
+- **Maker tile**: the tile "Hi, I'm Michel." with Michel's photo (`.maker`); on the English main
+  page it stands right before the look-ahead, in a section of its own (`.maker-row`), on the
+  German page beside Fragen.
 - **Store close**: the card at the end of every page on the page template, the main page, posts
   and guides included (`.store-close`): the app icon, "Repocket 1.3 is on the App Store, for
   iPhone and iPad." with "Free with 10 categories. Repocket Unlocked is one purchase." (German
@@ -304,7 +398,7 @@ The site's bans follow the app's "Banned in app copy" list where it applies to t
 | pocket (for a category, outside listing and search copy) | category |
 | envelope, bucket, account, wallet (for a category) | category |
 | pot, vault, Space, Unterkonto (for a category, outside listing and search copy) | category |
-| transaction (for an expense) | expense; in the app's code, entry |
+| transaction (for an expense) | expense; in the app's code, entry. Apple's own names, the Shortcuts trigger "Transaction" (German "Transaktion") and the Wallet app, appear only where a step quotes Apple's screens |
 | loan, IOU (for a cover) | cover, covered |
 | borrow, borrowed, owe, owes, owed, owing, debt, lent (in copy, alt text and meta) | cover, covered, to settle, move back |
 | balance (for anything Repocket shows) | to settle, budget, or what's left |
